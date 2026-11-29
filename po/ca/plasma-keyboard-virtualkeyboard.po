@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 20:02+0000\n"
-"PO-Revision-Date: 2026-10-15 09:38+0200\n"
+"PO-Revision-Date: 2026-11-28 09:50+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -22,43 +22,43 @@ msgstr ""
 #: components/emoji/EmojiPicker.qml:103
 msgctxt "@action:button"
 msgid "Back"
-msgstr ""
+msgstr "Enrere"
 
 #: components/emoji/EmojiPicker.qml:114
 msgctxt "@action:button"
 msgid "Search emoji"
-msgstr ""
+msgstr "Cerca un emoji"
 
 #: components/emoji/EmojiPicker.qml:127
 msgctxt "@action:button"
 msgid "Backspace"
-msgstr ""
+msgstr "Retrocés"
 
 #: components/emoji/EmojiSearchFieldContent.qml:48
 #: components/emoji/EmojiSearchStrip.qml:94
 msgctxt "@info:placeholder"
 msgid "Search emoji"
-msgstr ""
+msgstr "Cerca d'emoji"
 
 #: components/emoji/EmojiSearchStrip.qml:84
 msgctxt "@action:button"
 msgid "Back to emoji picker"
-msgstr ""
+msgstr "Torna al selector d'emojis"
 
 #: components/emoji/EmojiSearchStrip.qml:140
 msgctxt "@info"
 msgid "No emoji found"
-msgstr ""
+msgstr "No s'ha trobat cap emoji"
 
 #: components/emoji/EmojiSearchStrip.qml:140
 msgctxt "@info"
 msgid "Type to search for emoji"
-msgstr ""
+msgstr "Teclegeu per a cercar un emoji"
 
 #: components/KeyboardStrip.qml:41
 msgctxt "@action:button"
 msgid "Paste"
-msgstr ""
+msgstr "Enganxa"
 
 #: components/LanguagePopup.qml:232
 msgid "Settings"
