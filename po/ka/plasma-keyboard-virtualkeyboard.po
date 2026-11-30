@@ -8,56 +8,56 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 20:02+0000\n"
-"PO-Revision-Date: 2026-10-16 07:03+0200\n"
+"PO-Revision-Date: 2026-11-29 06:27+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.10\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.10\n"
 
 #: components/emoji/EmojiPicker.qml:103
 msgctxt "@action:button"
 msgid "Back"
-msgstr ""
+msgstr "უკან"
 
 #: components/emoji/EmojiPicker.qml:114
 msgctxt "@action:button"
 msgid "Search emoji"
-msgstr ""
+msgstr "ემოჯის მოძებნა"
 
 #: components/emoji/EmojiPicker.qml:127
 msgctxt "@action:button"
 msgid "Backspace"
-msgstr ""
+msgstr "Backspace"
 
 #: components/emoji/EmojiSearchFieldContent.qml:48
 #: components/emoji/EmojiSearchStrip.qml:94
 msgctxt "@info:placeholder"
 msgid "Search emoji"
-msgstr ""
+msgstr "ემოჯის მოძებნა"
 
 #: components/emoji/EmojiSearchStrip.qml:84
 msgctxt "@action:button"
 msgid "Back to emoji picker"
-msgstr ""
+msgstr "დაბრუნება ემოჯის ამრჩევზე"
 
 #: components/emoji/EmojiSearchStrip.qml:140
 msgctxt "@info"
 msgid "No emoji found"
-msgstr ""
+msgstr "emoji ვერ მოიძებნა"
 
 #: components/emoji/EmojiSearchStrip.qml:140
 msgctxt "@info"
 msgid "Type to search for emoji"
-msgstr ""
+msgstr "აკრიფეთ ემოჯის მოსაძებნად"
 
 #: components/KeyboardStrip.qml:41
 msgctxt "@action:button"
 msgid "Paste"
-msgstr ""
+msgstr "ჩასმა"
 
 #: components/LanguagePopup.qml:232
 msgid "Settings"
