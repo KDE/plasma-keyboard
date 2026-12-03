@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 20:02+0000\n"
-"PO-Revision-Date: 2026-11-03 20:34+0900\n"
+"PO-Revision-Date: 2026-12-02 17:44+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -15,48 +15,48 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Lokalize 26.11.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #: components/emoji/EmojiPicker.qml:103
 msgctxt "@action:button"
 msgid "Back"
-msgstr ""
+msgstr "返回"
 
 #: components/emoji/EmojiPicker.qml:114
 msgctxt "@action:button"
 msgid "Search emoji"
-msgstr ""
+msgstr "搜尋表情符號"
 
 #: components/emoji/EmojiPicker.qml:127
 msgctxt "@action:button"
 msgid "Backspace"
-msgstr ""
+msgstr "Backspace"
 
 #: components/emoji/EmojiSearchFieldContent.qml:48
 #: components/emoji/EmojiSearchStrip.qml:94
 msgctxt "@info:placeholder"
 msgid "Search emoji"
-msgstr ""
+msgstr "搜尋表情符號"
 
 #: components/emoji/EmojiSearchStrip.qml:84
 msgctxt "@action:button"
 msgid "Back to emoji picker"
-msgstr ""
+msgstr "回到表情符號挑選器"
 
 #: components/emoji/EmojiSearchStrip.qml:140
 msgctxt "@info"
 msgid "No emoji found"
-msgstr ""
+msgstr "找不到表情符號"
 
 #: components/emoji/EmojiSearchStrip.qml:140
 msgctxt "@info"
 msgid "Type to search for emoji"
-msgstr ""
+msgstr "輸入以搜尋表情符號"
 
 #: components/KeyboardStrip.qml:41
 msgctxt "@action:button"
 msgid "Paste"
-msgstr ""
+msgstr "貼上"
 
 #: components/LanguagePopup.qml:232
 msgid "Settings"
