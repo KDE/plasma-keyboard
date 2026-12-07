@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-10-29 00:55+0000\n"
-"PO-Revision-Date: 2026-10-05 15:40+0300\n"
+"PO-Revision-Date: 2026-11-05 10:44+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -18,10 +18,8 @@ msgstr ""
 "X-Generator: Lokalize 25.04.0\n"
 
 #: ui/AddKeyboardLayoutPage.qml:10
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "Add Layout"
-msgstr "Näppäimistökielet"
+msgstr "Lisää asettelu"
 
 #: ui/KeyboardLayoutSelectorListView.qml:37
 msgid "Filter languages…"
@@ -34,73 +32,61 @@ msgstr "Suodata kieliä"
 #: ui/KeyboardLayoutSelectorListView.qml:51
 msgctxt "@option:check"
 msgid "Show all layouts"
-msgstr ""
+msgstr "Näytä kaikki asettelut"
 
 #: ui/KeyboardLayoutSelectorListView.qml:110
 msgid "%1 layout"
 msgid_plural "%1 layouts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 asettelu"
+msgstr[1] "%1 asettelua"
 
 #: ui/KeyboardLayoutSelectorListView.qml:111
 msgid "%1 of %2 selected"
-msgstr ""
+msgstr "%1/%2 valittu"
 
 #: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:75
 #: ui/main_mediacenter.qml:40
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "Keyboard Layouts"
-msgstr "Näppäimistökielet"
+msgstr "Näppäimistöasettelut"
 
 #: ui/KeyboardLayoutsPage.qml:16
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "On-Screen Keyboard Layouts"
-msgstr "Näppäimistökielet"
+msgstr "Näyttönäppäimistön näppäimistöasettelut"
 
 #: ui/KeyboardLayoutsPage.qml:21
 msgid "Add Layout…"
-msgstr ""
+msgstr "Lisää asettelu…"
 
 #: ui/KeyboardLayoutsPage.qml:37
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "No keyboard layouts selected"
-msgstr "Näppäimistökielet"
+msgstr "Näppäimistöasetteluja ei ole valittu"
 
 #: ui/KeyboardLayoutsPage.qml:38
-#, fuzzy
-#| msgid ""
-#| "No languages selected. The default keyboard layout for the system will be "
-#| "used."
 msgid "The default keyboard layout for the system will be used."
-msgstr "Kieliä ei ole valittu. Käytetään järjestelmän oletusasettelua."
+msgstr "Käytetään järjestelmän oletusnäppäimistöasettelua."
 
 #: ui/KeyboardLayoutsPage.qml:65
 msgctxt "Move the layout up a row"
 msgid "Move Up"
-msgstr ""
+msgstr "Siirrä ylemmäs"
 
 #: ui/KeyboardLayoutsPage.qml:78
 msgctxt "Move the layout down a row"
 msgid "Move Down"
-msgstr ""
+msgstr "Siirrä alemmas"
 
 #: ui/KeyboardLayoutsPage.qml:91
 msgctxt "Remove the layout"
 msgid "Remove"
-msgstr ""
+msgstr "Poista"
 
 #: ui/main.qml:24
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "Keyboard layouts:"
-msgstr "Näppäimistökielet"
+msgstr "Näppäimistöasettelut:"
 
 #: ui/main.qml:25
 msgid "Configure…"
-msgstr ""
+msgstr "Asetukset…"
 
 #: ui/main.qml:32
 msgid "Key press feedback:"
@@ -116,7 +102,7 @@ msgstr "Värinä"
 
 #: ui/main.qml:49 ui/main_handset.qml:62
 msgid "Character popup"
-msgstr ""
+msgstr "Merkin ponnahdus"
 
 #: ui/main.qml:57
 msgid "General:"
@@ -164,10 +150,8 @@ msgid "Whether to vibrate on key press"
 msgstr "Väristäänkö näppäinpainalluksista"
 
 #: ui/main_handset.qml:63
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show a character popup when pressing text keys"
-msgstr "Näytä ponnahdusikkuna pidettäessä näppäintä alhaalla"
+msgstr "Näytä merkin ponnahdusikkuna pidettäessä kirjainnäppäintä alhaalla"
 
 #: ui/main_handset.qml:82
 msgctxt "@title:group"
@@ -187,21 +171,18 @@ msgid "On-Screen Keyboard"
 msgstr "Näyttönäppäimistö"
 
 #: ui/main_mediacenter.qml:44
-#, fuzzy
-#| msgid ""
-#| "No languages selected. The default keyboard layout for the system will be "
-#| "used."
 msgid ""
 "No keyboard layouts selected, the default keyboard layout for the system "
 "will be used"
-msgstr "Kieliä ei ole valittu. Käytetään järjestelmän oletusasettelua."
+msgstr ""
+"Näppäimistöasetteluja ei ole valittu: käytetään järjestelmän oletusasettelua"
 
 #: ui/main_mediacenter.qml:46
 msgctxt "%1 is the number of enabled keyboard layouts"
 msgid "%1 keyboard layout selected"
 msgid_plural "%1 keyboard layouts selected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 näppäimistöasettelu valittu"
+msgstr[1] "%1 näppäimistöasettelua valittu"
 
 #: ui/main_mediacenter.qml:55
 msgid "Key press feedback"
