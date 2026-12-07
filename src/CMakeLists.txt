@@ -130,8 +130,6 @@ target_link_libraries(plasma-keyboard
     plasma-keyboard-virtualkeyboardplugin
 )
 
-qt6_import_qml_plugins(plasma-keyboard)
-
 if(PLASMA_KEYBOARD_SOUNDS_ENABLED)
     target_link_libraries(plasma-keyboard PRIVATE Qt::Multimedia)
 endif()
