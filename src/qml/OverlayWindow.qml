@@ -8,6 +8,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
+import org.kde.kirigami as Kirigami
+
 import org.kde.plasma.keyboard
 
 /**
@@ -34,8 +36,8 @@ InputPanelWindow {
     visible: controller.overlayVisible
     color: "transparent"
 
-    width: contentLoader.item ? contentLoader.item.implicitWidth : 100
-    height: contentLoader.item ? contentLoader.item.implicitHeight : 50
+    width: background.implicitWidth
+    height: background.implicitHeight
 
     Component.onCompleted: {
         root.initInputPanel(InputPanelRole.OverlayPanel);
@@ -55,6 +57,21 @@ InputPanelWindow {
                 contentLoader.item.handleNavigationKey(key);
             }
         }
+    }
+
+    Rectangle {
+        id: background
+        anchors.centerIn: parent
+        radius: Kirigami.Units.smallSpacing
+        color: Kirigami.Theme.backgroundColor
+        border.color: Kirigami.Theme.activeBackgroundColor
+        border.width: 1
+        visible: root.visible
+
+        property int inset: Kirigami.Units.smallSpacing
+
+        implicitWidth: ((contentLoader.item as Item)?.implicitWidth ?? 0) + inset * 2
+        implicitHeight: ((contentLoader.item as Item)?.implicitHeight ?? 0) + inset * 2
     }
 
     Loader {

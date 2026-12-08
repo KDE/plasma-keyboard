@@ -79,72 +79,57 @@ Item {
         }
     }
 
-    implicitWidth: background.implicitWidth
-    implicitHeight: background.implicitHeight
+    implicitWidth: row.implicitWidth
+    implicitHeight: row.implicitHeight
 
-    Rectangle {
-        id: background
+    Row {
+        id: row
         anchors.centerIn: parent
-        radius: Kirigami.Units.smallSpacing
-        color: Kirigami.Theme.backgroundColor
-        border.color: Kirigami.Theme.activeBackgroundColor
-        border.width: 1
-        visible: root.visible
+        spacing: Kirigami.Units.smallSpacing
 
-        property int inset: Kirigami.Units.smallSpacing
+        Repeater {
+            model: root.options
 
-        implicitWidth: row.implicitWidth + inset * 2
-        implicitHeight: row.implicitHeight + inset * 2
+            delegate: PlasmaComponents.Button {
+                id: delegate
 
-        Row {
-            id: row
-            anchors.centerIn: parent
-            spacing: Kirigami.Units.smallSpacing
+                required property string modelData
+                required property int index
 
-            Repeater {
-                model: root.options
+                flat: true
+                padding: Kirigami.Units.smallSpacing
 
-                delegate: PlasmaComponents.Button {
-                    id: delegate
+                // Highlight the selected index (if any) to provide visual feedback when
+                // navigating with arrow keys.
+                down: delegate.index === root.selectedIndex
 
-                    required property string modelData
-                    required property int index
+                onClicked: {
+                    root.characterSelected(delegate.modelData)
+                }
 
-                    flat: true
-                    padding: Kirigami.Units.smallSpacing
+                contentItem: Column {
+                    spacing: Kirigami.Units.smallSpacing
 
-                    // Highlight the selected index (if any) to provide visual feedback when
-                    // navigating with arrow keys.
-                    down: delegate.index === root.selectedIndex
-
-                    onClicked: {
-                        root.characterSelected(delegate.modelData)
+                    Text {
+                        text: delegate.modelData
+                        font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.2
+                        font.weight: Font.Medium
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        color: Kirigami.Theme.textColor
                     }
 
-                    contentItem: Column {
-                        spacing: Kirigami.Units.smallSpacing
-
-                        Text {
-                            text: delegate.modelData
-                            font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.2
-                            font.weight: Font.Medium
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            color: Kirigami.Theme.textColor
-                        }
-
-                        Text {
-                            // Only show number hints for the first 9 candidates
-                            // (keys 1–9). Candidates beyond index 8 can still be
-                            // selected by tapping but have no keyboard shortcut.
-                            //
-                            // We use opacity rather than visible so even options without a number
-                            // hint still have the same layout / selection appearance as those with hints.
-                            opacity: delegate.index < 9 ? 1 : 0
-                            text: delegate.index + 1
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            color: Kirigami.Theme.disabledTextColor
-                            anchors.horizontalCenter: parent.horizontalCenter
-                        }
+                    Text {
+                        // Only show number hints for the first 9 candidates
+                        // (keys 1–9). Candidates beyond index 8 can still be
+                        // selected by tapping but have no keyboard shortcut.
+                        //
+                        // We use opacity rather than visible so even options without a number
+                        // hint still have the same layout / selection appearance as those with hints.
+                        opacity: delegate.index < 9 ? 1 : 0
+                        text: delegate.index + 1
+                        font.pointSize: Kirigami.Theme.smallFont.pointSize
+                        color: Kirigami.Theme.disabledTextColor
+                        anchors.horizontalCenter: parent.horizontalCenter
                     }
                 }
             }
