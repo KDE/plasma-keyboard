@@ -1,0 +1,62 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-keyboard-virtualkeyboard\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-26 20:02+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: components/emoji/EmojiPicker.qml:103
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Orqaga"
+
+#: components/emoji/EmojiPicker.qml:114
+msgctxt "@action:button"
+msgid "Search emoji"
+msgstr "Emoji qidiriş"
+
+#: components/emoji/EmojiPicker.qml:127
+msgctxt "@action:button"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: components/emoji/EmojiSearchFieldContent.qml:48
+#: components/emoji/EmojiSearchStrip.qml:94
+msgctxt "@info:placeholder"
+msgid "Search emoji"
+msgstr "Emoji qidiriş"
+
+#: components/emoji/EmojiSearchStrip.qml:84
+msgctxt "@action:button"
+msgid "Back to emoji picker"
+msgstr "Emoji tanlagiçga qaytiş"
+
+#: components/emoji/EmojiSearchStrip.qml:140
+msgctxt "@info"
+msgid "No emoji found"
+msgstr "Emoji topilmadi"
+
+#: components/emoji/EmojiSearchStrip.qml:140
+msgctxt "@info"
+msgid "Type to search for emoji"
+msgstr "Emoji qidiriş uçun yozing"
+
+#: components/KeyboardStrip.qml:41
+msgctxt "@action:button"
+msgid "Paste"
+msgstr "Joylaş"
+
+#: components/LanguagePopup.qml:232
+msgid "Settings"
+msgstr "Sozlamalar"

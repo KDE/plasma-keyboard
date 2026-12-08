@@ -1,0 +1,238 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_plasmakeyboard\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-29 00:55+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ui/AddKeyboardLayoutPage.qml:10
+msgid "Add Layout"
+msgstr "Tartib qöşiş"
+
+#: ui/KeyboardLayoutSelectorListView.qml:37
+msgid "Filter languages…"
+msgstr "Tillarni filtrlaş…"
+
+#: ui/KeyboardLayoutSelectorListView.qml:38
+msgid "Filter languages"
+msgstr "Tillarni filtrlaş"
+
+#: ui/KeyboardLayoutSelectorListView.qml:51
+msgctxt "@option:check"
+msgid "Show all layouts"
+msgstr "Barça tartiblarni körsatiş"
+
+#: ui/KeyboardLayoutSelectorListView.qml:110
+msgid "%1 layout"
+msgid_plural "%1 layouts"
+msgstr[0] "%1 ta terim"
+msgstr[1] "%1 ta terim"
+
+#: ui/KeyboardLayoutSelectorListView.qml:111
+msgid "%1 of %2 selected"
+msgstr "%2 tadan %1 ta tanlandi"
+
+#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:75
+#: ui/main_mediacenter.qml:40
+msgid "Keyboard Layouts"
+msgstr "Klaviatura tartiblari"
+
+#: ui/KeyboardLayoutsPage.qml:16
+msgid "On-Screen Keyboard Layouts"
+msgstr "Ekran klaviaturasi tartiblari"
+
+#: ui/KeyboardLayoutsPage.qml:21
+msgid "Add Layout…"
+msgstr "Tartib qöşiş…"
+
+#: ui/KeyboardLayoutsPage.qml:37
+msgid "No keyboard layouts selected"
+msgstr "Klaviatura tartiblari tanlanmagan"
+
+#: ui/KeyboardLayoutsPage.qml:38
+msgid "The default keyboard layout for the system will be used."
+msgstr "Tizim uçun standart klaviatura tartibi işlatiladi."
+
+#: ui/KeyboardLayoutsPage.qml:65
+msgctxt "Move the layout up a row"
+msgid "Move Up"
+msgstr "Yuqoriga köçiriş"
+
+#: ui/KeyboardLayoutsPage.qml:78
+msgctxt "Move the layout down a row"
+msgid "Move Down"
+msgstr "Pastga köçiriş"
+
+#: ui/KeyboardLayoutsPage.qml:91
+msgctxt "Remove the layout"
+msgid "Remove"
+msgstr "Olib taşlaş"
+
+#: ui/main.qml:24
+msgid "Keyboard layouts:"
+msgstr "Klaviatura tartiblari:"
+
+#: ui/main.qml:25
+msgid "Configure…"
+msgstr "Sozlaş…"
+
+#: ui/main.qml:32
+msgid "Key press feedback:"
+msgstr "Tugma bosilişi aks-sadosi:"
+
+#: ui/main.qml:33 ui/main_handset.qml:40
+msgid "Sound"
+msgstr "Tovuş"
+
+#: ui/main.qml:41 ui/main_handset.qml:51 ui/main_mediacenter.qml:75
+msgid "Vibration"
+msgstr "Tebraniş"
+
+#: ui/main.qml:49 ui/main_handset.qml:62
+msgid "Character popup"
+msgstr "Belgilar qalqib çiquvçi oynasi"
+
+#: ui/main.qml:57
+msgid "General:"
+msgstr "Umumiy:"
+
+#: ui/main.qml:58 ui/main_handset.qml:88
+msgid "Keyboard navigation"
+msgstr "Klaviatura navigatsiyasi"
+
+#: ui/main.qml:66 ui/main_handset.qml:99 ui/main_mediacenter.qml:95
+msgid "Auto-capitalization"
+msgstr "Avtomatik boş harf"
+
+#: ui/main.qml:74
+msgid "Alternate characters:"
+msgstr "Muqobil belgilar:"
+
+#: ui/main.qml:75
+msgid "Show popup when holding a key"
+msgstr "Tugmani uşlab turganda oynaçani körsatiş"
+
+#: ui/main.qml:83
+msgid "Hold delay:"
+msgstr "Uşlab turiş keçikişi:"
+
+#: ui/main.qml:93
+msgid "milliseconds"
+msgstr "millisoniya"
+
+#: ui/main_handset.qml:29
+msgid "Test the virtual keyboard…"
+msgstr "Virtual klaviaturani sinaş…"
+
+#: ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "Feedback"
+msgstr "Aks-sado"
+
+#: ui/main_handset.qml:41
+msgid "Whether to emit a sound on key press"
+msgstr "Tugma bosilganda tovuş çiqariş kerakmi yoki yöq"
+
+#: ui/main_handset.qml:52
+msgid "Whether to vibrate on key press"
+msgstr "Tugma bosilganda tebraniş kerakmi yoki yöq"
+
+#: ui/main_handset.qml:63
+msgid "Show a character popup when pressing text keys"
+msgstr "Matn tugmalari bosilganda belgilar oynaçasini körsatiş"
+
+#: ui/main_handset.qml:82
+msgctxt "@title:group"
+msgid "General"
+msgstr "Umumiy"
+
+#: ui/main_handset.qml:89
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "Klaviaturada harakatlaniş uçun strelka tugmalaridan foydalaniş"
+
+#: ui/main_handset.qml:100 ui/main_mediacenter.qml:96
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Jumlalarning birinçi harfini avtomatik boş harf bilan yoziş"
+
+#: ui/main_mediacenter.qml:19
+msgid "On-Screen Keyboard"
+msgstr "Ekrandagi klaviatura"
+
+#: ui/main_mediacenter.qml:44
+msgid ""
+"No keyboard layouts selected, the default keyboard layout for the system "
+"will be used"
+msgstr ""
+"Klaviatura tartiblari tanlanmagan, tizim uçun standart klaviatura tartibi "
+"işlatiladi"
+
+#: ui/main_mediacenter.qml:46
+msgctxt "%1 is the number of enabled keyboard layouts"
+msgid "%1 keyboard layout selected"
+msgid_plural "%1 keyboard layouts selected"
+msgstr[0] "%1 ta klaviatura terimi tanlandi"
+msgstr[1] "%1 ta klaviatura terimi tanlandi"
+
+#: ui/main_mediacenter.qml:55
+msgid "Key press feedback"
+msgstr "Tugma bosilişi aks-sadosi"
+
+#: ui/main_mediacenter.qml:64
+msgctxt "This is a noun"
+msgid "Sound"
+msgstr "Tovuş"
+
+#: ui/main_mediacenter.qml:65
+msgid "A sound will play when a key is pressed"
+msgstr "Tugma bosilganda tovuş yangraydi"
+
+#: ui/main_mediacenter.qml:76
+msgid "If supported, the device will vibrate when a key is pressed"
+msgstr "Qöllab-quvvatlansa, tugma bosilganda qurilma tebranadi"
+
+#: ui/main_mediacenter.qml:86
+msgid "General"
+msgstr "Umumiy"
+
+#: ui/main_mediacenter.qml:106
+msgctxt "'Alternate' is an adjective here"
+msgid "Alternate characters"
+msgstr "Muqobil belgilar"
+
+#: ui/main_mediacenter.qml:115
+msgid "Show overlay when holding a key"
+msgstr "Tugmani uşlab turganda qoplamani körsatiş"
+
+#: ui/main_mediacenter.qml:116
+msgid ""
+"Long-pressing a key on a physical keyboard will show an overlay with "
+"alternate versions of the selected character, if available"
+msgstr ""
+"Jismoniy klaviaturada tugmani bosib turiş tanlangan belgining muqobil "
+"variantlari (agar mavjud bölsa) bilan qoplamani körsatadi"
+
+#: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
+msgctxt "How long a key must be held before triggering an action"
+msgid "Hold delay"
+msgstr "Uşlab turiş keçikişi"
+
+#: ui/main_mediacenter.qml:127
+msgid "How long a key must be held before the overlay shows"
+msgstr "Qoplama körsatilgunga qadar tugma qança vaqt uşlab turilişi kerak"
+
+#: ui/main_mediacenter.qml:131 ui/main_mediacenter.qml:171
+msgid "%1 millisecond"
+msgid_plural "%1 milliseconds"
+msgstr[0] "%1 millisoniya"
+msgstr[1] "%1 millisoniya"
