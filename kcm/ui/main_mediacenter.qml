@@ -1,8 +1,8 @@
 /*
-    SPDX-FileCopyrightText: 2025 Devin Lin <devin@kde.org>
-
-    SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
-*/
+     SPDX-FileCopyrightText: 2025 Devin Lin <devin@kde.org>
+ 
+     SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
 
 import QtQuick
 import QtQuick.Window
@@ -34,6 +34,26 @@ KCM.SimpleKCM {
         id: column
         KeyNavigation.left: keyboardSettingsView.KeyNavigation.left
         spacing: 0
+
+        QQC2.Label {
+            id: generalLabel
+            text: i18n("General")
+            font.pixelSize: Bigscreen.Units.headingFontPixelSize
+
+            Layout.topMargin: Kirigami.Units.gridUnit
+            Layout.bottomMargin: Kirigami.Units.gridUnit
+        }
+
+        Bigscreen.SwitchDelegate {
+            id: autoCapitalizationButton
+            text: i18n("Auto-capitalization")
+            description: i18n("Automatically capitalize the first letter of sentences")
+            KeyNavigation.up: vibrationOnKeypressButton
+            KeyNavigation.down: altCharsPopupButton
+
+            checked: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled
+            onCheckedChanged: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled = checked
+        }
 
         Bigscreen.ButtonDelegate {
             id: changeLayoutsButton
@@ -82,26 +102,6 @@ KCM.SimpleKCM {
         }
 
         QQC2.Label {
-            id: generalLabel
-            text: i18n("General")
-            font.pixelSize: Bigscreen.Units.headingFontPixelSize
-
-            Layout.topMargin: Kirigami.Units.gridUnit
-            Layout.bottomMargin: Kirigami.Units.gridUnit
-        }
-
-        Bigscreen.SwitchDelegate {
-            id: autoCapitalizationButton
-            text: i18n("Auto-capitalization")
-            description: i18n("Automatically capitalize the first letter of sentences")
-            KeyNavigation.up: vibrationOnKeypressButton
-            KeyNavigation.down: altCharsPopupButton
-
-            checked: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled
-            onCheckedChanged: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled = checked
-        }
-
-        QQC2.Label {
             id: altCharsLabel
             text: i18nc("'Alternate' is an adjective here", "Alternate characters")
             font.pixelSize: Bigscreen.Units.headingFontPixelSize
@@ -123,7 +123,7 @@ KCM.SimpleKCM {
 
         Bigscreen.ButtonDelegate {
             id: altCharsHoldDelayButton
-            text: i18nc("How long a key must be held before triggering an action", "Hold delay")
+            text: i18nc("How long a key must be held before triggering an action", "Hold duration")
             description: i18n("How long a key must be held before the overlay shows")
             enabled: altCharsPopupButton.checked
             KeyNavigation.up: altCharsPopupButton
@@ -137,7 +137,7 @@ KCM.SimpleKCM {
 
             Bigscreen.Dialog {
                 id: altCharsHoldDelayDialog
-                title: i18nc("How long a key must be held before triggering an action", "Hold delay")
+                title: i18nc("How long a key must be held before triggering an action", "Hold duration")
                 standardButtons: Bigscreen.Dialog.Save | Bigscreen.Dialog.Cancel
 
                 onOpened: scaleSlider.forceActiveFocus()

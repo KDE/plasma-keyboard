@@ -31,6 +31,43 @@ KCM.SimpleKCM {
         }
 
         FormCard.FormHeader {
+            title: i18nc("@title:group", "General")
+        }
+
+        FormCard.FormCard {
+            FormCard.FormSwitchDelegate {
+                id: keyboardNavigationEnabled
+                text: i18n("Keyboard navigation")
+                description: i18n("Whether to use the arrow keys to navigate the keyboard")
+
+                checked: kcm.plasmaKeyboardSettings.keyboardNavigationEnabled
+                onCheckedChanged: kcm.plasmaKeyboardSettings.keyboardNavigationEnabled = checked
+            }
+
+            FormCard.FormDelegateSeparator {}
+
+            FormCard.FormSwitchDelegate {
+                id: autoCapitalizationEnabled
+                text: i18n("Auto-capitalization")
+                description: i18n("Automatically capitalize the first letter of sentences")
+
+                checked: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled
+                onCheckedChanged: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled = checked
+            }
+        }
+
+        FormCard.FormCard {
+            Layout.topMargin: Kirigami.Units.largeSpacing
+
+            FormCard.FormButtonDelegate {
+                id: layoutList
+                text: i18n("Keyboard Layouts")
+                icon.name: 'languages'
+                onClicked: kcm.push("KeyboardLayoutsPage.qml")
+            }
+        }
+
+        FormCard.FormHeader {
             title: i18nc("@title:group", "Feedback")
         }
 
@@ -64,43 +101,6 @@ KCM.SimpleKCM {
 
                 checked: kcm.plasmaKeyboardSettings.characterPopupEnabled
                 onCheckedChanged: kcm.plasmaKeyboardSettings.characterPopupEnabled = checked
-            }
-        }
-
-        FormCard.FormCard {
-            Layout.topMargin: Kirigami.Units.largeSpacing
-
-            FormCard.FormButtonDelegate {
-                id: layoutList
-                text: i18n("Keyboard Layouts")
-                icon.name: 'languages'
-                onClicked: kcm.push("KeyboardLayoutsPage.qml")
-            }
-        }
-
-        FormCard.FormHeader {
-            title: i18nc("@title:group", "General")
-        }
-
-        FormCard.FormCard {
-            FormCard.FormSwitchDelegate {
-                id: keyboardNavigationEnabled
-                text: i18n("Keyboard navigation")
-                description: i18n("Whether to use the arrow keys to navigate the keyboard")
-
-                checked: kcm.plasmaKeyboardSettings.keyboardNavigationEnabled
-                onCheckedChanged: kcm.plasmaKeyboardSettings.keyboardNavigationEnabled = checked
-            }
-
-            FormCard.FormDelegateSeparator {}
-
-            FormCard.FormSwitchDelegate {
-                id: autoCapitalizationEnabled
-                text: i18n("Auto-capitalization")
-                description: i18n("Automatically capitalize the first letter of sentences")
-
-                checked: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled
-                onCheckedChanged: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled = checked
             }
         }
     }
