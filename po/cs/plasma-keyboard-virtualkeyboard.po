@@ -1,0 +1,65 @@
+# Czech translations for plasma-keyboard package.
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the plasma-keyboard package.
+# SPDX-FileCopyrightText: 2026 Libor Filípek <libor.filipek@gmail.com>
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-keyboard\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-26 20:02+0000\n"
+"PO-Revision-Date: 2026-12-08 13:52+0100\n"
+"Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
+"Language-Team: Czech <kde-i18n-doc@kde.org>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#: components/emoji/EmojiPicker.qml:103
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Zpět"
+
+#: components/emoji/EmojiPicker.qml:114
+msgctxt "@action:button"
+msgid "Search emoji"
+msgstr "Najít emotikon"
+
+#: components/emoji/EmojiPicker.qml:127
+msgctxt "@action:button"
+msgid "Backspace"
+msgstr "Zpět"
+
+#: components/emoji/EmojiSearchFieldContent.qml:48
+#: components/emoji/EmojiSearchStrip.qml:94
+msgctxt "@info:placeholder"
+msgid "Search emoji"
+msgstr "Najít emotikon"
+
+#: components/emoji/EmojiSearchStrip.qml:84
+msgctxt "@action:button"
+msgid "Back to emoji picker"
+msgstr "Zpět na výběr emotikonu"
+
+#: components/emoji/EmojiSearchStrip.qml:140
+msgctxt "@info"
+msgid "No emoji found"
+msgstr "Nebyly nalezeny žádné emotikony"
+
+#: components/emoji/EmojiSearchStrip.qml:140
+msgctxt "@info"
+msgid "Type to search for emoji"
+msgstr "Zadejte text pro vyhledání emotikonu"
+
+#: components/KeyboardStrip.qml:41
+msgctxt "@action:button"
+msgid "Paste"
+msgstr "Vložit"
+
+#: components/LanguagePopup.qml:232
+msgid "Settings"
+msgstr "Nastavení"
