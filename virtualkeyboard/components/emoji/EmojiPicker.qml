@@ -8,6 +8,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kemoji as KEmoji
 import org.kde.plasma.keyboard
@@ -20,6 +21,11 @@ pragma ComponentBehavior: Bound
 
 Item {
     id: root
+
+    KI18nContext {
+        id: _tr
+        translationDomain: "kcm_plasmakeyboard"
+    }
 
     required property EmojiController emojiController
     required property InputEngine inputEngine
@@ -100,7 +106,7 @@ Item {
                 onClicked: root.emojiController.close()
 
                 Accessible.role: Accessible.Button
-                Accessible.name: i18nc("@action:button", "Back")
+                Accessible.name: _tr.i18nc("@action:button", "Back")
             }
 
             ActionKey {
@@ -111,7 +117,7 @@ Item {
                 onClicked: root.emojiController.startSearch()
 
                 Accessible.role: Accessible.Button
-                Accessible.name: i18nc("@action:button", "Search emoji")
+                Accessible.name: _tr.i18nc("@action:button", "Search emoji")
 
                 EmojiSearchFieldContent {
                     keyItem: searchKey
@@ -124,7 +130,7 @@ Item {
                 weight: 150
 
                 Accessible.role: Accessible.Button
-                Accessible.name: i18nc("@action:button", "Backspace")
+                Accessible.name: _tr.i18nc("@action:button", "Backspace")
             }
         }
 

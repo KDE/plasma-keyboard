@@ -8,6 +8,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kemoji as KEmoji
 import org.kde.plasma.keyboard
@@ -20,6 +21,11 @@ pragma ComponentBehavior: Bound
 
 Rectangle {
     id: root
+
+    KI18nContext {
+        id: _tr
+        translationDomain: "kcm_plasmakeyboard"
+    }
 
     required property EmojiController emojiController
 
@@ -81,7 +87,7 @@ Rectangle {
                 onClicked: root.emojiController.stopSearch()
 
                 Accessible.role: Accessible.Button
-                Accessible.name: i18nc("@action:button", "Back to emoji picker")
+                Accessible.name: _tr.i18nc("@action:button", "Back to emoji picker")
             }
 
             AbstractKey {
@@ -91,7 +97,7 @@ Rectangle {
                 functionKey: true
 
                 Accessible.role: Accessible.StaticText
-                Accessible.name: root.query.length > 0 ? root.query : i18nc("@info:placeholder", "Search emoji")
+                Accessible.name: root.query.length > 0 ? root.query : _tr.i18nc("@info:placeholder", "Search emoji")
 
                 EmojiSearchFieldContent {
                     keyItem: searchField
@@ -137,7 +143,7 @@ Rectangle {
             QQC2.Label {
                 anchors.centerIn: parent
                 visible: resultView.count === 0
-                text: root.query.length > 0 ? i18nc("@info", "No emoji found") : i18nc("@info", "Type to search for emoji")
+                text: root.query.length > 0 ? _tr.i18nc("@info", "No emoji found") : _tr.i18nc("@info", "Type to search for emoji")
                 color: BreezeConstants.selectionListTextColor
                 opacity: 0.7
                 font.family: BreezeConstants.fontFamily
