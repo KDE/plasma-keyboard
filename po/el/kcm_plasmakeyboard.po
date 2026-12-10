@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-29 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 15:42+0000\n"
 "PO-Revision-Date: 2026-11-21 17:21+0200\n"
 "Last-Translator: Petros Vidalis <pvidalis@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -46,8 +46,8 @@ msgstr[1] "%1 διατάξεις"
 msgid "%1 of %2 selected"
 msgstr "Επιλέχθηκαν %1 από %2"
 
-#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:75
-#: ui/main_mediacenter.qml:40
+#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:64
+#: ui/main_mediacenter.qml:60
 msgid "Keyboard Layouts"
 msgstr "Διατάξεις πληκτρολογίου"
 
@@ -83,55 +83,74 @@ msgctxt "Remove the layout"
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: ui/main.qml:24
-msgid "Keyboard layouts:"
-msgstr "Διατάξεις πληκτρολογίου:"
+#: ui/main.qml:19 ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "General"
+msgstr "Γενικά"
 
-#: ui/main.qml:25
-msgid "Configure…"
-msgstr "Διαμόρφωση…"
-
-#: ui/main.qml:32
-msgid "Key press feedback:"
-msgstr "Ανάδραση κατά το πάτημα πλήκτρου:"
-
-#: ui/main.qml:33 ui/main_handset.qml:40
-msgid "Sound"
-msgstr "Ήχος"
-
-#: ui/main.qml:41 ui/main_handset.qml:51 ui/main_mediacenter.qml:75
-msgid "Vibration"
-msgstr "Δόνηση"
-
-#: ui/main.qml:49 ui/main_handset.qml:62
-msgid "Character popup"
-msgstr "Αναδυόμενη προεπισκόπηση χαρακτήρα"
-
-#: ui/main.qml:57
-msgid "General:"
-msgstr "Γενικά:"
-
-#: ui/main.qml:58 ui/main_handset.qml:88
-msgid "Keyboard navigation"
-msgstr "Πλοήγηση με το πληκτρολόγιο"
-
-#: ui/main.qml:66 ui/main_handset.qml:99 ui/main_mediacenter.qml:95
+#: ui/main.qml:26 ui/main_handset.qml:51 ui/main_mediacenter.qml:49
 msgid "Auto-capitalization"
 msgstr "Αυτόματη χρήση κεφαλαίων"
 
-#: ui/main.qml:74
-msgid "Alternate characters:"
-msgstr "Εναλλακτικοί χαρακτήρες:"
+#: ui/main.qml:27
+#, fuzzy
+#| msgid "Automatically capitalize the first letter of sentences"
+msgctxt "@info:usagetip"
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Αυτόματη μετατροπή του πρώτου γράμματος κάθε πρότασης σε κεφαλαίο"
 
-#: ui/main.qml:75
-msgid "Show popup when holding a key"
-msgstr "Εμφάνιση αναδυόμενου πλαισίου με παρατεταμένο πάτημα πλήκτρου"
+#: ui/main.qml:39 ui/main_handset.qml:40
+msgid "Keyboard navigation"
+msgstr "Πλοήγηση με το πληκτρολόγιο"
 
-#: ui/main.qml:83
-msgid "Hold delay:"
-msgstr "Καθυστέρηση παρατεταμένου πατήματος:"
+#: ui/main.qml:40
+#, fuzzy
+#| msgid "Whether to use the arrow keys to navigate the keyboard"
+msgctxt "@info:usagetip"
+msgid "Use the arrow keys to navigate the keyboard"
+msgstr "Αν θα χρησιμοποιούνται τα βέλη για πλοήγηση στο πληκτρολόγιο"
+
+#: ui/main.qml:51
+#, fuzzy
+#| msgid "On-Screen Keyboard Layouts"
+msgctxt "@action:button"
+msgid "Configure Keyboard Layouts…"
+msgstr "Διατάξεις εικονικού πληκτρολογίου"
+
+#: ui/main.qml:59
+#, fuzzy
+#| msgid "Key press feedback"
+msgctxt "@title:group"
+msgid "Key Press Feedback"
+msgstr "Ανάδραση κατά το πάτημα πλήκτρου"
+
+#: ui/main.qml:64 ui/main_handset.qml:77
+msgid "Sound"
+msgstr "Ήχος"
+
+#: ui/main.qml:74 ui/main_handset.qml:88 ui/main_mediacenter.qml:95
+msgid "Vibration"
+msgstr "Δόνηση"
+
+#: ui/main.qml:84 ui/main_handset.qml:99
+msgid "Character popup"
+msgstr "Αναδυόμενη προεπισκόπηση χαρακτήρα"
 
 #: ui/main.qml:93
+#, fuzzy
+#| msgctxt "'Alternate' is an adjective here"
+#| msgid "Alternate characters"
+msgctxt "@title:group"
+msgid "Alternate Characters"
+msgstr "Εναλλακτικοί χαρακτήρες"
+
+#: ui/main.qml:98
+#, fuzzy
+#| msgid "Show popup when holding a key"
+msgid "Show popup when holding a key for:"
+msgstr "Εμφάνιση αναδυόμενου πλαισίου με παρατεταμένο πάτημα πλήκτρου"
+
+#: ui/main.qml:116
 msgid "milliseconds"
 msgstr "χιλιοστά του δευτερολέπτου"
 
@@ -139,42 +158,41 @@ msgstr "χιλιοστά του δευτερολέπτου"
 msgid "Test the virtual keyboard…"
 msgstr "Δοκιμή του εικονικού πληκτρολογίου…"
 
-#: ui/main_handset.qml:34
+#: ui/main_handset.qml:41
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "Αν θα χρησιμοποιούνται τα βέλη για πλοήγηση στο πληκτρολόγιο"
+
+#: ui/main_handset.qml:52 ui/main_mediacenter.qml:50
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Αυτόματη μετατροπή του πρώτου γράμματος κάθε πρότασης σε κεφαλαίο"
+
+#: ui/main_handset.qml:71
 msgctxt "@title:group"
 msgid "Feedback"
 msgstr "Ανάδραση"
 
-#: ui/main_handset.qml:41
+#: ui/main_handset.qml:78
 msgid "Whether to emit a sound on key press"
 msgstr "Αν θα ακούγεται ήχος κατά το πάτημα πλήκτρου"
 
-#: ui/main_handset.qml:52
+#: ui/main_handset.qml:89
 msgid "Whether to vibrate on key press"
 msgstr "Αν θα δονείται η συσκευή κατά το πάτημα πλήκτρου"
 
-#: ui/main_handset.qml:63
+#: ui/main_handset.qml:100
 msgid "Show a character popup when pressing text keys"
 msgstr ""
 "Αναδυόμενη εμφάνιση του χαρακτήρα όταν πατάτε πλήκτρα εισαγωγής κειμένου"
-
-#: ui/main_handset.qml:82
-msgctxt "@title:group"
-msgid "General"
-msgstr "Γενικά"
-
-#: ui/main_handset.qml:89
-msgid "Whether to use the arrow keys to navigate the keyboard"
-msgstr "Αν θα χρησιμοποιούνται τα βέλη για πλοήγηση στο πληκτρολόγιο"
-
-#: ui/main_handset.qml:100 ui/main_mediacenter.qml:96
-msgid "Automatically capitalize the first letter of sentences"
-msgstr "Αυτόματη μετατροπή του πρώτου γράμματος κάθε πρότασης σε κεφαλαίο"
 
 #: ui/main_mediacenter.qml:19
 msgid "On-Screen Keyboard"
 msgstr "Εικονικό πληκτρολόγιο"
 
-#: ui/main_mediacenter.qml:44
+#: ui/main_mediacenter.qml:40
+msgid "General"
+msgstr "Γενικά"
+
+#: ui/main_mediacenter.qml:64
 msgid ""
 "No keyboard layouts selected, the default keyboard layout for the system "
 "will be used"
@@ -182,34 +200,30 @@ msgstr ""
 "Δεν έχει επιλεγεί διάταξη πληκτρολογίου. Θα χρησιμοποιηθεί η προεπιλεγμένη "
 "διάταξη του συστήματος"
 
-#: ui/main_mediacenter.qml:46
+#: ui/main_mediacenter.qml:66
 msgctxt "%1 is the number of enabled keyboard layouts"
 msgid "%1 keyboard layout selected"
 msgid_plural "%1 keyboard layouts selected"
 msgstr[0] "Επιλέχθηκε %1 διάταξη πληκτρολογίου"
 msgstr[1] "Επιλέχθηκαν %1 διατάξεις πληκτρολογίου"
 
-#: ui/main_mediacenter.qml:55
+#: ui/main_mediacenter.qml:75
 msgid "Key press feedback"
 msgstr "Ανάδραση κατά το πάτημα πλήκτρου"
 
-#: ui/main_mediacenter.qml:64
+#: ui/main_mediacenter.qml:84
 msgctxt "This is a noun"
 msgid "Sound"
 msgstr "Ήχος"
 
-#: ui/main_mediacenter.qml:65
+#: ui/main_mediacenter.qml:85
 msgid "A sound will play when a key is pressed"
 msgstr "Θα ακούγεται ήχος όταν πατάτε ένα πλήκτρο"
 
-#: ui/main_mediacenter.qml:76
+#: ui/main_mediacenter.qml:96
 msgid "If supported, the device will vibrate when a key is pressed"
 msgstr ""
 "Η συσκευή θα δονείται όταν πατάτε ένα πλήκτρο, εφόσον υποστηρίζει δόνηση"
-
-#: ui/main_mediacenter.qml:86
-msgid "General"
-msgstr "Γενικά"
 
 #: ui/main_mediacenter.qml:106
 msgctxt "'Alternate' is an adjective here"
@@ -230,8 +244,11 @@ msgstr ""
 "υπάρχουν"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
+#, fuzzy
+#| msgctxt "How long a key must be held before triggering an action"
+#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
-msgid "Hold delay"
+msgid "Hold duration"
 msgstr "Καθυστέρηση παρατεταμένου πατήματος"
 
 #: ui/main_mediacenter.qml:127
@@ -244,3 +261,21 @@ msgid "%1 millisecond"
 msgid_plural "%1 milliseconds"
 msgstr[0] "%1 χιλιοστό του δευτερολέπτου"
 msgstr[1] "%1 χιλιοστά του δευτερολέπτου"
+
+#~ msgid "Keyboard layouts:"
+#~ msgstr "Διατάξεις πληκτρολογίου:"
+
+#~ msgid "Configure…"
+#~ msgstr "Διαμόρφωση…"
+
+#~ msgid "Key press feedback:"
+#~ msgstr "Ανάδραση κατά το πάτημα πλήκτρου:"
+
+#~ msgid "General:"
+#~ msgstr "Γενικά:"
+
+#~ msgid "Alternate characters:"
+#~ msgstr "Εναλλακτικοί χαρακτήρες:"
+
+#~ msgid "Hold delay:"
+#~ msgstr "Καθυστέρηση παρατεταμένου πατήματος:"

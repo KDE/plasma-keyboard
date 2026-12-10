@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-29 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 15:42+0000\n"
 "PO-Revision-Date: 2026-10-29 16:12+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -47,8 +47,8 @@ msgstr[3] "%1 розкладка"
 msgid "%1 of %2 selected"
 msgstr "Позначено %1 з %2"
 
-#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:75
-#: ui/main_mediacenter.qml:40
+#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:64
+#: ui/main_mediacenter.qml:60
 msgid "Keyboard Layouts"
 msgstr "Розкладки клавіатури"
 
@@ -83,55 +83,76 @@ msgctxt "Remove the layout"
 msgid "Remove"
 msgstr "Вилучити"
 
-#: ui/main.qml:24
-msgid "Keyboard layouts:"
-msgstr "Розкладки клавіатури:"
+#: ui/main.qml:19 ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "General"
+msgstr "Загальне"
 
-#: ui/main.qml:25
-msgid "Configure…"
-msgstr "Налаштувати…"
-
-#: ui/main.qml:32
-msgid "Key press feedback:"
-msgstr "Реакція на натискання клавіші:"
-
-#: ui/main.qml:33 ui/main_handset.qml:40
-msgid "Sound"
-msgstr "Звук"
-
-#: ui/main.qml:41 ui/main_handset.qml:51 ui/main_mediacenter.qml:75
-msgid "Vibration"
-msgstr "Вібрація"
-
-#: ui/main.qml:49 ui/main_handset.qml:62
-msgid "Character popup"
-msgstr "Контекстна панель символів"
-
-#: ui/main.qml:57
-msgid "General:"
-msgstr "Загальне:"
-
-#: ui/main.qml:58 ui/main_handset.qml:88
-msgid "Keyboard navigation"
-msgstr "Навігація за допомогою клавіатури"
-
-#: ui/main.qml:66 ui/main_handset.qml:99 ui/main_mediacenter.qml:95
+#: ui/main.qml:26 ui/main_handset.qml:51 ui/main_mediacenter.qml:49
 msgid "Auto-capitalization"
 msgstr "Автоматична перша велика літера"
 
-#: ui/main.qml:74
-msgid "Alternate characters:"
-msgstr "Альтернативні символи:"
+#: ui/main.qml:27
+#, fuzzy
+#| msgid "Automatically capitalize the first letter of sentences"
+msgctxt "@info:usagetip"
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Автоматично робити великою першу літеру речення"
 
-#: ui/main.qml:75
-msgid "Show popup when holding a key"
-msgstr "Показувати контекстну панель при утримання клавіші"
+#: ui/main.qml:39 ui/main_handset.qml:40
+msgid "Keyboard navigation"
+msgstr "Навігація за допомогою клавіатури"
 
-#: ui/main.qml:83
-msgid "Hold delay:"
-msgstr "Затримка утримання:"
+#: ui/main.qml:40
+#, fuzzy
+#| msgid "Whether to use the arrow keys to navigate the keyboard"
+msgctxt "@info:usagetip"
+msgid "Use the arrow keys to navigate the keyboard"
+msgstr ""
+"Визначає, чи слід використовувати клавіші зі стрілками для навігації з "
+"клавіатури"
+
+#: ui/main.qml:51
+#, fuzzy
+#| msgid "On-Screen Keyboard Layouts"
+msgctxt "@action:button"
+msgid "Configure Keyboard Layouts…"
+msgstr "Розкладки екранної клавіатури"
+
+#: ui/main.qml:59
+#, fuzzy
+#| msgid "Key press feedback"
+msgctxt "@title:group"
+msgid "Key Press Feedback"
+msgstr "Реакція на натискання клавіші"
+
+#: ui/main.qml:64 ui/main_handset.qml:77
+msgid "Sound"
+msgstr "Звук"
+
+#: ui/main.qml:74 ui/main_handset.qml:88 ui/main_mediacenter.qml:95
+msgid "Vibration"
+msgstr "Вібрація"
+
+#: ui/main.qml:84 ui/main_handset.qml:99
+msgid "Character popup"
+msgstr "Контекстна панель символів"
 
 #: ui/main.qml:93
+#, fuzzy
+#| msgctxt "'Alternate' is an adjective here"
+#| msgid "Alternate characters"
+msgctxt "@title:group"
+msgid "Alternate Characters"
+msgstr "Альтернативні символи"
+
+#: ui/main.qml:98
+#, fuzzy
+#| msgid "Show popup when holding a key"
+msgid "Show popup when holding a key for:"
+msgstr "Показувати контекстну панель при утримання клавіші"
+
+#: ui/main.qml:116
 msgid "milliseconds"
 msgstr "мілісекунд"
 
@@ -139,45 +160,44 @@ msgstr "мілісекунд"
 msgid "Test the virtual keyboard…"
 msgstr "Перевірити віртуальну клавіатуру…"
 
-#: ui/main_handset.qml:34
-msgctxt "@title:group"
-msgid "Feedback"
-msgstr "Реакція"
-
 #: ui/main_handset.qml:41
-msgid "Whether to emit a sound on key press"
-msgstr "Визначає, чи слід видавати звуковий супровід натискання клавіші"
-
-#: ui/main_handset.qml:52
-msgid "Whether to vibrate on key press"
-msgstr "Визначає, чи слід видавати вібрацію у відповідь на натискання клавіші"
-
-#: ui/main_handset.qml:63
-msgid "Show a character popup when pressing text keys"
-msgstr ""
-"Показувати контекстну панель символів у відповідь на натискання текстових "
-"клавіш"
-
-#: ui/main_handset.qml:82
-msgctxt "@title:group"
-msgid "General"
-msgstr "Загальне"
-
-#: ui/main_handset.qml:89
 msgid "Whether to use the arrow keys to navigate the keyboard"
 msgstr ""
 "Визначає, чи слід використовувати клавіші зі стрілками для навігації з "
 "клавіатури"
 
-#: ui/main_handset.qml:100 ui/main_mediacenter.qml:96
+#: ui/main_handset.qml:52 ui/main_mediacenter.qml:50
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "Автоматично робити великою першу літеру речення"
+
+#: ui/main_handset.qml:71
+msgctxt "@title:group"
+msgid "Feedback"
+msgstr "Реакція"
+
+#: ui/main_handset.qml:78
+msgid "Whether to emit a sound on key press"
+msgstr "Визначає, чи слід видавати звуковий супровід натискання клавіші"
+
+#: ui/main_handset.qml:89
+msgid "Whether to vibrate on key press"
+msgstr "Визначає, чи слід видавати вібрацію у відповідь на натискання клавіші"
+
+#: ui/main_handset.qml:100
+msgid "Show a character popup when pressing text keys"
+msgstr ""
+"Показувати контекстну панель символів у відповідь на натискання текстових "
+"клавіш"
 
 #: ui/main_mediacenter.qml:19
 msgid "On-Screen Keyboard"
 msgstr "Екранна клавіатура"
 
-#: ui/main_mediacenter.qml:44
+#: ui/main_mediacenter.qml:40
+msgid "General"
+msgstr "Загальне"
+
+#: ui/main_mediacenter.qml:64
 msgid ""
 "No keyboard layouts selected, the default keyboard layout for the system "
 "will be used"
@@ -185,7 +205,7 @@ msgstr ""
 "Не вибрано жодної розкладки клавіатури — буде використано типову "
 "загальносистемну розкладку клавіатури"
 
-#: ui/main_mediacenter.qml:46
+#: ui/main_mediacenter.qml:66
 msgctxt "%1 is the number of enabled keyboard layouts"
 msgid "%1 keyboard layout selected"
 msgid_plural "%1 keyboard layouts selected"
@@ -194,28 +214,24 @@ msgstr[1] "вибрано %1 розкладки клавіатури"
 msgstr[2] "вибрано %1 розкладок клавіатури"
 msgstr[3] "вибрано %1 розкладку клавіатури"
 
-#: ui/main_mediacenter.qml:55
+#: ui/main_mediacenter.qml:75
 msgid "Key press feedback"
 msgstr "Реакція на натискання клавіші"
 
-#: ui/main_mediacenter.qml:64
+#: ui/main_mediacenter.qml:84
 msgctxt "This is a noun"
 msgid "Sound"
 msgstr "Звук"
 
-#: ui/main_mediacenter.qml:65
+#: ui/main_mediacenter.qml:85
 msgid "A sound will play when a key is pressed"
 msgstr "У відповідь на натискання клавіші буде відтворено звук"
 
-#: ui/main_mediacenter.qml:76
+#: ui/main_mediacenter.qml:96
 msgid "If supported, the device will vibrate when a key is pressed"
 msgstr ""
 "Якщо передбачено підтримку, пристрій вібруватиме у відповідь на натискання "
 "клавіші"
-
-#: ui/main_mediacenter.qml:86
-msgid "General"
-msgstr "Загальне"
 
 #: ui/main_mediacenter.qml:106
 msgctxt "'Alternate' is an adjective here"
@@ -236,8 +252,11 @@ msgstr ""
 "такі доступні"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
+#, fuzzy
+#| msgctxt "How long a key must be held before triggering an action"
+#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
-msgid "Hold delay"
+msgid "Hold duration"
 msgstr "Затримка утримання"
 
 #: ui/main_mediacenter.qml:127
@@ -253,6 +272,24 @@ msgstr[0] "%1 мілісекунда"
 msgstr[1] "мілісекунд"
 msgstr[2] "мілісекунд"
 msgstr[3] "мілісекунд"
+
+#~ msgid "Keyboard layouts:"
+#~ msgstr "Розкладки клавіатури:"
+
+#~ msgid "Configure…"
+#~ msgstr "Налаштувати…"
+
+#~ msgid "Key press feedback:"
+#~ msgstr "Реакція на натискання клавіші:"
+
+#~ msgid "General:"
+#~ msgstr "Загальне:"
+
+#~ msgid "Alternate characters:"
+#~ msgstr "Альтернативні символи:"
+
+#~ msgid "Hold delay:"
+#~ msgstr "Затримка утримання:"
 
 #~ msgid "Languages"
 #~ msgstr "Мови"

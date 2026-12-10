@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-29 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 15:42+0000\n"
 "PO-Revision-Date: 2026-10-29 11:27+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -46,8 +46,8 @@ msgstr[1] "%1 disposicions"
 msgid "%1 of %2 selected"
 msgstr "S'ha seleccionat %1 de %2"
 
-#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:75
-#: ui/main_mediacenter.qml:40
+#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:64
+#: ui/main_mediacenter.qml:60
 msgid "Keyboard Layouts"
 msgstr "Disposicions de teclat"
 
@@ -82,55 +82,74 @@ msgctxt "Remove the layout"
 msgid "Remove"
 msgstr "Elimina"
 
-#: ui/main.qml:24
-msgid "Keyboard layouts:"
-msgstr "Disposicions de teclat:"
+#: ui/main.qml:19 ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "General"
+msgstr "General"
 
-#: ui/main.qml:25
-msgid "Configure…"
-msgstr "Configura…"
-
-#: ui/main.qml:32
-msgid "Key press feedback:"
-msgstr "Reacció de tecla premuda:"
-
-#: ui/main.qml:33 ui/main_handset.qml:40
-msgid "Sound"
-msgstr "So"
-
-#: ui/main.qml:41 ui/main_handset.qml:51 ui/main_mediacenter.qml:75
-msgid "Vibration"
-msgstr "Vibració"
-
-#: ui/main.qml:49 ui/main_handset.qml:62
-msgid "Character popup"
-msgstr "Finestra emergent de caràcter"
-
-#: ui/main.qml:57
-msgid "General:"
-msgstr "General:"
-
-#: ui/main.qml:58 ui/main_handset.qml:88
-msgid "Keyboard navigation"
-msgstr "Navegació amb el teclat"
-
-#: ui/main.qml:66 ui/main_handset.qml:99 ui/main_mediacenter.qml:95
+#: ui/main.qml:26 ui/main_handset.qml:51 ui/main_mediacenter.qml:49
 msgid "Auto-capitalization"
 msgstr "Primera lletra en majúscula automàtica"
 
-#: ui/main.qml:74
-msgid "Alternate characters:"
-msgstr "Caràcters alternatius:"
+#: ui/main.qml:27
+#, fuzzy
+#| msgid "Automatically capitalize the first letter of sentences"
+msgctxt "@info:usagetip"
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Posa en majúscula la primera lletra de les frases"
 
-#: ui/main.qml:75
-msgid "Show popup when holding a key"
-msgstr "Mostra una finestra emergent en mantenir premuda una tecla"
+#: ui/main.qml:39 ui/main_handset.qml:40
+msgid "Keyboard navigation"
+msgstr "Navegació amb el teclat"
 
-#: ui/main.qml:83
-msgid "Hold delay:"
-msgstr "Retard en mantenir premuda:"
+#: ui/main.qml:40
+#, fuzzy
+#| msgid "Whether to use the arrow keys to navigate the keyboard"
+msgctxt "@info:usagetip"
+msgid "Use the arrow keys to navigate the keyboard"
+msgstr "Si s'han d'utilitzar les tecles de fletxa per navegar pel teclat"
+
+#: ui/main.qml:51
+#, fuzzy
+#| msgid "On-Screen Keyboard Layouts"
+msgctxt "@action:button"
+msgid "Configure Keyboard Layouts…"
+msgstr "Disposicions de teclat en pantalla"
+
+#: ui/main.qml:59
+#, fuzzy
+#| msgid "Key press feedback"
+msgctxt "@title:group"
+msgid "Key Press Feedback"
+msgstr "Reacció de tecla premuda"
+
+#: ui/main.qml:64 ui/main_handset.qml:77
+msgid "Sound"
+msgstr "So"
+
+#: ui/main.qml:74 ui/main_handset.qml:88 ui/main_mediacenter.qml:95
+msgid "Vibration"
+msgstr "Vibració"
+
+#: ui/main.qml:84 ui/main_handset.qml:99
+msgid "Character popup"
+msgstr "Finestra emergent de caràcter"
 
 #: ui/main.qml:93
+#, fuzzy
+#| msgctxt "'Alternate' is an adjective here"
+#| msgid "Alternate characters"
+msgctxt "@title:group"
+msgid "Alternate Characters"
+msgstr "Caràcters alternatius"
+
+#: ui/main.qml:98
+#, fuzzy
+#| msgid "Show popup when holding a key"
+msgid "Show popup when holding a key for:"
+msgstr "Mostra una finestra emergent en mantenir premuda una tecla"
+
+#: ui/main.qml:116
 msgid "milliseconds"
 msgstr "mil·lisegons"
 
@@ -138,41 +157,40 @@ msgstr "mil·lisegons"
 msgid "Test the virtual keyboard…"
 msgstr "Prova el teclat virtual…"
 
-#: ui/main_handset.qml:34
+#: ui/main_handset.qml:41
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "Si s'han d'utilitzar les tecles de fletxa per navegar pel teclat"
+
+#: ui/main_handset.qml:52 ui/main_mediacenter.qml:50
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Posa en majúscula la primera lletra de les frases"
+
+#: ui/main_handset.qml:71
 msgctxt "@title:group"
 msgid "Feedback"
 msgstr "Retroalimentació"
 
-#: ui/main_handset.qml:41
+#: ui/main_handset.qml:78
 msgid "Whether to emit a sound on key press"
 msgstr "Si s'ha d'emetre un so en prémer les tecles"
 
-#: ui/main_handset.qml:52
+#: ui/main_handset.qml:89
 msgid "Whether to vibrate on key press"
 msgstr "Si ha de vibrar en prémer les tecles"
 
-#: ui/main_handset.qml:63
+#: ui/main_handset.qml:100
 msgid "Show a character popup when pressing text keys"
 msgstr "Mostra una finestra emergent de caràcter en prémer tecles de text"
-
-#: ui/main_handset.qml:82
-msgctxt "@title:group"
-msgid "General"
-msgstr "General"
-
-#: ui/main_handset.qml:89
-msgid "Whether to use the arrow keys to navigate the keyboard"
-msgstr "Si s'han d'utilitzar les tecles de fletxa per navegar pel teclat"
-
-#: ui/main_handset.qml:100 ui/main_mediacenter.qml:96
-msgid "Automatically capitalize the first letter of sentences"
-msgstr "Posa en majúscula la primera lletra de les frases"
 
 #: ui/main_mediacenter.qml:19
 msgid "On-Screen Keyboard"
 msgstr "Teclat en pantalla"
 
-#: ui/main_mediacenter.qml:44
+#: ui/main_mediacenter.qml:40
+msgid "General"
+msgstr "General"
+
+#: ui/main_mediacenter.qml:64
 msgid ""
 "No keyboard layouts selected, the default keyboard layout for the system "
 "will be used"
@@ -180,33 +198,29 @@ msgstr ""
 "No s'ha seleccionat cap disposició de teclat, es farà servir la disposició "
 "de teclat predeterminada del sistema"
 
-#: ui/main_mediacenter.qml:46
+#: ui/main_mediacenter.qml:66
 msgctxt "%1 is the number of enabled keyboard layouts"
 msgid "%1 keyboard layout selected"
 msgid_plural "%1 keyboard layouts selected"
 msgstr[0] "S'ha seleccionat %1 disposició de teclat"
 msgstr[1] "S'han seleccionat %1 disposicions de teclat"
 
-#: ui/main_mediacenter.qml:55
+#: ui/main_mediacenter.qml:75
 msgid "Key press feedback"
 msgstr "Reacció de tecla premuda"
 
-#: ui/main_mediacenter.qml:64
+#: ui/main_mediacenter.qml:84
 msgctxt "This is a noun"
 msgid "Sound"
 msgstr "So"
 
-#: ui/main_mediacenter.qml:65
+#: ui/main_mediacenter.qml:85
 msgid "A sound will play when a key is pressed"
 msgstr "Es reproduirà un so quan es premi una tecla"
 
-#: ui/main_mediacenter.qml:76
+#: ui/main_mediacenter.qml:96
 msgid "If supported, the device will vibrate when a key is pressed"
 msgstr "Si ho admet, el dispositiu vibrarà quan es premi una tecla"
-
-#: ui/main_mediacenter.qml:86
-msgid "General"
-msgstr "General"
 
 #: ui/main_mediacenter.qml:106
 msgctxt "'Alternate' is an adjective here"
@@ -227,8 +241,11 @@ msgstr ""
 "disponible"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
+#, fuzzy
+#| msgctxt "How long a key must be held before triggering an action"
+#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
-msgid "Hold delay"
+msgid "Hold duration"
 msgstr "Retard en mantenir premuda"
 
 #: ui/main_mediacenter.qml:127
@@ -242,6 +259,24 @@ msgid "%1 millisecond"
 msgid_plural "%1 milliseconds"
 msgstr[0] "%1 mil·lisegon"
 msgstr[1] "%1 mil·lisegons"
+
+#~ msgid "Keyboard layouts:"
+#~ msgstr "Disposicions de teclat:"
+
+#~ msgid "Configure…"
+#~ msgstr "Configura…"
+
+#~ msgid "Key press feedback:"
+#~ msgstr "Reacció de tecla premuda:"
+
+#~ msgid "General:"
+#~ msgstr "General:"
+
+#~ msgid "Alternate characters:"
+#~ msgstr "Caràcters alternatius:"
+
+#~ msgid "Hold delay:"
+#~ msgstr "Retard en mantenir premuda:"
 
 #~ msgid "Languages"
 #~ msgstr "Idiomes"

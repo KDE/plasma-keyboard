@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-29 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 15:42+0000\n"
 "PO-Revision-Date: 2026-08-16 22:05+0300\n"
 "Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -48,8 +48,8 @@ msgstr[2] ""
 msgid "%1 of %2 selected"
 msgstr ""
 
-#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:75
-#: ui/main_mediacenter.qml:40
+#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:64
+#: ui/main_mediacenter.qml:60
 #, fuzzy
 #| msgid "Keyboard Languages"
 msgid "Keyboard Layouts"
@@ -95,57 +95,73 @@ msgctxt "Remove the layout"
 msgid "Remove"
 msgstr ""
 
-#: ui/main.qml:24
-#, fuzzy
-#| msgid "Keyboard Languages"
-msgid "Keyboard layouts:"
-msgstr "Tastatūras valodas"
+#: ui/main.qml:19 ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "General"
+msgstr "Pamata"
 
-#: ui/main.qml:25
-msgid "Configure…"
-msgstr ""
-
-#: ui/main.qml:32
-msgid "Key press feedback:"
-msgstr "Taustiņa nospiešanas reakcija:"
-
-#: ui/main.qml:33 ui/main_handset.qml:40
-msgid "Sound"
-msgstr "Skaņa"
-
-#: ui/main.qml:41 ui/main_handset.qml:51 ui/main_mediacenter.qml:75
-msgid "Vibration"
-msgstr "Vibrācija"
-
-#: ui/main.qml:49 ui/main_handset.qml:62
-msgid "Character popup"
-msgstr ""
-
-#: ui/main.qml:57
-msgid "General:"
-msgstr "Pamata:"
-
-#: ui/main.qml:58 ui/main_handset.qml:88
-msgid "Keyboard navigation"
-msgstr "Tastatūras navigācija"
-
-#: ui/main.qml:66 ui/main_handset.qml:99 ui/main_mediacenter.qml:95
+#: ui/main.qml:26 ui/main_handset.qml:51 ui/main_mediacenter.qml:49
 msgid "Auto-capitalization"
 msgstr "Automātiski lielie burti"
 
-#: ui/main.qml:74
-msgid "Alternate characters:"
-msgstr "Alternatīvās rakstzīmes:"
+#: ui/main.qml:27
+#, fuzzy
+#| msgid "Automatically capitalize the first letter of sentences"
+msgctxt "@info:usagetip"
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Automātiski sākt teikumus ar lielo burtu"
 
-#: ui/main.qml:75
-msgid "Show popup when holding a key"
-msgstr "Turot nospiestu taustiņu, rādīt uznirstošo lodziņu"
+#: ui/main.qml:39 ui/main_handset.qml:40
+msgid "Keyboard navigation"
+msgstr "Tastatūras navigācija"
 
-#: ui/main.qml:83
-msgid "Hold delay:"
-msgstr "Turēšanas aizture:"
+#: ui/main.qml:40
+#, fuzzy
+#| msgid "Whether to use the arrow keys to navigate the keyboard"
+msgctxt "@info:usagetip"
+msgid "Use the arrow keys to navigate the keyboard"
+msgstr "Vai pārvietoties pa tastatūru ar bultiņu taustiņiem"
+
+#: ui/main.qml:51
+#, fuzzy
+#| msgid "Keyboard Languages"
+msgctxt "@action:button"
+msgid "Configure Keyboard Layouts…"
+msgstr "Tastatūras valodas"
+
+#: ui/main.qml:59
+#, fuzzy
+#| msgid "Key press feedback"
+msgctxt "@title:group"
+msgid "Key Press Feedback"
+msgstr "Taustiņa nospiešanas reakcija"
+
+#: ui/main.qml:64 ui/main_handset.qml:77
+msgid "Sound"
+msgstr "Skaņa"
+
+#: ui/main.qml:74 ui/main_handset.qml:88 ui/main_mediacenter.qml:95
+msgid "Vibration"
+msgstr "Vibrācija"
+
+#: ui/main.qml:84 ui/main_handset.qml:99
+msgid "Character popup"
+msgstr ""
 
 #: ui/main.qml:93
+#, fuzzy
+#| msgid "Alternate characters:"
+msgctxt "@title:group"
+msgid "Alternate Characters"
+msgstr "Alternatīvās rakstzīmes:"
+
+#: ui/main.qml:98
+#, fuzzy
+#| msgid "Show popup when holding a key"
+msgid "Show popup when holding a key for:"
+msgstr "Turot nospiestu taustiņu, rādīt uznirstošo lodziņu"
+
+#: ui/main.qml:116
 msgid "milliseconds"
 msgstr "milisekundes"
 
@@ -153,43 +169,42 @@ msgstr "milisekundes"
 msgid "Test the virtual keyboard…"
 msgstr "Izmēģināt virtuālo tastatūru…"
 
-#: ui/main_handset.qml:34
+#: ui/main_handset.qml:41
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "Vai pārvietoties pa tastatūru ar bultiņu taustiņiem"
+
+#: ui/main_handset.qml:52 ui/main_mediacenter.qml:50
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Automātiski sākt teikumus ar lielo burtu"
+
+#: ui/main_handset.qml:71
 msgctxt "@title:group"
 msgid "Feedback"
 msgstr "Reakcija"
 
-#: ui/main_handset.qml:41
+#: ui/main_handset.qml:78
 msgid "Whether to emit a sound on key press"
 msgstr "Vai, nospiežot taustiņu, atskaņot skaņu"
 
-#: ui/main_handset.qml:52
+#: ui/main_handset.qml:89
 msgid "Whether to vibrate on key press"
 msgstr "Vai, nospiežot taustiņu, vibrēt"
 
-#: ui/main_handset.qml:63
+#: ui/main_handset.qml:100
 #, fuzzy
 #| msgid "Show popup when holding a key"
 msgid "Show a character popup when pressing text keys"
 msgstr "Turot nospiestu taustiņu, rādīt uznirstošo lodziņu"
 
-#: ui/main_handset.qml:82
-msgctxt "@title:group"
-msgid "General"
-msgstr "Pamata"
-
-#: ui/main_handset.qml:89
-msgid "Whether to use the arrow keys to navigate the keyboard"
-msgstr "Vai pārvietoties pa tastatūru ar bultiņu taustiņiem"
-
-#: ui/main_handset.qml:100 ui/main_mediacenter.qml:96
-msgid "Automatically capitalize the first letter of sentences"
-msgstr "Automātiski sākt teikumus ar lielo burtu"
-
 #: ui/main_mediacenter.qml:19
 msgid "On-Screen Keyboard"
 msgstr ""
 
-#: ui/main_mediacenter.qml:44
+#: ui/main_mediacenter.qml:40
+msgid "General"
+msgstr "Pamata"
+
+#: ui/main_mediacenter.qml:64
 #, fuzzy
 #| msgid ""
 #| "No languages selected. The default keyboard layout for the system will be "
@@ -200,7 +215,7 @@ msgid ""
 msgstr ""
 "Nav atlasīta neviena valoda. Tiks izmantots sistēmas noklusējuma izkārtojums."
 
-#: ui/main_mediacenter.qml:46
+#: ui/main_mediacenter.qml:66
 msgctxt "%1 is the number of enabled keyboard layouts"
 msgid "%1 keyboard layout selected"
 msgid_plural "%1 keyboard layouts selected"
@@ -208,28 +223,24 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: ui/main_mediacenter.qml:55
+#: ui/main_mediacenter.qml:75
 msgid "Key press feedback"
 msgstr "Taustiņa nospiešanas reakcija"
 
-#: ui/main_mediacenter.qml:64
+#: ui/main_mediacenter.qml:84
 #, fuzzy
 #| msgid "Sound"
 msgctxt "This is a noun"
 msgid "Sound"
 msgstr "Skaņa"
 
-#: ui/main_mediacenter.qml:65
+#: ui/main_mediacenter.qml:85
 msgid "A sound will play when a key is pressed"
 msgstr ""
 
-#: ui/main_mediacenter.qml:76
+#: ui/main_mediacenter.qml:96
 msgid "If supported, the device will vibrate when a key is pressed"
 msgstr ""
-
-#: ui/main_mediacenter.qml:86
-msgid "General"
-msgstr "Pamata"
 
 #: ui/main_mediacenter.qml:106
 #, fuzzy
@@ -254,7 +265,7 @@ msgstr ""
 #, fuzzy
 #| msgid "Hold delay:"
 msgctxt "How long a key must be held before triggering an action"
-msgid "Hold delay"
+msgid "Hold duration"
 msgstr "Turēšanas aizture:"
 
 #: ui/main_mediacenter.qml:127
@@ -269,6 +280,23 @@ msgid_plural "%1 milliseconds"
 msgstr[0] "milisekundes"
 msgstr[1] "milisekundes"
 msgstr[2] "milisekundes"
+
+#, fuzzy
+#~| msgid "Keyboard Languages"
+#~ msgid "Keyboard layouts:"
+#~ msgstr "Tastatūras valodas"
+
+#~ msgid "Key press feedback:"
+#~ msgstr "Taustiņa nospiešanas reakcija:"
+
+#~ msgid "General:"
+#~ msgstr "Pamata:"
+
+#~ msgid "Alternate characters:"
+#~ msgstr "Alternatīvās rakstzīmes:"
+
+#~ msgid "Hold delay:"
+#~ msgstr "Turēšanas aizture:"
 
 #~ msgid "Languages"
 #~ msgstr "Valodas"

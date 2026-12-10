@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-29 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 15:42+0000\n"
 "PO-Revision-Date: 2026-10-18 00:56+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -50,8 +50,8 @@ msgstr[1] "%1 antolaera"
 msgid "%1 of %2 selected"
 msgstr "%1/%2 hautatu dira"
 
-#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:75
-#: ui/main_mediacenter.qml:40
+#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:64
+#: ui/main_mediacenter.qml:60
 msgid "Keyboard Layouts"
 msgstr "Teklatu-antolaerak"
 
@@ -98,55 +98,74 @@ msgctxt "Remove the layout"
 msgid "Remove"
 msgstr ""
 
-#: ui/main.qml:24
-msgid "Keyboard layouts:"
-msgstr "Teklatu-antolaerak:"
+#: ui/main.qml:19 ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "General"
+msgstr "Orokorra"
 
-#: ui/main.qml:25
-msgid "Configure…"
-msgstr "Konfiguratu…"
-
-#: ui/main.qml:32
-msgid "Key press feedback:"
-msgstr "Tekla-sakatzearen atzeraelikadura:"
-
-#: ui/main.qml:33 ui/main_handset.qml:40
-msgid "Sound"
-msgstr "Soinua"
-
-#: ui/main.qml:41 ui/main_handset.qml:51 ui/main_mediacenter.qml:75
-msgid "Vibration"
-msgstr "Bibrazioa"
-
-#: ui/main.qml:49 ui/main_handset.qml:62
-msgid "Character popup"
-msgstr "Karakterearen leiho gainerakorra"
-
-#: ui/main.qml:57
-msgid "General:"
-msgstr "Orokorra:"
-
-#: ui/main.qml:58 ui/main_handset.qml:88
-msgid "Keyboard navigation"
-msgstr "Teklatu-nabigazioa"
-
-#: ui/main.qml:66 ui/main_handset.qml:99 ui/main_mediacenter.qml:95
+#: ui/main.qml:26 ui/main_handset.qml:51 ui/main_mediacenter.qml:49
 msgid "Auto-capitalization"
 msgstr "Maiuskulaz ipintze automatikoa"
 
-#: ui/main.qml:74
-msgid "Alternate characters:"
-msgstr "Karaktere alternatiboak:"
+#: ui/main.qml:27
+#, fuzzy
+#| msgid "Automatically capitalize the first letter of sentences"
+msgctxt "@info:usagetip"
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Perpausen aurreneko letra automatikoki maiuskula ipini"
 
-#: ui/main.qml:75
-msgid "Show popup when holding a key"
-msgstr "Erakutsi leiho-gainerakorra tekla sakatuta mantentzean"
+#: ui/main.qml:39 ui/main_handset.qml:40
+msgid "Keyboard navigation"
+msgstr "Teklatu-nabigazioa"
 
-#: ui/main.qml:83
-msgid "Hold delay:"
-msgstr "Euste-atzerapena:"
+#: ui/main.qml:40
+#, fuzzy
+#| msgid "Whether to use the arrow keys to navigate the keyboard"
+msgctxt "@info:usagetip"
+msgid "Use the arrow keys to navigate the keyboard"
+msgstr "Teklatuan nabigatzeko gezi-teklak erabili behar diren edo ez"
+
+#: ui/main.qml:51
+#, fuzzy
+#| msgid "On-Screen Keyboard"
+msgctxt "@action:button"
+msgid "Configure Keyboard Layouts…"
+msgstr "Pantailako teklatua"
+
+#: ui/main.qml:59
+#, fuzzy
+#| msgid "Key press feedback"
+msgctxt "@title:group"
+msgid "Key Press Feedback"
+msgstr "Tekla-sakatzearen atzeraelikadura"
+
+#: ui/main.qml:64 ui/main_handset.qml:77
+msgid "Sound"
+msgstr "Soinua"
+
+#: ui/main.qml:74 ui/main_handset.qml:88 ui/main_mediacenter.qml:95
+msgid "Vibration"
+msgstr "Bibrazioa"
+
+#: ui/main.qml:84 ui/main_handset.qml:99
+msgid "Character popup"
+msgstr "Karakterearen leiho gainerakorra"
 
 #: ui/main.qml:93
+#, fuzzy
+#| msgctxt "'Alternate' is an adjective here"
+#| msgid "Alternate characters"
+msgctxt "@title:group"
+msgid "Alternate Characters"
+msgstr "Ordezko karaktereak"
+
+#: ui/main.qml:98
+#, fuzzy
+#| msgid "Show popup when holding a key"
+msgid "Show popup when holding a key for:"
+msgstr "Erakutsi leiho-gainerakorra tekla sakatuta mantentzean"
+
+#: ui/main.qml:116
 msgid "milliseconds"
 msgstr "milisegundo"
 
@@ -154,41 +173,40 @@ msgstr "milisegundo"
 msgid "Test the virtual keyboard…"
 msgstr "Alegiazko teklatua probatu…"
 
-#: ui/main_handset.qml:34
+#: ui/main_handset.qml:41
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "Teklatuan nabigatzeko gezi-teklak erabili behar diren edo ez"
+
+#: ui/main_handset.qml:52 ui/main_mediacenter.qml:50
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Perpausen aurreneko letra automatikoki maiuskula ipini"
+
+#: ui/main_handset.qml:71
 msgctxt "@title:group"
 msgid "Feedback"
 msgstr "Atzeraelikadura"
 
-#: ui/main_handset.qml:41
+#: ui/main_handset.qml:78
 msgid "Whether to emit a sound on key press"
 msgstr "Tekla sakatzean soinua igorri edo ez"
 
-#: ui/main_handset.qml:52
+#: ui/main_handset.qml:89
 msgid "Whether to vibrate on key press"
 msgstr "Tekla sakatzean dardaratu ala ez"
 
-#: ui/main_handset.qml:63
+#: ui/main_handset.qml:100
 msgid "Show a character popup when pressing text keys"
 msgstr "Testu-teklak sakatzean karakterearen leiho gainerakorra erakutsi"
-
-#: ui/main_handset.qml:82
-msgctxt "@title:group"
-msgid "General"
-msgstr "Orokorra"
-
-#: ui/main_handset.qml:89
-msgid "Whether to use the arrow keys to navigate the keyboard"
-msgstr "Teklatuan nabigatzeko gezi-teklak erabili behar diren edo ez"
-
-#: ui/main_handset.qml:100 ui/main_mediacenter.qml:96
-msgid "Automatically capitalize the first letter of sentences"
-msgstr "Perpausen aurreneko letra automatikoki maiuskula ipini"
 
 #: ui/main_mediacenter.qml:19
 msgid "On-Screen Keyboard"
 msgstr "Pantailako teklatua"
 
-#: ui/main_mediacenter.qml:44
+#: ui/main_mediacenter.qml:40
+msgid "General"
+msgstr "Orokorra"
+
+#: ui/main_mediacenter.qml:64
 msgid ""
 "No keyboard layouts selected, the default keyboard layout for the system "
 "will be used"
@@ -196,33 +214,29 @@ msgstr ""
 "Ez da hizkuntza-antolaerarik hautatu, sistemaren teklatu-antolaera "
 "lehenetsia erabiliko da"
 
-#: ui/main_mediacenter.qml:46
+#: ui/main_mediacenter.qml:66
 msgctxt "%1 is the number of enabled keyboard layouts"
 msgid "%1 keyboard layout selected"
 msgid_plural "%1 keyboard layouts selected"
 msgstr[0] "Hizkuntza-antolaera %1 hautatu da"
 msgstr[1] "%1 hizkuntza-antolaera hautatu dira"
 
-#: ui/main_mediacenter.qml:55
+#: ui/main_mediacenter.qml:75
 msgid "Key press feedback"
 msgstr "Tekla-sakatzearen atzeraelikadura"
 
-#: ui/main_mediacenter.qml:64
+#: ui/main_mediacenter.qml:84
 msgctxt "This is a noun"
 msgid "Sound"
 msgstr "Soinua"
 
-#: ui/main_mediacenter.qml:65
+#: ui/main_mediacenter.qml:85
 msgid "A sound will play when a key is pressed"
 msgstr "Tekla bat sakatzen denean soinu bat joko da"
 
-#: ui/main_mediacenter.qml:76
+#: ui/main_mediacenter.qml:96
 msgid "If supported, the device will vibrate when a key is pressed"
 msgstr "Onartzen bada, tekla bat sakatzean gailuak dar-dar egingo du"
-
-#: ui/main_mediacenter.qml:86
-msgid "General"
-msgstr "Orokorra"
 
 #: ui/main_mediacenter.qml:106
 msgctxt "'Alternate' is an adjective here"
@@ -242,8 +256,11 @@ msgstr ""
 "karakterearen ordezko bertsioak dituen estalgarri bat erakutsiko da"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
+#, fuzzy
+#| msgctxt "How long a key must be held before triggering an action"
+#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
-msgid "Hold delay"
+msgid "Hold duration"
 msgstr "Euste-atzerapena"
 
 #: ui/main_mediacenter.qml:127
@@ -256,6 +273,24 @@ msgid "%1 millisecond"
 msgid_plural "%1 milliseconds"
 msgstr[0] "%1 milisegundo"
 msgstr[1] "%1 milisegundo"
+
+#~ msgid "Keyboard layouts:"
+#~ msgstr "Teklatu-antolaerak:"
+
+#~ msgid "Configure…"
+#~ msgstr "Konfiguratu…"
+
+#~ msgid "Key press feedback:"
+#~ msgstr "Tekla-sakatzearen atzeraelikadura:"
+
+#~ msgid "General:"
+#~ msgstr "Orokorra:"
+
+#~ msgid "Alternate characters:"
+#~ msgstr "Karaktere alternatiboak:"
+
+#~ msgid "Hold delay:"
+#~ msgstr "Euste-atzerapena:"
 
 #~ msgid "Languages"
 #~ msgstr "Hizkuntzak"

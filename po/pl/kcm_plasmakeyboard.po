@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-29 00:55+0000\n"
+"POT-Creation-Date: 2026-12-09 15:42+0000\n"
 "PO-Revision-Date: 2026-11-11 18:01+0100\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -46,8 +46,8 @@ msgstr[2] "%1 układów"
 msgid "%1 of %2 selected"
 msgstr "%1 z %2 wybranych"
 
-#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:75
-#: ui/main_mediacenter.qml:40
+#: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:64
+#: ui/main_mediacenter.qml:60
 msgid "Keyboard Layouts"
 msgstr "Układy klawiatury"
 
@@ -82,55 +82,74 @@ msgctxt "Remove the layout"
 msgid "Remove"
 msgstr "Usuń"
 
-#: ui/main.qml:24
-msgid "Keyboard layouts:"
-msgstr "Układy klawiatury:"
+#: ui/main.qml:19 ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "General"
+msgstr "Ogólne"
 
-#: ui/main.qml:25
-msgid "Configure…"
-msgstr "Ustawienia…"
-
-#: ui/main.qml:32
-msgid "Key press feedback:"
-msgstr "Informacja zwrotna po naciśnięciu klawisza:"
-
-#: ui/main.qml:33 ui/main_handset.qml:40
-msgid "Sound"
-msgstr "Dźwięk"
-
-#: ui/main.qml:41 ui/main_handset.qml:51 ui/main_mediacenter.qml:75
-msgid "Vibration"
-msgstr "Drganie"
-
-#: ui/main.qml:49 ui/main_handset.qml:62
-msgid "Character popup"
-msgstr "Okno wysuwne znaku"
-
-#: ui/main.qml:57
-msgid "General:"
-msgstr "Ogólne:"
-
-#: ui/main.qml:58 ui/main_handset.qml:88
-msgid "Keyboard navigation"
-msgstr "Sterowanie z klawiatury"
-
-#: ui/main.qml:66 ui/main_handset.qml:99 ui/main_mediacenter.qml:95
+#: ui/main.qml:26 ui/main_handset.qml:51 ui/main_mediacenter.qml:49
 msgid "Auto-capitalization"
 msgstr "Pierwsza litera wielka"
 
-#: ui/main.qml:74
-msgid "Alternate characters:"
-msgstr "Zamienne znaki:"
+#: ui/main.qml:27
+#, fuzzy
+#| msgid "Automatically capitalize the first letter of sentences"
+msgctxt "@info:usagetip"
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Sam zmienia pierwszą literę każdego zdania na wielką"
 
-#: ui/main.qml:75
-msgid "Show popup when holding a key"
-msgstr "Pokaż okno wysuwne po przytrzymaniu klawisza"
+#: ui/main.qml:39 ui/main_handset.qml:40
+msgid "Keyboard navigation"
+msgstr "Sterowanie z klawiatury"
 
-#: ui/main.qml:83
-msgid "Hold delay:"
-msgstr "Opóźnienie przytrzymania:"
+#: ui/main.qml:40
+#, fuzzy
+#| msgid "Whether to use the arrow keys to navigate the keyboard"
+msgctxt "@info:usagetip"
+msgid "Use the arrow keys to navigate the keyboard"
+msgstr "Określa czy używać klawiszy strzałek do sterowania z klawiatury"
+
+#: ui/main.qml:51
+#, fuzzy
+#| msgid "On-Screen Keyboard Layouts"
+msgctxt "@action:button"
+msgid "Configure Keyboard Layouts…"
+msgstr "Układy klawiatury ekranowej"
+
+#: ui/main.qml:59
+#, fuzzy
+#| msgid "Key press feedback"
+msgctxt "@title:group"
+msgid "Key Press Feedback"
+msgstr "Informacja zwrotna po naciśnięciu klawisza"
+
+#: ui/main.qml:64 ui/main_handset.qml:77
+msgid "Sound"
+msgstr "Dźwięk"
+
+#: ui/main.qml:74 ui/main_handset.qml:88 ui/main_mediacenter.qml:95
+msgid "Vibration"
+msgstr "Drganie"
+
+#: ui/main.qml:84 ui/main_handset.qml:99
+msgid "Character popup"
+msgstr "Okno wysuwne znaku"
 
 #: ui/main.qml:93
+#, fuzzy
+#| msgctxt "'Alternate' is an adjective here"
+#| msgid "Alternate characters"
+msgctxt "@title:group"
+msgid "Alternate Characters"
+msgstr "Zamienne znaki"
+
+#: ui/main.qml:98
+#, fuzzy
+#| msgid "Show popup when holding a key"
+msgid "Show popup when holding a key for:"
+msgstr "Pokaż okno wysuwne po przytrzymaniu klawisza"
+
+#: ui/main.qml:116
 msgid "milliseconds"
 msgstr "milisekundy"
 
@@ -138,41 +157,40 @@ msgstr "milisekundy"
 msgid "Test the virtual keyboard…"
 msgstr "Wypróbuj klawiaturę ekranową…"
 
-#: ui/main_handset.qml:34
+#: ui/main_handset.qml:41
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "Określa czy używać klawiszy strzałek do sterowania z klawiatury"
+
+#: ui/main_handset.qml:52 ui/main_mediacenter.qml:50
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Sam zmienia pierwszą literę każdego zdania na wielką"
+
+#: ui/main_handset.qml:71
 msgctxt "@title:group"
 msgid "Feedback"
 msgstr "Informacja zwrotna"
 
-#: ui/main_handset.qml:41
+#: ui/main_handset.qml:78
 msgid "Whether to emit a sound on key press"
 msgstr "Określa czy dawać głos po naciśnięciu klawisza"
 
-#: ui/main_handset.qml:52
+#: ui/main_handset.qml:89
 msgid "Whether to vibrate on key press"
 msgstr "Określa czy zadrżeć po naciśnięciu klawisza"
 
-#: ui/main_handset.qml:63
+#: ui/main_handset.qml:100
 msgid "Show a character popup when pressing text keys"
 msgstr "Pokaż okno wysuwne znaku po przytrzymaniu klawisza tekstowego"
-
-#: ui/main_handset.qml:82
-msgctxt "@title:group"
-msgid "General"
-msgstr "Ogólne"
-
-#: ui/main_handset.qml:89
-msgid "Whether to use the arrow keys to navigate the keyboard"
-msgstr "Określa czy używać klawiszy strzałek do sterowania z klawiatury"
-
-#: ui/main_handset.qml:100 ui/main_mediacenter.qml:96
-msgid "Automatically capitalize the first letter of sentences"
-msgstr "Sam zmienia pierwszą literę każdego zdania na wielką"
 
 #: ui/main_mediacenter.qml:19
 msgid "On-Screen Keyboard"
 msgstr "Klawiatura ekranowa"
 
-#: ui/main_mediacenter.qml:44
+#: ui/main_mediacenter.qml:40
+msgid "General"
+msgstr "Ogólne"
+
+#: ui/main_mediacenter.qml:64
 msgid ""
 "No keyboard layouts selected, the default keyboard layout for the system "
 "will be used"
@@ -180,7 +198,7 @@ msgstr ""
 "Nie wybrano żadnego układu klawiatury, więc zostanie użyty domyślny układ "
 "klawiatury dla systemu"
 
-#: ui/main_mediacenter.qml:46
+#: ui/main_mediacenter.qml:66
 msgctxt "%1 is the number of enabled keyboard layouts"
 msgid "%1 keyboard layout selected"
 msgid_plural "%1 keyboard layouts selected"
@@ -188,26 +206,22 @@ msgstr[0] "Wybrano %1 układ klawiatury"
 msgstr[1] "Wybrano %1 układy klawiatury"
 msgstr[2] "Wybrano %1 układów klawiatury"
 
-#: ui/main_mediacenter.qml:55
+#: ui/main_mediacenter.qml:75
 msgid "Key press feedback"
 msgstr "Informacja zwrotna po naciśnięciu klawisza"
 
-#: ui/main_mediacenter.qml:64
+#: ui/main_mediacenter.qml:84
 msgctxt "This is a noun"
 msgid "Sound"
 msgstr "Dźwięk"
 
-#: ui/main_mediacenter.qml:65
+#: ui/main_mediacenter.qml:85
 msgid "A sound will play when a key is pressed"
 msgstr "Naciśnięciom klawiszy będą towarzyszyć dźwięki"
 
-#: ui/main_mediacenter.qml:76
+#: ui/main_mediacenter.qml:96
 msgid "If supported, the device will vibrate when a key is pressed"
 msgstr "Jeśli obsługiwane, to naciśnięciom klawiszy będzie towarzyszyć drganie"
-
-#: ui/main_mediacenter.qml:86
-msgid "General"
-msgstr "Ogólne"
 
 #: ui/main_mediacenter.qml:106
 msgctxt "'Alternate' is an adjective here"
@@ -227,8 +241,11 @@ msgstr ""
 "innymi wersjami naciśniętego znaku, jeśli takie wersje są dostępne"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
+#, fuzzy
+#| msgctxt "How long a key must be held before triggering an action"
+#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
-msgid "Hold delay"
+msgid "Hold duration"
 msgstr "Opóźnienie przytrzymania"
 
 #: ui/main_mediacenter.qml:127
@@ -241,6 +258,24 @@ msgid_plural "%1 milliseconds"
 msgstr[0] "%1 milisekunda"
 msgstr[1] "%1 milisekundy"
 msgstr[2] "%1 milisekund"
+
+#~ msgid "Keyboard layouts:"
+#~ msgstr "Układy klawiatury:"
+
+#~ msgid "Configure…"
+#~ msgstr "Ustawienia…"
+
+#~ msgid "Key press feedback:"
+#~ msgstr "Informacja zwrotna po naciśnięciu klawisza:"
+
+#~ msgid "General:"
+#~ msgstr "Ogólne:"
+
+#~ msgid "Alternate characters:"
+#~ msgstr "Zamienne znaki:"
+
+#~ msgid "Hold delay:"
+#~ msgstr "Opóźnienie przytrzymania:"
 
 #~ msgid "Languages"
 #~ msgstr "Języki"
