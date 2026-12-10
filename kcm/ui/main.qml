@@ -5,26 +5,34 @@ SPDX-FileCopyrightText: 2026 Kristen McWilliam <kristen@kde.org>
 SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 */
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls as QQC2
 
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 
 KCM.SimpleKCM {
     id: root
 
+    KI18nContext {
+        id: _tr
+        translationDomain: "kcm_plasmakeyboard"
+    }
+
     Kirigami.Form {
         Kirigami.FormGroup {
-            title: i18nc("@title:group", "General")
+            title: _tr.i18nc("@title:group", "General")
 
             Kirigami.FormEntry {
                 subtitle: autoCapitalizationEnabled.Accessible.description
 
                 contentItem: QQC2.CheckBox {
                     id: autoCapitalizationEnabled
-                    text: i18n("Auto-capitalization")
-                    Accessible.description: i18nc("@info:usagetip", "Automatically capitalize the first letter of sentences")
+                    text: _tr.i18n("Auto-capitalization")
+                    Accessible.description: _tr.i18nc("@info:usagetip", "Automatically capitalize the first letter of sentences")
 
                     checked: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled
                     onCheckedChanged: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled = checked
@@ -36,8 +44,8 @@ KCM.SimpleKCM {
 
                 contentItem: QQC2.CheckBox {
                     id: keyboardNavigationEnabled
-                    text: i18n("Keyboard navigation")
-                    Accessible.description: i18nc("@info:usagetip", "Use the arrow keys to navigate the keyboard")
+                    text: _tr.i18n("Keyboard navigation")
+                    Accessible.description: _tr.i18nc("@info:usagetip", "Use the arrow keys to navigate the keyboard")
 
                     checked: kcm.plasmaKeyboardSettings.keyboardNavigationEnabled
                     onCheckedChanged: kcm.plasmaKeyboardSettings.keyboardNavigationEnabled = checked
@@ -48,7 +56,7 @@ KCM.SimpleKCM {
 
             Kirigami.FormAction {
                 action: Kirigami.Action {
-                    text: i18nc("@action:button", "Configure Keyboard Layouts…")
+                    text: _tr.i18nc("@action:button", "Configure Keyboard Layouts…")
                     icon.name: "languages"
                     onTriggered: kcm.push("KeyboardLayoutsPage.qml")
                 }
@@ -56,12 +64,12 @@ KCM.SimpleKCM {
         }
 
         Kirigami.FormGroup {
-            title: i18nc("@title:group", "Key Press Feedback")
+            title: _tr.i18nc("@title:group", "Key Press Feedback")
 
             Kirigami.FormEntry {
                 contentItem: QQC2.CheckBox {
                     id: soundsEnabled
-                    text: i18n("Sound")
+                    text: _tr.i18n("Sound")
 
                     checked: kcm.plasmaKeyboardSettings.soundEnabled
                     onCheckedChanged: kcm.plasmaKeyboardSettings.soundEnabled = checked
@@ -71,7 +79,7 @@ KCM.SimpleKCM {
             Kirigami.FormEntry {
                 contentItem: QQC2.CheckBox {
                     id: vibrationEnabled
-                    text: i18n("Vibration")
+                    text: _tr.i18n("Vibration")
 
                     checked: kcm.plasmaKeyboardSettings.vibrationEnabled
                     onCheckedChanged: kcm.plasmaKeyboardSettings.vibrationEnabled = checked
@@ -81,7 +89,7 @@ KCM.SimpleKCM {
             Kirigami.FormEntry {
                 contentItem: QQC2.CheckBox {
                     id: characterPopupEnabled
-                    text: i18n("Character popup")
+                    text: _tr.i18n("Character popup")
 
                     checked: kcm.plasmaKeyboardSettings.characterPopupEnabled
                     onCheckedChanged: kcm.plasmaKeyboardSettings.characterPopupEnabled = checked
@@ -90,12 +98,12 @@ KCM.SimpleKCM {
         }
 
         Kirigami.FormGroup {
-            title: i18nc("@title:group", "Alternate Characters")
-            
+            title: _tr.i18nc("@title:group", "Alternate Characters")
+
             Kirigami.FormEntry {
                 contentItem: QQC2.CheckBox {
                     id: diacriticsCheckbox
-                    text: i18n("Show popup when holding a key for:")
+                    text: _tr.i18n("Show popup when holding a key for:")
 
                     checked: kcm.plasmaKeyboardSettings.diacriticsPopupEnabled
                     onCheckedChanged: kcm.plasmaKeyboardSettings.diacriticsPopupEnabled = checked
@@ -113,7 +121,7 @@ KCM.SimpleKCM {
 
                         // Include the `milliseconds` suffix in the spinbox instead of the label
                         textFromValue: function (value) {
-                            return value + " " + i18n("milliseconds");
+                            return value + " " + _tr.i18n("milliseconds");
                         }
 
                         // Parse the integer value from the spinbox text, ignoring the suffix

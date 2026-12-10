@@ -10,16 +10,22 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 
 import org.kde.plasma.keyboard
 import org.kde.plasma.keyboard.virtualkeyboard
 
 /*!
- * Strip above the keys, holding quick actions and word candidates from input methods.
- */
+* Strip above the keys, holding quick actions and word candidates from input methods.
+*/
 Rectangle {
     id: root
+
+    KI18nContext {
+        id: _tr
+        translationDomain: "kcm_plasmakeyboard"
+    }
 
     property var inputEngine: VirtualKeyboard.inputEngine
     property bool suppressed: false
@@ -38,7 +44,7 @@ Rectangle {
     property list<Kirigami.Action> leadingActions: [
         Kirigami.Action {
             icon.name: "edit-paste-symbolic"
-            text: i18nc("@action:button", "Paste")
+            text: _tr.i18nc("@action:button", "Paste")
             enabled: root.inputEngine && root.inputEngine.canPaste
             visible: !root.hasCandidates
             onTriggered: root.inputEngine.paste()

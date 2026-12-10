@@ -4,10 +4,13 @@
     SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 */
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.keyboard
 import org.kde.plasma.keyboard.virtualkeyboard.components
@@ -16,6 +19,11 @@ import org.kde.plasma.keyboard.virtualkeyboard.components
 
 RowLayout {
     id: root
+
+    KI18nContext {
+        id: _tr
+        translationDomain: "kcm_plasmakeyboard"
+    }
 
     required property Item keyItem
 
@@ -45,7 +53,7 @@ RowLayout {
             anchors.fill: parent
             verticalAlignment: Text.AlignVCenter
             visible: root.text.length === 0
-            text: i18nc("@info:placeholder", "Search emoji")
+            text: _tr.i18nc("@info:placeholder", "Search emoji")
             color: BreezeConstants.keyTextColor
             opacity: 0.7
             elide: Text.ElideRight

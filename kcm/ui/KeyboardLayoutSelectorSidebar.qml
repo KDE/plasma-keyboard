@@ -4,18 +4,26 @@
     SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 */
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
 import org.kde.bigscreen as Bigscreen
+import org.kde.ki18n
 
 Bigscreen.SidebarOverlay {
     id: root
 
+    KI18nContext {
+        id: _tr
+        translationDomain: "kcm_plasmakeyboard"
+    }
+
     openFocusItem: layoutList
     header: Bigscreen.SidebarOverlayHeader {
-        title: i18n("Keyboard Layouts")
+        title: _tr.i18n("Keyboard Layouts")
     }
 
     content: QQC2.ScrollView {
