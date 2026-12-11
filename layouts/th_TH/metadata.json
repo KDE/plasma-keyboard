@@ -1,0 +1,23 @@
+{
+    "KPlugin": {
+        "Id": "org.kde.plasma.keyboard.th_TH",
+        "Name": "ไทย"
+    },
+    "X-Plasma-Keyboard": {
+        "KeyboardLayouts": [
+            {
+                "File": "Thai.qml",
+                "FormFactors": [
+                    "phone",
+                    "mediacenter",
+                    "desktop"
+                ],
+                "Id": "mobile-thai",
+                "Name": "ไทย"
+            }
+        ],
+        "Locales": [
+            "th_TH"
+        ]
+    }
+}
