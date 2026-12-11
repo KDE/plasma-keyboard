@@ -11,6 +11,7 @@ Dependencies:
       "frameworks/kconfig": "@latest-kf6"
       "frameworks/kcrash": "@latest-kf6"
       "libraries/kemoji": "master"
+      "plasma/layer-shell-qt": "@same"
       "plasma/libplasma": "@same"
 
 Options:

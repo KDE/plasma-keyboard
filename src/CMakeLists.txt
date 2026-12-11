@@ -18,8 +18,12 @@ ecm_add_qtwayland_client_protocol(plasma-keyboard PROTOCOL "${Wayland_DATADIR}/w
 qt6_generate_wayland_protocol_client_sources(plasma-keyboard FILES ${PLASMA_WAYLAND_PROTOCOLS_DIR}/fake-input.xml ${private_code_option})
 
 target_sources(plasma-keyboard PRIVATE
+    compositorstate.cpp
+    compositorstate.h
     feedback.cpp
     feedback.h
+    floatingpanelwindow.cpp
+    floatingpanelwindow.h
     keycodes.h
     kwinfakeinput.cpp
     kwinfakeinput.h
@@ -95,6 +99,9 @@ ecm_add_qml_module(plasma-keyboard
 ecm_target_qml_sources(plasma-keyboard SOURCES
     qml/main.qml
     qml/KeyboardPanel.qml
+    qml/FloatingKeyboardWindow.qml
+    qml/MoveHandle.qml
+    qml/ResizeArea.qml
     qml/DiacriticsOverlay.qml
     qml/OverlayWindow.qml
 )
@@ -119,6 +126,7 @@ target_link_libraries(plasma-keyboard
     KF6::Crash
     PkgConfig::XKBCommon
     PkgConfig::XKBRegistry
+    LayerShellQt::Interface
     Plasma::PlasmaQuick
     Qt::DBus
     Qt::Gui
