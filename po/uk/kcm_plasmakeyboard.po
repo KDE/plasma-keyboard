@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-10-29 16:12+0200\n"
+"PO-Revision-Date: 2026-12-10 09:33+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -93,8 +93,6 @@ msgid "Auto-capitalization"
 msgstr "Автоматична перша велика літера"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "Автоматично робити великою першу літеру речення"
@@ -104,24 +102,16 @@ msgid "Keyboard navigation"
 msgstr "Навігація за допомогою клавіатури"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr ""
-"Визначає, чи слід використовувати клавіші зі стрілками для навігації з "
-"клавіатури"
+msgstr "Використовувати клавіші зі стрілками для навігації з клавіатури"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "Розкладки екранної клавіатури"
+msgstr "Налаштувати розкладки клавіатури…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
 msgstr "Реакція на натискання клавіші"
@@ -139,18 +129,13 @@ msgid "Character popup"
 msgstr "Контекстна панель символів"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
 msgstr "Альтернативні символи"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "Показувати контекстну панель при утримання клавіші"
+msgstr "Показувати контекстну панель при утримання клавіші:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -252,12 +237,9 @@ msgstr ""
 "такі доступні"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "Затримка утримання"
+msgstr "Тривалість утримання"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 20:02+0000\n"
-"PO-Revision-Date: 2026-11-26 20:02+0000\n"
+"PO-Revision-Date: 2026-12-11 01:46+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: lt\n"
@@ -17,48 +17,49 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n%10>=2 && (n%100<10 || n"
 "%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
+"X-Generator: Poedit 3.10\n"
 
 #: components/emoji/EmojiPicker.qml:103
 msgctxt "@action:button"
 msgid "Back"
-msgstr ""
+msgstr "Atgal"
 
 #: components/emoji/EmojiPicker.qml:114
 msgctxt "@action:button"
 msgid "Search emoji"
-msgstr ""
+msgstr "Ieškoti jaustukų"
 
 #: components/emoji/EmojiPicker.qml:127
 msgctxt "@action:button"
 msgid "Backspace"
-msgstr ""
+msgstr "Naikinti"
 
 #: components/emoji/EmojiSearchFieldContent.qml:48
 #: components/emoji/EmojiSearchStrip.qml:94
 msgctxt "@info:placeholder"
 msgid "Search emoji"
-msgstr ""
+msgstr "Ieškoti jaustukų"
 
 #: components/emoji/EmojiSearchStrip.qml:84
 msgctxt "@action:button"
 msgid "Back to emoji picker"
-msgstr ""
+msgstr "Atgal į jaustukų parinkiklį"
 
 #: components/emoji/EmojiSearchStrip.qml:140
 msgctxt "@info"
 msgid "No emoji found"
-msgstr ""
+msgstr "Nerasta jokių jaustukų"
 
 #: components/emoji/EmojiSearchStrip.qml:140
 msgctxt "@info"
 msgid "Type to search for emoji"
-msgstr ""
+msgstr "Rašykite norėdami ieškoti jaustukų"
 
 #: components/KeyboardStrip.qml:41
 msgctxt "@action:button"
 msgid "Paste"
-msgstr ""
+msgstr "Įdėti"
 
 #: components/LanguagePopup.qml:232
 msgid "Settings"
-msgstr ""
+msgstr "Nuostatos"

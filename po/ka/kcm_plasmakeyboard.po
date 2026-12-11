@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-10-29 03:24+0100\n"
+"PO-Revision-Date: 2026-12-10 05:44+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -91,8 +91,6 @@ msgid "Auto-capitalization"
 msgstr "ასოების ავტომატური გადაყვანა მთავრულში"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "წინადადების პირველი ასოს ავტომატური გადაყვანა მთავრულში"
@@ -102,22 +100,16 @@ msgid "Keyboard navigation"
 msgstr "კლავიატურით ნავიგაცია"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr "გამოიყენება თუ არა ისრის ღილაკები კლავიატურაზე ნავიგაციისთვის"
+msgstr "კლავიატურაზე ნავიგაციისთვის გამოიყენეთ ისრის ღილაკები"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "ეკრანის კლავიატურის განლაგებები"
+msgstr "კლავიატურის განლაგებების მორგება…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
 msgstr "ღილაკზე დაჭერის უკუკავშირი"
@@ -135,18 +127,13 @@ msgid "Character popup"
 msgstr "სიმბოლოს მხტუნარა"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
 msgstr "ალტერნატიული სიმბოლოები"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "მხტუნარას ჩვენება, როცა გიჭირავთ ღილაკზე"
+msgstr "მხტუნარას ჩვენება, როცა გიჭირავთ ღილაკზე ხანგრძლივობით:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -239,12 +226,9 @@ msgstr ""
 "მხტუნარას მონიშნული სიმბოლოს ალტერნატიულ ვერსიებით"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "გაჩერების დაყოვნება"
+msgstr "შეკავების ხანგრძლოვობა"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"

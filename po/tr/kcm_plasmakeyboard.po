@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-11-23 18:16+0300\n"
+"PO-Revision-Date: 2026-12-10 17:51+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -90,36 +90,28 @@ msgid "Auto-capitalization"
 msgstr "Kendiliğinden BÜYÜK harf"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
-msgstr "Tümcelerin ilk harfini kendiliğinden büyük yapın"
+msgstr "Tümcelerin ilk harfini kendiliğinden BÜYÜK yapın."
 
 #: ui/main.qml:39 ui/main_handset.qml:40
 msgid "Keyboard navigation"
 msgstr "Klavye dolaşımı"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr "Klavye dolaşmak için ok düğmelerinin kullanılıp kullanılmayacağı"
+msgstr "Klavyede dolaşmak için ok düğmelerini kullanın."
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "Ekran Üzeri Klavye Yerleşimleri"
+msgstr "Klavye Yerleşimlerini Yapılandır…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
-msgstr "Düğme basımı tepkisi"
+msgstr "Düğme Basımı Tepkisi"
 
 #: ui/main.qml:64 ui/main_handset.qml:77
 msgid "Sound"
@@ -134,18 +126,13 @@ msgid "Character popup"
 msgstr "Karakter açılır penceresi"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
-msgstr "Alternatif karakterler"
+msgstr "Alternatif Karakterler"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "Düğmeye basılı tutulduğunda açılır pencere göster"
+msgstr "Düğmeyi şu kadar basılı tutunca açılır pencere göster:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -238,12 +225,9 @@ msgstr ""
 "alternatif sürümlerini gösteren bir açılır liste gösterir."
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "Basım gecikmesi"
+msgstr "Basıp tutma süresi"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"

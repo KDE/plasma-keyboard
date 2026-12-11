@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-10-30 20:36+0200\n"
+"PO-Revision-Date: 2026-12-11 01:48+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: lt\n"
@@ -94,8 +94,6 @@ msgid "Auto-capitalization"
 msgstr "Automatinis rašymas iš didžiųjų raidžių"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "Automatiškai rašyti pirmąją sakinio raidę didžiąja raide"
@@ -105,22 +103,16 @@ msgid "Keyboard navigation"
 msgstr "Naršymas klaviatūroje"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr "Ar naudoti rodyklių klavišus naršymui klaviatūroje"
+msgstr "Naudoti rodyklių klavišus naršymui klaviatūroje"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "Ekraninės klaviatūros išdėstymai"
+msgstr "Konfigūruoti klaviatūros išdėstymus…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
 msgstr "Klavišų paspaudimo atsakas"
@@ -138,18 +130,13 @@ msgid "Character popup"
 msgstr "Simbolių iškylantysis langas"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
 msgstr "Alternatyvūs simboliai"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "Rodyti iškylantįjį langą, kai klavišas laikomas nuspaustas"
+msgstr "Rodyti iškylantįjį langą, kai klavišas laikomas nuspaustas:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -245,12 +232,9 @@ msgstr ""
 "alternatyviomis pasirinkto simbolio versijomis, jei prieinama"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "Laikymo delsa"
+msgstr "Laikymo trukmė"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"

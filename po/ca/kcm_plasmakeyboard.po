@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-10-29 11:27+0100\n"
+"PO-Revision-Date: 2026-12-10 10:09+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 25.04.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: ui/AddKeyboardLayoutPage.qml:10
 msgid "Add Layout"
@@ -92,8 +92,6 @@ msgid "Auto-capitalization"
 msgstr "Primera lletra en majúscula automàtica"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "Posa en majúscula la primera lletra de les frases"
@@ -103,22 +101,16 @@ msgid "Keyboard navigation"
 msgstr "Navegació amb el teclat"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr "Si s'han d'utilitzar les tecles de fletxa per navegar pel teclat"
+msgstr "Utilitza les tecles de fletxa per navegar pel teclat"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "Disposicions de teclat en pantalla"
+msgstr "Configura les disposicions de teclat…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
 msgstr "Reacció de tecla premuda"
@@ -136,18 +128,13 @@ msgid "Character popup"
 msgstr "Finestra emergent de caràcter"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
 msgstr "Caràcters alternatius"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "Mostra una finestra emergent en mantenir premuda una tecla"
+msgstr "Mostra una finestra emergent en mantenir premuda una tecla durant:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -241,12 +228,9 @@ msgstr ""
 "disponible"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "Retard en mantenir premuda"
+msgstr "Durada en mantenir premuda"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"
