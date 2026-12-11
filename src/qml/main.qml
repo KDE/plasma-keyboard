@@ -17,6 +17,12 @@ InputPanelWindow {
     width: Screen.width
     color: 'transparent'
 
+    // The floating keyboard is shown in a separate overlay window, which can't be shown on the lock screen
+    readonly property bool floatingAllowed: compositorState.virtualKeyboardStateAvailable && !compositorState.screenLocked
+    readonly property bool floating: floatingAllowed && PlasmaKeyboardSettings.panelFloating
+
+    flags: floating ? (Qt.FramelessWindowHint | Qt.WindowTransparentForInput) : Qt.FramelessWindowHint
+
     interactiveRegion: Qt.rect(keyboardPanel.x,
                                keyboardPanel.y,
                                keyboardPanel.width,
@@ -43,6 +49,18 @@ InputPanelWindow {
                 keyboardPanel.languagePopup.close();
             }
         }
+    }
+
+    CompositorState {
+        id: compositorState
+    }
+
+    FloatingKeyboardWindow {
+        id: floatingWindow
+        visible: root.floating && root.visible && compositorState.virtualKeyboardVisible
+        keyboardPanel: keyboardPanel
+        inputMethodConnection: root.inputMethodConnection
+        virtualKeyboardContext: root.virtualKeyboardContext
     }
 
     InputMethodConnection {
@@ -74,8 +92,15 @@ InputPanelWindow {
 
     KeyboardPanel {
         id: keyboardPanel
+        parent: root.floating ? floatingWindow.contentItem : root.contentItem
         hostWindow: root
         virtualKeyboardContext: root.virtualKeyboardContext
+        isFloating: root.floating
+        isFloatingAllowed: root.floatingAllowed
         onShowSettingsRequested: root.showSettings();
+        onToggleFloatingRequested: {
+            PlasmaKeyboardSettings.panelFloating = !PlasmaKeyboardSettings.panelFloating;
+            PlasmaKeyboardSettings.save();
+        }
     }
 }

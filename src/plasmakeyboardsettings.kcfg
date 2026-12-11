@@ -40,6 +40,32 @@
             <label>Whether the keyboard panel fills the screen width.</label>
             <default>true</default>
         </entry>
+        <entry key="panelFloating" type="Bool">
+            <label>Whether the keyboard panel floats above windows instead of being docked to the bottom of the screen.</label>
+            <default>false</default>
+        </entry>
+        <entry key="floatingPanelX" type="Double">
+            <label>Horizontal position of the floating keyboard panel, as a fraction of the free space on the screen.</label>
+            <min>0</min>
+            <max>1</max>
+            <default>0.5</default>
+        </entry>
+        <entry key="floatingPanelY" type="Double">
+            <label>Vertical position of the floating keyboard panel, as a fraction of the free space on the screen.</label>
+            <min>0</min>
+            <max>1</max>
+            <default>0.9</default>
+        </entry>
+        <entry key="floatingPanelWidth" type="Double">
+            <label>Width of the floating keyboard panel, in logical pixels. 0 uses a default based on its height and the screen size.</label>
+            <min>0</min>
+            <default>0</default>
+        </entry>
+        <entry key="floatingPanelHeight" type="Double">
+            <label>Height of the keys area of the floating keyboard panel, in logical pixels. 0 uses a default based on the screen size.</label>
+            <min>0</min>
+            <default>0</default>
+        </entry>
         <entry key="diacriticsPopupEnabled" type="Bool">
             <label>Whether holding a physical key shows diacritic options.</label>
             <default>true</default>
