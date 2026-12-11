@@ -39,6 +39,7 @@ plasma_install_package(sl_SI org.kde.plasma.keyboard.sl_SI keyboard/keyboardpack
 plasma_install_package(sq_AL org.kde.plasma.keyboard.sq_AL keyboard/keyboardpackages)
 plasma_install_package(sr_RS org.kde.plasma.keyboard.sr_RS keyboard/keyboardpackages)
 plasma_install_package(sv_SE org.kde.plasma.keyboard.sv_SE keyboard/keyboardpackages)
+plasma_install_package(th_TH org.kde.plasma.keyboard.th_TH keyboard/keyboardpackages)
 plasma_install_package(tr_TR org.kde.plasma.keyboard.tr_TR keyboard/keyboardpackages)
 plasma_install_package(uk_UA org.kde.plasma.keyboard.uk_UA keyboard/keyboardpackages)
 
