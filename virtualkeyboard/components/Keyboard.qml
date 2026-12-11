@@ -7,6 +7,8 @@
 import QtQuick
 import QtQuick.Layouts
 
+import org.kde.kirigami as Kirigami
+
 import org.kde.plasma.keyboard
 import org.kde.plasma.keyboard.virtualkeyboard
 import org.kde.plasma.keyboard.virtualkeyboard.components
@@ -21,6 +23,18 @@ Item {
     property real rightPadding: padding
     property real topPadding: padding
     property real bottomPadding: padding
+
+    property real inputAreaHeight: defaultInputAreaHeight
+    readonly property real defaultInputAreaHeight: Math.max(Screen.height * 0.3, 150)
+
+    // Width the keyboard can take, and whether to fill it rather than keep the target aspect ratio
+    property real availableWidth: Screen.width
+    property bool fillWidth: PlasmaKeyboardSettings.panelFillScreenWidth
+    // Whether to limit the keys to the width-to-height ratio their layout asks for
+    property bool limitToLayoutRatio: true
+
+    property list<Kirigami.Action> stripTrailingActions
+    readonly property bool stripHasCandidates: candidateStrip.hasCandidates
 
     readonly property var inputEngine: virtualKeyboardContext ? virtualKeyboardContext.inputEngine : VirtualKeyboard.inputEngine
     readonly property EmojiController emojiController: virtualKeyboardContext ? virtualKeyboardContext.emojiController : VirtualKeyboard.emojiController
@@ -38,9 +52,7 @@ Item {
     implicitHeight: __keyboardHeight
     implicitWidth: __keyboardWidth
 
-    // Always have the keyboard panel be 30% of the screen height, or 150px, whichever is larger
-    readonly property real __baseKeyboardInputAreaHeight: Math.max(Screen.height * 0.3, 150)
-    readonly property real __keyboardInputAreaHeight: __baseKeyboardInputAreaHeight * (layoutLoader.item?.panelHeightFactor ?? 1)
+    readonly property real __keyboardInputAreaHeight: inputAreaHeight * (layoutLoader.item?.panelHeightFactor ?? 1)
     readonly property real __contentHeight: __keyboardInputAreaHeight
         + (candidateStrip.visible ? candidateStrip.implicitHeight : 0)
         + (emojiSearchStrip.visible ? emojiSearchStrip.implicitHeight : 0)
@@ -51,15 +63,15 @@ Item {
 
     // The value to multiply the height by to get the width
     readonly property real aspectRatio: {
-        // Ratio to just fill the screen width
-        const availableWidth = Math.max(0, Screen.width - __horizontalPadding);
-        const fillScreenWidthRatio = availableWidth / __contentHeight;
-        if (PlasmaKeyboardSettings.panelFillScreenWidth) {
-            return fillScreenWidthRatio;
+        // Ratio to just fill the available width
+        const contentWidth = Math.max(0, availableWidth - __horizontalPadding);
+        const fillWidthRatio = contentWidth / __contentHeight;
+        if (fillWidth) {
+            return fillWidthRatio;
         }
 
         const targetAspectRatio = 3.0; // Target width ratio: 3 * height
-        return Math.min(fillScreenWidthRatio, targetAspectRatio);
+        return Math.min(fillWidthRatio, targetAspectRatio);
     }
 
     // The design ratios for the keyboard height
@@ -142,6 +154,7 @@ Item {
 
             // Align margins to keyboard layout
             horizontalInset: Math.max(0, Math.round((width - layoutLoader.width) / 2))
+            trailingActions: root.stripTrailingActions
         }
 
         EmojiSearchStrip {
@@ -155,7 +168,7 @@ Item {
         Item {
             id: keyboardArea
             Layout.preferredWidth: parent.width
-            Layout.maximumWidth: (layoutLoader.item && layoutLoader.item.maxWidthToHeightRatio !== -1) ? (layoutLoader.item.maxWidthToHeightRatio * height) : parent.width
+            Layout.maximumWidth: (root.limitToLayoutRatio && layoutLoader.item && layoutLoader.item.maxWidthToHeightRatio !== -1) ? (layoutLoader.item.maxWidthToHeightRatio * height) : parent.width
             Layout.minimumHeight: root.__keyboardInputAreaHeight
             Layout.preferredHeight: root.__keyboardInputAreaHeight
             Layout.maximumHeight: root.__keyboardInputAreaHeight

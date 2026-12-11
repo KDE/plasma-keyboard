@@ -21,6 +21,8 @@
         "--device=dri",
         "--socket=wayland",
         "--socket=inherit-wayland-socket",
+        "--talk-name=org.freedesktop.ScreenSaver",
+        "--talk-name=org.kde.KWin",
         "--env=QML2_IMPORT_PATH=/app/qml:/app/lib/qml:/app/lib64/qml",
         "--env=QT_PLUGIN_PATH=/app/plugins:/app/lib64/plugins:/app/lib/plugins:/usr/share/runtime/lib/plugins"
     ],
@@ -194,6 +196,21 @@
                 {
                     "type": "git",
                     "url": "https://invent.kde.org/plasma/libplasma.git",
+                    "branch": "master"
+                }
+            ]
+        },
+        {
+            "name": "layer-shell-qt",
+            "buildsystem": "cmake-ninja",
+            "config-opts": [
+                "-DCMAKE_BUILD_TYPE=Release",
+                "-DBUILD_TESTING=OFF"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://invent.kde.org/plasma/layer-shell-qt.git",
                     "branch": "master"
                 }
             ]

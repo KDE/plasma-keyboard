@@ -22,6 +22,7 @@ file(GENERATE
 
 ecm_add_test(mockinputmethodcompositor.cpp LINK_LIBRARIES
     KF6::ConfigCore
+    Qt::DBus
     PkgConfig::XKBCommon
     Qt::Core
     Qt::Gui
@@ -35,4 +36,6 @@ qt6_generate_wayland_protocol_server_sources(mockinputmethodcompositor
     FILES
         ${WaylandProtocols_DATADIR}/unstable/input-method/input-method-unstable-v1.xml
         ${Wayland_DATADIR}/wayland.xml
+        ${WaylandProtocols_DATADIR}/stable/xdg-shell/xdg-shell.xml
+        ${CMAKE_CURRENT_SOURCE_DIR}/wlr-layer-shell-unstable-v1.xml
 )

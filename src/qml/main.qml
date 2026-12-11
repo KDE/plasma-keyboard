@@ -13,9 +13,20 @@ import org.kde.plasma.keyboard.virtualkeyboard.components
 
 InputPanelWindow {
     id: root
-    height: Screen.height
-    width: Screen.width
+
+    // The floating keyboard is shown in a separate overlay window, which can't be shown on the lock screen.
+    // If the lock state is unknown, assume we may be on the lock screen and stay docked.
+    readonly property bool floatingAllowed: compositorState.virtualKeyboardStateAvailable
+                                            && compositorState.screenLockedStateAvailable
+                                            && !compositorState.screenLocked
+    readonly property bool floating: floatingAllowed && PlasmaKeyboardSettings.panelFloating
+
+    // Reduce height when not in use to save on memory; the room above the panel is for popups
+    width: floating ? 1 : Screen.width
+    height: floating ? 1 : Math.ceil(keyboardPanel.height + keyboardPanel.popupOverflowHeight)
     color: 'transparent'
+
+    flags: floating ? (Qt.FramelessWindowHint | Qt.WindowTransparentForInput) : Qt.FramelessWindowHint
 
     interactiveRegion: Qt.rect(keyboardPanel.x,
                                keyboardPanel.y,
@@ -42,6 +53,25 @@ InputPanelWindow {
             if (keyboardPanel.languagePopup) {
                 keyboardPanel.languagePopup.close();
             }
+        }
+    }
+
+    CompositorState {
+        id: compositorState
+    }
+
+    FloatingKeyboardWindow {
+        id: floatingWindow
+        visible: root.floating && root.visible && compositorState.virtualKeyboardVisible
+        keyboardPanel: keyboardPanel
+        inputMethodConnection: root.inputMethodConnection
+        virtualKeyboardContext: root.virtualKeyboardContext
+    }
+
+    // Hidden while docked, so free its graphics and buffers until it floats again
+    onFloatingChanged: {
+        if (!floating) {
+            Qt.callLater(floatingWindow.releaseWindowResources);
         }
     }
 
@@ -74,8 +104,15 @@ InputPanelWindow {
 
     KeyboardPanel {
         id: keyboardPanel
+        parent: root.floating ? floatingWindow.contentItem : root.contentItem
         hostWindow: root
         virtualKeyboardContext: root.virtualKeyboardContext
+        isFloating: root.floating
+        isFloatingAllowed: root.floatingAllowed
         onShowSettingsRequested: root.showSettings();
+        onToggleFloatingRequested: {
+            PlasmaKeyboardSettings.panelFloating = !PlasmaKeyboardSettings.panelFloating;
+            PlasmaKeyboardSettings.save();
+        }
     }
 }

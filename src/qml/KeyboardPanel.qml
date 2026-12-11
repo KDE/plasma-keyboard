@@ -24,10 +24,52 @@ Kirigami.ShadowedRectangle {
     readonly property var keyboardController: virtualKeyboardContext ? virtualKeyboardContext.keyboardController : null
     readonly property EmojiController emojiController: virtualKeyboardContext ? virtualKeyboardContext.emojiController : null
 
-    readonly property bool isFloating: false
+    property bool isFloating: false
+    property bool isFloatingAllowed: false
     readonly property bool isFullScreenWidth: !isFloating && PlasmaKeyboardSettings.panelFillScreenWidth
 
+    // Floating position, as a fraction of the free space in the parent
+    property real floatingX: PlasmaKeyboardSettings.floatingPanelX
+    property real floatingY: PlasmaKeyboardSettings.floatingPanelY
+    readonly property real __maxFloatingX: parent ? Math.max(0, parent.width - width) : 0
+    readonly property real __maxFloatingY: parent ? Math.max(0, parent.height - height) : 0
+
+    property real floatingWidth: PlasmaKeyboardSettings.floatingPanelWidth
+    property real floatingHeight: PlasmaKeyboardSettings.floatingPanelHeight
+
+    readonly property real minFloatingWidth: Math.min(300, maxFloatingWidth)
+    readonly property real maxFloatingWidth: Screen.width
+    readonly property real minFloatingHeight: 150
+    readonly property real maxFloatingHeight: Math.max(minFloatingHeight, Screen.height * 0.45)
+
+    readonly property real floatingInputAreaHeight: Math.max(minFloatingHeight, Math.min(maxFloatingHeight, floatingHeight > 0 ? floatingHeight : Screen.height * 0.25))
+    readonly property real __floatingAvailableWidth: floatingWidth > 0 ? Math.max(minFloatingWidth, Math.min(maxFloatingWidth, floatingWidth)) : Screen.width * 0.9
+
+    readonly property real resizeMargin: isFloating ? Kirigami.Units.largeSpacing : 0
+    property alias resizeTransform: resizePreview
+
+    // How far above the panel its popups and shadow can reach
+    readonly property real popupOverflowHeight: Math.ceil(Math.max(
+        alternativeKeysPopup.itemHeight + alternativeKeysPopup.popupMargin * 2 + alternativeKeysPopup.bottomMargin,
+        inputPanel.__keyboardInputAreaHeight / 4 + Math.max(characterPopup.popupMargin, flickPreviewPopup.popupMargin),
+        -preeditBubble.anchors.topMargin,
+        shadow.size))
+
     signal showSettingsRequested()
+    signal toggleFloatingRequested()
+
+    function moveFloatingTo(left: real, top: real): void {
+        floatingX = __maxFloatingX > 0 ? Math.max(0, Math.min(1, left / __maxFloatingX)) : 0.5;
+        floatingY = __maxFloatingY > 0 ? Math.max(0, Math.min(1, top / __maxFloatingY)) : 0.5;
+    }
+
+    function saveFloatingGeometry(): void {
+        PlasmaKeyboardSettings.floatingPanelX = floatingX;
+        PlasmaKeyboardSettings.floatingPanelY = floatingY;
+        PlasmaKeyboardSettings.floatingPanelWidth = floatingWidth;
+        PlasmaKeyboardSettings.floatingPanelHeight = floatingHeight;
+        PlasmaKeyboardSettings.save();
+    }
 
     color: BreezeConstants.keyboardBackgroundColor
 
@@ -43,10 +85,23 @@ Kirigami.ShadowedRectangle {
         color: Qt.rgba(0, 0, 0, 0.3)
     }
 
-    x: parent ? Math.round((parent.width - width) / 2) : 0
-    y: parent ? parent.height - height : 0
+    x: {
+        if (!parent) {
+            return 0;
+        }
+        return isFloating ? Math.round(floatingX * __maxFloatingX) : Math.round((parent.width - width) / 2);
+    }
+    y: {
+        if (!parent) {
+            return 0;
+        }
+        return isFloating ? Math.round(floatingY * __maxFloatingY) : parent.height - height;
+    }
+    transform: Scale {
+        id: resizePreview
+    }
     width: inputPanel.width > 0 ? inputPanel.width : 100
-    height: inputPanel.height > 0 ? inputPanel.height : 100
+    height: inputPanel.height > 0 ? inputPanel.height + moveHandle.height : 100
 
     LanguagePopup {
         id: languagePopup
@@ -71,6 +126,7 @@ Kirigami.ShadowedRectangle {
     }
 
     PreeditBubble {
+        id: preeditBubble
         anchors.left: inputPanel.left
         anchors.top: inputPanel.top
         anchors.topMargin: -implicitHeight - Math.round(8 * BreezeConstants.scaleHint)
@@ -91,15 +147,39 @@ Kirigami.ShadowedRectangle {
         visible: !isFloating && isFullScreenWidth
     }
 
+    MoveHandle {
+        id: moveHandle
+        panel: root
+        anchors {
+            top: parent.top
+            left: parent.left
+            right: parent.right
+        }
+    }
+
     Keyboard {
         id: inputPanel
         languagePopup: languagePopup
         virtualKeyboardContext: root.virtualKeyboardContext
+        inputAreaHeight: root.isFloating ? root.floatingInputAreaHeight : inputPanel.defaultInputAreaHeight
+        availableWidth: root.isFloating ? root.__floatingAvailableWidth : Screen.width
+        fillWidth: root.isFullScreenWidth || (root.isFloating && root.floatingWidth > 0)
+        // The floating size is chosen by the user
+        limitToLayoutRatio: !root.isFloating
+
+        stripTrailingActions: [
+            Kirigami.Action {
+                icon.name: root.isFloating ? "window-pin-symbolic" : "window-unpin-symbolic"
+                text: root.isFloating ? i18nc("@action:button", "Dock Keyboard") : i18nc("@action:button", "Float Keyboard")
+                visible: root.isFloatingAllowed && !inputPanel.stripHasCandidates
+                onTriggered: root.toggleFloatingRequested()
+            }
+        ]
 
         padding: (!isFloating && isFullScreenWidth) ? Kirigami.Units.smallSpacing / 2 : Kirigami.Units.largeSpacing
 
         anchors {
-            top: parent.top
+            top: moveHandle.bottom
             left: parent.left
         }
 
@@ -127,6 +207,26 @@ Kirigami.ShadowedRectangle {
 
         Component.onCompleted: {
             inputPanel.updateKeyboardLayouts();
+        }
+    }
+
+    // Resize areas on each corner and edge
+    Repeater {
+        model: [
+            Qt.LeftEdge | Qt.TopEdge,
+            Qt.RightEdge | Qt.TopEdge,
+            Qt.LeftEdge | Qt.BottomEdge,
+            Qt.RightEdge | Qt.BottomEdge,
+            Qt.LeftEdge,
+            Qt.RightEdge,
+            Qt.TopEdge,
+            Qt.BottomEdge
+        ]
+
+        delegate: ResizeArea {
+            required property int modelData
+            edges: modelData
+            panel: root
         }
     }
 }

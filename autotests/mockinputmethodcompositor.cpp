@@ -4,9 +4,14 @@
 #include <KConfig>
 #include <KConfigGroup>
 #include <QCoreApplication>
+#include <QDBusConnection>
+#include <QDBusError>
+#include <QDBusMessage>
+#include <QDBusMetaType>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QGuiApplication>
+#include <QPointer>
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QScopeGuard>
@@ -31,6 +36,7 @@
 #include "mockinputmethodcompositor_config.h"
 #include "qwayland-server-input-method-unstable-v1.h"
 #include "qwayland-server-wayland.h"
+#include "qwayland-server-wlr-layer-shell-unstable-v1.h"
 
 #include <fcntl.h>
 #include <linux/input-event-codes.h>
@@ -48,6 +54,8 @@ using namespace Qt::StringLiterals;
  * This is used to adjust timing and wait durations in tests, as CI environments can have unpredictable timing.
  */
 static const bool RUNNING_IN_CI = qEnvironmentVariableIsSet("CI");
+
+static const QString MOCK_DBUS_CONNECTION = QStringLiteral("mock-session-bus");
 
 static int createAnonymousKeymapFile(off_t size)
 {
@@ -369,6 +377,12 @@ public:
         return m_toplevelPanelCount;
     }
 
+    // The surface of the keyboard panel itself, unlike surface() which can also be an overlay panel's
+    QWaylandSurface *toplevelSurface() const
+    {
+        return m_toplevelSurface;
+    }
+
     wl_resource *surfaceResource() const
     {
         return m_surfaceResource;
@@ -407,7 +421,8 @@ protected:
         });
 
         auto *panelSurface = new InputPanelSurface(wlSurface, resource->client(), id, resource->version(), this);
-        connect(panelSurface, &InputPanelSurface::toplevelRequested, this, [this] {
+        connect(panelSurface, &InputPanelSurface::toplevelRequested, this, [this, wlSurface] {
+            m_toplevelSurface = wlSurface;
             ++m_toplevelPanelCount;
             Q_EMIT toplevelPanelRequested();
         });
@@ -424,6 +439,7 @@ private:
     int m_toplevelPanelCount = 0;
     wl_resource *m_surfaceResource = nullptr;
     QWaylandSurface *m_surface = nullptr;
+    QPointer<QWaylandSurface> m_toplevelSurface;
 };
 
 class InputMethodV1 : public QWaylandCompositorExtensionTemplate<InputMethodV1>, public QtWaylandServer::zwp_input_method_v1
@@ -520,6 +536,103 @@ private:
     InputPanelV1 *m_inputPanel = nullptr;
 };
 
+class LayerSurfaceV1 : public QObject, public QtWaylandServer::zwlr_layer_surface_v1
+{
+    Q_OBJECT
+
+public:
+    LayerSurfaceV1(wl_client *client, uint32_t id, int version, QWaylandSurface *surface, const QSize &size)
+        : QtWaylandServer::zwlr_layer_surface_v1(client, id, version)
+        , m_surface(surface)
+    {
+        send_configure(1, size.width(), size.height());
+    }
+
+    QWaylandSurface *surface() const
+    {
+        return m_surface;
+    }
+
+protected:
+    void zwlr_layer_surface_v1_destroy(Resource *resource) override
+    {
+        wl_resource_destroy(resource->handle);
+    }
+
+    void zwlr_layer_surface_v1_destroy_resource(Resource *resource) override
+    {
+        Q_UNUSED(resource);
+        delete this;
+    }
+
+private:
+    QPointer<QWaylandSurface> m_surface;
+};
+
+class LayerShellV1 : public QWaylandCompositorExtensionTemplate<LayerShellV1>, public QtWaylandServer::zwlr_layer_shell_v1
+{
+    Q_OBJECT
+
+public:
+    explicit LayerShellV1(QWaylandCompositor *compositor)
+        : QWaylandCompositorExtensionTemplate<LayerShellV1>(compositor)
+    {
+    }
+
+    void initialize() override
+    {
+        QWaylandCompositorExtensionTemplate::initialize();
+        init(static_cast<QWaylandCompositor *>(extensionContainer())->display(), interfaceVersion());
+    }
+
+    LayerSurfaceV1 *layerSurface() const
+    {
+        return m_layerSurface;
+    }
+
+protected:
+    void zwlr_layer_shell_v1_get_layer_surface(Resource *resource, uint32_t id, wl_resource *surface, wl_resource *, uint32_t, const QString &) override
+    {
+        const QSize outputSize = static_cast<QWaylandCompositor *>(extensionContainer())->defaultOutput()->geometry().size();
+        m_layerSurface = new LayerSurfaceV1(resource->client(), id, resource->version(), QWaylandSurface::fromResource(surface), outputSize);
+    }
+
+    void zwlr_layer_shell_v1_destroy(Resource *resource) override
+    {
+        wl_resource_destroy(resource->handle);
+    }
+
+private:
+    QPointer<LayerSurfaceV1> m_layerSurface;
+};
+
+// plasma-keyboard only allows floating when KWin's virtual keyboard interface is available
+class MockKWinVirtualKeyboard : public QObject
+{
+    Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.kde.kwin.VirtualKeyboard")
+    Q_PROPERTY(bool visible READ visible CONSTANT)
+
+public:
+    bool visible() const
+    {
+        return true;
+    }
+};
+
+// plasma-keyboard only allows floating when it knows the screen isn't locked
+class MockScreenSaver : public QObject
+{
+    Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.freedesktop.ScreenSaver")
+
+public Q_SLOTS:
+    bool GetActive() const
+    {
+        return false;
+    }
+};
+
 class MockInputMethodCompositorTest : public QObject
 {
     Q_OBJECT
@@ -544,6 +657,8 @@ private Q_SLOTS:
             // Set the long press threshold to max to avoid potential flakiness in CI where timing can be unpredictable.
             grp.writeEntry(QStringLiteral("diacriticsHoldThresholdMs"), 1500);
         }
+
+        startPrivateDBus();
 
         m_compositor = std::make_unique<QWaylandCompositor>();
         m_socketPath = m_runtimeDir.path() + QLatin1String("/plasma-keyboard-mock-") + QString::number(QCoreApplication::applicationPid());
@@ -577,6 +692,9 @@ private Q_SLOTS:
         m_inputPanel->initialize();
         m_inputMethod->setInputPanel(m_inputPanel.get());
 
+        m_layerShell = std::make_unique<LayerShellV1>(m_compositor.get());
+        m_layerShell->initialize();
+
         m_child = std::make_unique<QProcess>();
         connect(m_child.get(), &QProcess::readyReadStandardError, this, [this] {
             QTextStream(stderr) << m_child->readAllStandardError();
@@ -591,6 +709,9 @@ private Q_SLOTS:
         auto env = QProcessEnvironment::systemEnvironment();
         env.insert(u"WAYLAND_DISPLAY"_s, m_socketPath);
         env.insert(u"QT_QUICK_BACKEND"_s, u"software"_s); // Without this plasma-keyboard explodes on alpine for some reason
+        if (!m_dbusAddress.isEmpty()) {
+            env.insert(u"DBUS_SESSION_BUS_ADDRESS"_s, m_dbusAddress);
+        }
         m_child->setProcessEnvironment(env);
 
 #if PLASMA_KEYBOARD_UNDER_GDB
@@ -735,7 +856,7 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(!inputPanelSurfaceSize().isEmpty(), 5000);
 
         const QSize surfaceSize = inputPanelSurfaceSize();
-        const qreal keyboardHeight = std::max(surfaceSize.height() * 0.3, 150.0);
+        const qreal keyboardHeight = std::max(m_output->geometry().height() * 0.3, 150.0);
         constexpr int keysPerRow = 10, numberOfRows = 4;
         const qreal keyWidth = static_cast<qreal>(surfaceSize.width()) / keysPerRow;
         const QPointF qKeyCenter(keyWidth / 2, surfaceSize.height() - keyboardHeight + keyboardHeight / (numberOfRows * 2));
@@ -1100,6 +1221,29 @@ private Q_SLOTS:
         QCOMPARE(keySpy.at(last).at(1).toUInt(), static_cast<uint32_t>(WL_KEYBOARD_KEY_STATE_RELEASED));
     }
 
+    void testToggleFloating()
+    {
+        if (m_dbusAddress.isEmpty()) {
+            QSKIP("Floating needs a private session bus, but dbus-daemon could not be started");
+        }
+
+        QTRY_VERIFY_WITH_TIMEOUT(m_inputPanel->toplevelSurface() && m_inputPanel->toplevelSurface()->hasContent(), 5000);
+        QWaylandSurface *panelSurface = m_inputPanel->toplevelSurface();
+        const QSize dockedSize = panelSurface->bufferSize();
+        QCOMPARE(dockedSize.width(), 1280);
+
+        setPanelFloating(true);
+
+        QTRY_VERIFY_WITH_TIMEOUT(m_layerShell->layerSurface() && m_layerShell->layerSurface()->surface()->hasContent(), 5000);
+        QCOMPARE(m_layerShell->layerSurface()->surface()->bufferSize(), QSize(1280, 720));
+        QTRY_COMPARE_WITH_TIMEOUT(panelSurface->bufferSize(), QSize(1, 1), 5000);
+
+        setPanelFloating(false);
+
+        QTRY_VERIFY_WITH_TIMEOUT(!m_layerShell->layerSurface(), 5000);
+        QTRY_COMPARE_WITH_TIMEOUT(panelSurface->bufferSize(), dockedSize, 5000);
+    }
+
     void cleanupTestCase()
     {
         if (m_child) {
@@ -1109,9 +1253,55 @@ private Q_SLOTS:
             }
             m_child.reset();
         }
+
+        QDBusConnection::disconnectFromBus(MOCK_DBUS_CONNECTION);
+        if (m_dbusDaemon.state() != QProcess::NotRunning) {
+            m_dbusDaemon.terminate();
+            m_dbusDaemon.waitForFinished(2000);
+        }
     }
 
 private:
+    void startPrivateDBus()
+    {
+        m_dbusDaemon.setProgram(u"dbus-daemon"_s);
+        m_dbusDaemon.setArguments({u"--session"_s, u"--nofork"_s, u"--nopidfile"_s, u"--print-address=1"_s});
+        m_dbusDaemon.start();
+        if (!m_dbusDaemon.waitForStarted() || !m_dbusDaemon.waitForReadyRead(5000)) {
+            qWarning() << "Could not start dbus-daemon, floating tests will be skipped:" << m_dbusDaemon.errorString();
+            return;
+        }
+
+        const QString address = QString::fromUtf8(m_dbusDaemon.readLine().trimmed());
+        QDBusConnection bus = QDBusConnection::connectToBus(address, MOCK_DBUS_CONNECTION);
+        if (!bus.isConnected()) {
+            qWarning() << "Could not connect to the private bus, floating tests will be skipped:" << bus.lastError().message();
+            return;
+        }
+        bus.registerObject(u"/VirtualKeyboard"_s, &m_kwinVirtualKeyboard, QDBusConnection::ExportAllProperties);
+        bus.registerService(u"org.kde.KWin"_s);
+        bus.registerObject(u"/ScreenSaver"_s, &m_screenSaver, QDBusConnection::ExportAllSlots);
+        bus.registerService(u"org.freedesktop.ScreenSaver"_s);
+        m_dbusAddress = address;
+    }
+
+    void setPanelFloating(bool floating)
+    {
+        {
+            KConfig cfg(QStringLiteral("plasmakeyboardrc"));
+            KConfigGroup grp(&cfg, QStringLiteral("General"));
+            grp.writeEntry(QStringLiteral("panelFloating"), floating);
+        }
+
+        // Sent by hand rather than with KConfig::Notify, so it goes to the private bus
+        qDBusRegisterMetaType<QByteArrayList>();
+        qDBusRegisterMetaType<QHash<QString, QByteArrayList>>();
+        QDBusMessage message = QDBusMessage::createSignal(u"/plasmakeyboardrc"_s, u"org.kde.kconfig.notify"_s, u"ConfigChanged"_s);
+        const QHash<QString, QByteArrayList> changes{{u"General"_s, {QByteArrayLiteral("panelFloating")}}};
+        message.setArguments({QVariant::fromValue(changes)});
+        QVERIFY(QDBusConnection(MOCK_DBUS_CONNECTION).send(message));
+    }
+
     /**
      * Helper that simulates compositor-side auto-repeat when a key is held.
      *
@@ -1164,7 +1354,13 @@ private:
     std::unique_ptr<QWaylandXdgShell> m_xdgShell;
     std::unique_ptr<InputMethodV1> m_inputMethod;
     std::unique_ptr<InputPanelV1> m_inputPanel;
+    std::unique_ptr<LayerShellV1> m_layerShell;
     std::unique_ptr<QProcess> m_child;
+
+    QProcess m_dbusDaemon;
+    QString m_dbusAddress;
+    MockKWinVirtualKeyboard m_kwinVirtualKeyboard;
+    MockScreenSaver m_screenSaver;
 };
 
 QTEST_MAIN(MockInputMethodCompositorTest)
