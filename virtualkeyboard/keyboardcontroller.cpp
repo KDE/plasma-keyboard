@@ -121,6 +121,21 @@ void KeyboardController::setSymbolMode(bool symbolMode)
     Q_EMIT layoutTypeChanged();
 }
 
+bool KeyboardController::hideKeyboardKeyVisible() const
+{
+    return m_hideKeyboardKeyVisible;
+}
+
+void KeyboardController::setHideKeyboardKeyVisible(bool visible)
+{
+    if (m_hideKeyboardKeyVisible == visible) {
+        return;
+    }
+
+    m_hideKeyboardKeyVisible = visible;
+    Q_EMIT hideKeyboardKeyVisibleChanged();
+}
+
 QString KeyboardController::layoutType() const
 {
     const auto hints = m_inputEngine->inputMethodHints();

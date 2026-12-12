@@ -36,6 +36,10 @@
             <label>Whether auto capitalization is enabled.</label>
             <default>true</default>
         </entry>
+        <entry key="hideKeyboardKeyEnabled" type="Bool">
+            <label>Whether keyboard layouts show a key to hide the keyboard. When disabled, a hide button is shown in the strip above the keys instead.</label>
+            <default>true</default>
+        </entry>
         <entry key="panelFillScreenWidth" type="Bool">
             <label>Whether the keyboard panel fills the screen width.</label>
             <default>true</default>

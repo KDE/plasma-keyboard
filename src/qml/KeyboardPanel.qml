@@ -23,6 +23,7 @@ Kirigami.ShadowedRectangle {
     property alias flickPreviewPopup: flickPreviewPopup
     readonly property var keyboardController: virtualKeyboardContext ? virtualKeyboardContext.keyboardController : null
     readonly property EmojiController emojiController: virtualKeyboardContext ? virtualKeyboardContext.emojiController : null
+    readonly property var inputMethodConnection: VirtualKeyboard.inputMethodConnection
 
     readonly property bool isFloating: false
     readonly property bool isFullScreenWidth: !isFloating && PlasmaKeyboardSettings.panelFillScreenWidth
@@ -95,6 +96,16 @@ Kirigami.ShadowedRectangle {
         id: inputPanel
         languagePopup: languagePopup
         virtualKeyboardContext: root.virtualKeyboardContext
+
+        stripTrailingActions: [
+            Kirigami.Action {
+                icon.name: "window-close-symbolic"
+                text: i18nc("@action:button", "Hide Keyboard")
+                // Stays visible with word candidates, so the keyboard can always be hidden
+                visible: !PlasmaKeyboardSettings.hideKeyboardKeyEnabled
+                onTriggered: root.inputMethodConnection?.hide()
+            }
+        ]
 
         padding: (!isFloating && isFullScreenWidth) ? Kirigami.Units.smallSpacing / 2 : Kirigami.Units.largeSpacing
 

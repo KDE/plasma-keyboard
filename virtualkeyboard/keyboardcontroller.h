@@ -30,6 +30,14 @@ class KeyboardController : public QObject
     Q_PROPERTY(bool symbolMode READ symbolMode WRITE setSymbolMode NOTIFY symbolModeChanged)
     Q_PROPERTY(QString layoutType READ layoutType NOTIFY layoutTypeChanged)
 
+    /**
+     * Whether layouts should show their key to hide the keyboard.
+     *
+     * When false, the keyboard offers a hide button elsewhere (in the strip above the keys),
+     * and layouts can adjust the keys next to it to fill the space.
+     */
+    Q_PROPERTY(bool hideKeyboardKeyVisible READ hideKeyboardKeyVisible WRITE setHideKeyboardKeyVisible NOTIFY hideKeyboardKeyVisibleChanged)
+
 public:
     explicit KeyboardController(InputEngine *inputEngine, KeyboardPackageResolver *packageResolver, QObject *parent = nullptr);
 
@@ -46,6 +54,9 @@ public:
 
     QString layoutType() const;
 
+    bool hideKeyboardKeyVisible() const;
+    void setHideKeyboardKeyVisible(bool visible);
+
     Q_INVOKABLE void cycleLayout();
     Q_INVOKABLE void setCurrentLayout(const QString &layoutId);
     Q_INVOKABLE QString layoutDisplayName(const QString &layoutId) const;
@@ -56,6 +67,7 @@ Q_SIGNALS:
     void activeLayoutIdsChanged();
     void symbolModeChanged();
     void layoutTypeChanged();
+    void hideKeyboardKeyVisibleChanged();
 
 private:
     void refreshLayoutId();
@@ -68,4 +80,5 @@ private:
     QString m_layoutId;
     QStringList m_activeLayoutIds;
     bool m_symbolMode = false;
+    bool m_hideKeyboardKeyVisible = true;
 };

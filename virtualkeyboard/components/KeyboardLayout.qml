@@ -36,6 +36,13 @@ ColumnLayout {
     property string layoutId: ""
     property var virtualKeyboardContext: null
     readonly property var inputEngine: virtualKeyboardContext ? virtualKeyboardContext.inputEngine : VirtualKeyboard.inputEngine
+    readonly property var keyboardController: virtualKeyboardContext ? virtualKeyboardContext.keyboardController : VirtualKeyboard.keyboardController
+
+    /**
+     * Whether HideKeyboardKey is shown. When false, the keyboard has a hide button outside of the layout,
+     * and layouts can use this to have other keys take up the space of the hide key.
+     */
+    readonly property bool hideKeyboardKeyVisible: keyboardController ? keyboardController.hideKeyboardKeyVisible : true
 
     /**
      * Text composer to use while this layout is shown, instead of the one from the KeyboardLayoutDefinition (which is shared by all of its layout types).

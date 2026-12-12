@@ -44,6 +44,19 @@ KCM.SimpleKCM {
                 }
             }
 
+            Kirigami.FormEntry {
+                subtitle: hideKeyboardKeyEnabled.Accessible.description
+
+                contentItem: QQC2.CheckBox {
+                    id: hideKeyboardKeyEnabled
+                    text: i18n("Hide keyboard key")
+                    Accessible.description: i18nc("@info:usagetip", "When off, a close button appears above the keys")
+
+                    checked: kcm.plasmaKeyboardSettings.hideKeyboardKeyEnabled
+                    onCheckedChanged: kcm.plasmaKeyboardSettings.hideKeyboardKeyEnabled = checked
+                }
+            }
+
             Kirigami.FormSeparator {}
 
             Kirigami.FormAction {

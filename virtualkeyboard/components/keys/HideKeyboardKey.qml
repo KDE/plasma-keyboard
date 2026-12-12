@@ -6,6 +6,9 @@ import QtQuick
 import org.kde.plasma.keyboard.virtualkeyboard
 
 // Action key to hide the keyboard.
+//
+// Hidden when the user has disabled it in settings, in which case a hide button is shown in the keyboard strip instead.
+// Layouts can check KeyboardLayout.hideKeyboardKeyVisible to adjust the surrounding keys.
 
 ActionKey {
     id: root
@@ -14,6 +17,7 @@ ActionKey {
     displayText: ""
     functionKey: true
     secondaryStyle: true
+    visible: VirtualKeyboard.keyboardController ? VirtualKeyboard.keyboardController.hideKeyboardKeyVisible : true
 
     onClicked: if (VirtualKeyboard.inputMethodConnection) VirtualKeyboard.inputMethodConnection.hide()
 }

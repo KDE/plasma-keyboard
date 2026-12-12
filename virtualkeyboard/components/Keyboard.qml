@@ -7,6 +7,8 @@
 import QtQuick
 import QtQuick.Layouts
 
+import org.kde.kirigami as Kirigami
+
 import org.kde.plasma.keyboard
 import org.kde.plasma.keyboard.virtualkeyboard
 import org.kde.plasma.keyboard.virtualkeyboard.components
@@ -28,6 +30,8 @@ Item {
     readonly property var keyboardPackageResolver: virtualKeyboardContext ? virtualKeyboardContext.keyboardPackageResolver : VirtualKeyboard.keyboardPackageResolver
     readonly property bool navigationAvailable: (!emojiController || !emojiController.active || emojiController.searchActive) && keyboardNavigation.navigationAvailable
     property alias navigationModeActive: keyboardNavigation.navigationModeActive
+
+    property list<Kirigami.Action> stripTrailingActions
 
     readonly property string layoutId: keyboardController ? keyboardController.layoutId : ""
     readonly property string packageId: keyboardPackageResolver ? keyboardPackageResolver.packageId(layoutId) : ""
@@ -138,6 +142,7 @@ Item {
             id: candidateStrip
             Layout.fillWidth: true
             inputEngine: root.inputEngine
+            trailingActions: root.stripTrailingActions
             suppressed: root.emojiController && root.emojiController.active && !root.emojiController.searchActive
 
             // Align margins to keyboard layout

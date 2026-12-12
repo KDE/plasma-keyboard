@@ -11,6 +11,7 @@
 #include "inputengine.h"
 #include "inputmethod_p.h"
 #include "inputmethodhints.h"
+#include "keyboardcontroller.h"
 #include "kwinfakeinput.h"
 #include "plasmakeyboardsettings.h"
 #include "virtualkeyboardcontext.h"
@@ -201,6 +202,12 @@ InputMethodConnection::InputMethodConnection(QObject *parent)
     });
 
     connect(PlasmaKeyboardSettings::self(), &PlasmaKeyboardSettings::autoCapitalizationEnabledChanged, this, syncBackendState);
+
+    auto syncHideKeyboardKeyVisible = [this] {
+        m_virtualKeyboardContext->keyboardController()->setHideKeyboardKeyVisible(PlasmaKeyboardSettings::self()->hideKeyboardKeyEnabled());
+    };
+    syncHideKeyboardKeyVisible();
+    connect(PlasmaKeyboardSettings::self(), &PlasmaKeyboardSettings::hideKeyboardKeyEnabledChanged, this, syncHideKeyboardKeyVisible);
 
     // ** Virtual keyboard backend hooks **
     // plasma-keyboard (keyboard engine) -> compositor

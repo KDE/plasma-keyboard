@@ -54,6 +54,17 @@ KCM.SimpleKCM {
                 checked: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled
                 onCheckedChanged: kcm.plasmaKeyboardSettings.autoCapitalizationEnabled = checked
             }
+
+            FormCard.FormDelegateSeparator {}
+
+            FormCard.FormSwitchDelegate {
+                id: hideKeyboardKeyEnabled
+                text: i18n("Hide keyboard key")
+                description: i18n("When off, a close button appears above the keys")
+
+                checked: kcm.plasmaKeyboardSettings.hideKeyboardKeyEnabled
+                onCheckedChanged: kcm.plasmaKeyboardSettings.hideKeyboardKeyEnabled = checked
+            }
         }
 
         FormCard.FormCard {
