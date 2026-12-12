@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-11-07 23:00+0200\n"
+"PO-Revision-Date: 2026-12-11 11:42+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -90,8 +90,6 @@ msgid "Auto-capitalization"
 msgstr "Автоматични главни букви"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "Автоматично изписване на първата буква от изреченията с главна буква"
@@ -101,22 +99,16 @@ msgid "Keyboard navigation"
 msgstr "Навигация с клавиатура"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
 msgstr "Използване на клавишите със стрелки за навигация в клавиатурата"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "Подредби на екранната клавиатура"
+msgstr "Конфигуриране на клавиатурните подредби…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
 msgstr "Обратна връзка при натискане на клавиш"
@@ -134,18 +126,13 @@ msgid "Character popup"
 msgstr "Изскачащ прозорец със символи"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
 msgstr "Алтернативни символи"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "Показване на изскачащ символ при натискане на клавиш"
+msgstr "Показване на изскачащ прозорец при задържане на клавиш за:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -239,12 +226,9 @@ msgstr ""
 "алтернативни варианти на избрания символ, ако са налични"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "Закъснение при задържане"
+msgstr "Продължителност на задържането"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"

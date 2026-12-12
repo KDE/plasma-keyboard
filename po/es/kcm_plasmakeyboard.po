@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kcm_plasmakeyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-10-29 12:42+0100\n"
+"PO-Revision-Date: 2026-12-11 17:07+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: ui/AddKeyboardLayoutPage.qml:10
 msgid "Add Layout"
@@ -92,8 +92,6 @@ msgid "Auto-capitalization"
 msgstr "Capitalización automática"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "Poner en mayúsculas automáticamente la primera letra de las frases"
@@ -103,24 +101,16 @@ msgid "Keyboard navigation"
 msgstr "Navegación del teclado"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr ""
-"Controla si se deben usar las teclas de las flechas para desplazarse por el "
-"teclado"
+msgstr "Usar las teclas de las flechas para desplazarse por el teclado"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "Distribuciones de teclado en pantalla"
+msgstr "Configurar distribuciones de teclado…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
 msgstr "Reacción de pulsación de tecla"
@@ -138,18 +128,13 @@ msgid "Character popup"
 msgstr "Ventana emergente de caracteres"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
 msgstr "Caracteres alternativos"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "Mostrar ventana emergente al mantener pulsada una tecla"
+msgstr "Mostrar ventana emergente al pulsar una tecla durante:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -245,12 +230,9 @@ msgstr ""
 "alguna."
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "Demora de pulsación"
+msgstr "Duración de la pulsación"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"
@@ -261,21 +243,3 @@ msgid "%1 millisecond"
 msgid_plural "%1 milliseconds"
 msgstr[0] "%1 milisegundo"
 msgstr[1] "%1 milisegundos"
-
-#~ msgid "Keyboard layouts:"
-#~ msgstr "Distribuciones de teclado:"
-
-#~ msgid "Configure…"
-#~ msgstr "Configurar…"
-
-#~ msgid "Key press feedback:"
-#~ msgstr "Reacción de pulsación de tecla:"
-
-#~ msgid "General:"
-#~ msgstr "General:"
-
-#~ msgid "Alternate characters:"
-#~ msgstr "Caracteres alternativos:"
-
-#~ msgid "Hold delay:"
-#~ msgstr "Demora de pulsación:"
