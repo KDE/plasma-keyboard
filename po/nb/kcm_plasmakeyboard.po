@@ -265,14 +265,3 @@ msgid "%1 millisecond"
 msgid_plural "%1 milliseconds"
 msgstr[0] ""
 msgstr[1] ""
-
-#, fuzzy
-#~| msgid "Keyboard Languages"
-#~ msgid "Keyboard layouts:"
-#~ msgstr "Tastaturspråk"
-
-#~ msgid "Key press feedback:"
-#~ msgstr "Tilbakemelding på tastetrykk:"
-
-#~ msgid "General:"
-#~ msgstr "Generelt:"

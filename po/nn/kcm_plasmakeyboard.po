@@ -256,21 +256,3 @@ msgid "%1 millisecond"
 msgid_plural "%1 milliseconds"
 msgstr[0] "%1 millisekund"
 msgstr[1] "%1 millisekund"
-
-#~ msgid "Keyboard layouts:"
-#~ msgstr "Tastaturoppsett:"
-
-#~ msgid "Configure…"
-#~ msgstr "Set opp …"
-
-#~ msgid "Key press feedback:"
-#~ msgstr "Tilbakemelding ved tastetrykk:"
-
-#~ msgid "General:"
-#~ msgstr "Generelt:"
-
-#~ msgid "Alternate characters:"
-#~ msgstr "Alternative teikn:"
-
-#~ msgid "Hold delay:"
-#~ msgstr "Innhaldingsforseinking:"
