@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-09-22 20:33+0200\n"
+"PO-Revision-Date: 2026-12-13 10:41+0100\n"
 "Last-Translator: Alois Spitzbart <spitz234@hotmail.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -16,13 +16,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #: ui/AddKeyboardLayoutPage.qml:10
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "Add Layout"
-msgstr "Tastatursprachen"
+msgstr "Belegung hinzufügen"
 
 #: ui/KeyboardLayoutSelectorListView.qml:37
 msgid "Filter languages…"
@@ -35,70 +33,53 @@ msgstr "Sprachen filtern"
 #: ui/KeyboardLayoutSelectorListView.qml:51
 msgctxt "@option:check"
 msgid "Show all layouts"
-msgstr ""
+msgstr "Alle Belegungen anzeigen"
 
 #: ui/KeyboardLayoutSelectorListView.qml:110
 msgid "%1 layout"
 msgid_plural "%1 layouts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 Belegung"
+msgstr[1] "%1 Belegungen"
 
 #: ui/KeyboardLayoutSelectorListView.qml:111
-#, fuzzy
-#| msgctxt "%1 is the number of enabled locales"
-#| msgid "%1 language selected"
-#| msgid_plural "%1 languages selected"
 msgid "%1 of %2 selected"
-msgstr "%1 Sprache ausgewählt"
+msgstr "%1 von %2 ausgewählt"
 
 #: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:64
 #: ui/main_mediacenter.qml:60
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "Keyboard Layouts"
-msgstr "Tastatursprachen"
+msgstr "Tastaturbelegungen"
 
 #: ui/KeyboardLayoutsPage.qml:16
-#, fuzzy
-#| msgid "On-Screen Keyboard"
 msgid "On-Screen Keyboard Layouts"
-msgstr "Bildschirmtastatur"
+msgstr "Bildschirmtastaturbelegungen"
 
 #: ui/KeyboardLayoutsPage.qml:21
 msgid "Add Layout…"
-msgstr ""
+msgstr "Belegung hinzufügen …"
 
 #: ui/KeyboardLayoutsPage.qml:37
-#, fuzzy
-#| msgctxt "%1 is the number of enabled locales"
-#| msgid "%1 language selected"
-#| msgid_plural "%1 languages selected"
 msgid "No keyboard layouts selected"
-msgstr "%1 Sprache ausgewählt"
+msgstr "Keine Tastaturbelegungen ausgewählt"
 
 #: ui/KeyboardLayoutsPage.qml:38
-#, fuzzy
-#| msgid ""
-#| "No languages selected. The default keyboard layout for the system will be "
-#| "used."
 msgid "The default keyboard layout for the system will be used."
-msgstr ""
-"Keine Sprachen ausgewählt. Es wird die Standard-Tastaturbelegung verwendet."
+msgstr "Es wird die Standard-Tastaturbelegung des Systems verwendet."
 
 #: ui/KeyboardLayoutsPage.qml:65
 msgctxt "Move the layout up a row"
 msgid "Move Up"
-msgstr ""
+msgstr "Nach oben"
 
 #: ui/KeyboardLayoutsPage.qml:78
 msgctxt "Move the layout down a row"
 msgid "Move Down"
-msgstr ""
+msgstr "Nach unten"
 
 #: ui/KeyboardLayoutsPage.qml:91
 msgctxt "Remove the layout"
 msgid "Remove"
-msgstr ""
+msgstr "Entfernen"
 
 #: ui/main.qml:19 ui/main_handset.qml:34
 msgctxt "@title:group"
@@ -151,7 +132,7 @@ msgstr "Vibration"
 
 #: ui/main.qml:84 ui/main_handset.qml:99
 msgid "Character popup"
-msgstr ""
+msgstr "Aufklappfenster für Zeichen"
 
 #: ui/main.qml:93
 #, fuzzy
@@ -197,10 +178,9 @@ msgid "Whether to vibrate on key press"
 msgstr "Vibrieren bei Tastendruck"
 
 #: ui/main_handset.qml:100
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show a character popup when pressing text keys"
-msgstr "Aufklappfenster anzeigen, wenn eine Taste gedrückt gehalten wird"
+msgstr ""
+"Aufklappfenster für Zeichen anzeigen, wenn eine Taste gedrückt gehalten wird"
 
 #: ui/main_mediacenter.qml:19
 msgid "On-Screen Keyboard"
@@ -211,26 +191,19 @@ msgid "General"
 msgstr "Allgemein"
 
 #: ui/main_mediacenter.qml:64
-#, fuzzy
-#| msgid ""
-#| "No languages selected, the default keyboard layout for the system will be "
-#| "used"
 msgid ""
 "No keyboard layouts selected, the default keyboard layout for the system "
 "will be used"
 msgstr ""
-"Keine Sprachen ausgewählt. Es wird die Standard-Tastaturbelegung verwendet."
+"Keine Tastaturbelegungen ausgewählt. Es wird die Standard-Tastaturbelegung "
+"des Systems verwendet."
 
 #: ui/main_mediacenter.qml:66
-#, fuzzy
-#| msgctxt "%1 is the number of enabled locales"
-#| msgid "%1 language selected"
-#| msgid_plural "%1 languages selected"
 msgctxt "%1 is the number of enabled keyboard layouts"
 msgid "%1 keyboard layout selected"
 msgid_plural "%1 keyboard layouts selected"
-msgstr[0] "%1 Sprache ausgewählt"
-msgstr[1] "%1 Sprachen ausgewählt"
+msgstr[0] "%1 Tastaturbelegung ausgewählt"
+msgstr[1] "%1 Tastaturbelegungen ausgewählt"
 
 #: ui/main_mediacenter.qml:75
 msgid "Key press feedback"

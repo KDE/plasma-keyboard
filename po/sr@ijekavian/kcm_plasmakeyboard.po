@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-11-14 16:15+0100\n"
+"PO-Revision-Date: 2026-12-13 15:12+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@ijekavian\n"
@@ -92,8 +92,6 @@ msgid "Auto-capitalization"
 msgstr "Аутоматско велико слово"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "Аутоматски пиши велико почетно слово реченице"
@@ -103,22 +101,16 @@ msgid "Keyboard navigation"
 msgstr "Кретање тастатуром"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr "Да ли користити тастере са стрелицама за кретање по тастатури"
+msgstr "Користи тастере са стрелицама за кретање по тастатури"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "Распореди тастатуре на екрану"
+msgstr "Подеси распореде тастатуре…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
 msgstr "Одзив на притисак тастера"
@@ -136,18 +128,13 @@ msgid "Character popup"
 msgstr "Искакач знакова"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
 msgstr "Алтернативни знакови"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "Прикажи искакач при држању тастера"
+msgstr "Прикажи искакач при држању тастера током:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -242,12 +229,9 @@ msgstr ""
 "облицима изабраног знака, ако постоје"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "Кашњење држања"
+msgstr "Трајање држања"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"
@@ -260,21 +244,3 @@ msgstr[0] "%1 милисекунда"
 msgstr[1] "%1 милисекунде"
 msgstr[2] "%1 милисекунди"
 msgstr[3] "%1 милисекунда"
-
-#~ msgid "Keyboard layouts:"
-#~ msgstr "Распореди тастатуре:"
-
-#~ msgid "Configure…"
-#~ msgstr "Подеси…"
-
-#~ msgid "Key press feedback:"
-#~ msgstr "Одзив на притисак тастера:"
-
-#~ msgid "General:"
-#~ msgstr "Опште:"
-
-#~ msgid "Alternate characters:"
-#~ msgstr "Алтернативни знакови:"
-
-#~ msgid "Hold delay:"
-#~ msgstr "Кашњење држања:"

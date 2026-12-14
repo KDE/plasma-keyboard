@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-10-30 00:41+0100\n"
+"PO-Revision-Date: 2026-12-13 22:58+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: ui/AddKeyboardLayoutPage.qml:10
 msgid "Add Layout"
@@ -93,8 +93,6 @@ msgid "Auto-capitalization"
 msgstr "Nepřevádět na velká písmena:"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "První písmeno ve větách se automaticky píše velkým písmenem"
@@ -104,22 +102,16 @@ msgid "Keyboard navigation"
 msgstr "Navigace klávesnicí"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr "Určuje, zda používat klávesy šipek pro navigaci klávesnicí"
+msgstr "K ovládání pomocí klávesnice použít šipky"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "Rozvržení klávesnice na obrazovce"
+msgstr "Nastavit klávesové zkratky…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
 msgstr "Odezva na stisk kláves"
@@ -137,18 +129,13 @@ msgid "Character popup"
 msgstr "Vyskakovací okno se znakem"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
 msgstr "Alternativní znaky"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "Zobrazit vyskakovací okno při stisku klávesy"
+msgstr "Zobrazit vyskakovací okno při stisku klávesy pro:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -243,12 +230,9 @@ msgstr ""
 "alternativními variantami vybraného znaku, jsou-li k dispozici"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "Délka stisku"
+msgstr "Délka stisknutí"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"
