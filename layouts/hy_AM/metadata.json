@@ -1,0 +1,23 @@
+{
+    "KPlugin": {
+        "Id": "org.kde.plasma.keyboard.hy_AM",
+        "Name": "Armenian"
+    },
+    "X-Plasma-Keyboard": {
+        "KeyboardLayouts": [
+            {
+                "File": "MobileArmenian.qml",
+                "FormFactors": [
+                    "phone",
+                    "mediacenter",
+                    "desktop"
+                ],
+                "Id": "mobile-armenian",
+                "Name": "Armenian"
+            }
+        ],
+        "Locales": [
+            "hy_AM"
+        ]
+    }
+}
