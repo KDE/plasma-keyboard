@@ -239,21 +239,3 @@ msgid "%1 millisecond"
 msgid_plural "%1 milliseconds"
 msgstr[0] "%1 милисекунда"
 msgstr[1] "%1 милисекунди"
-
-#~ msgid "Keyboard layouts:"
-#~ msgstr "Клавиатурни подредби:"
-
-#~ msgid "Configure…"
-#~ msgstr "Конфигуриране…"
-
-#~ msgid "Key press feedback:"
-#~ msgstr "Обратна връзка при натискане на клавиш:"
-
-#~ msgid "General:"
-#~ msgstr "Общи:"
-
-#~ msgid "Alternate characters:"
-#~ msgstr "Алтернативни символи:"
-
-#~ msgid "Hold delay:"
-#~ msgstr "Изчакване:"

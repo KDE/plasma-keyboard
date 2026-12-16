@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-11-03 20:04+0900\n"
+"PO-Revision-Date: 2026-12-15 21:16+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Lokalize 26.11.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #: ui/AddKeyboardLayoutPage.qml:10
 msgid "Add Layout"
@@ -89,8 +89,6 @@ msgid "Auto-capitalization"
 msgstr "自動大寫"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "自動讓句子開頭第一個字母轉為大寫"
@@ -100,22 +98,16 @@ msgid "Keyboard navigation"
 msgstr "鍵盤導覽"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr "是否要使用方向鍵控制鍵盤"
+msgstr "使用方向鍵控制鍵盤"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "螢幕鍵盤佈局"
+msgstr "設定鍵盤佈局…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
 msgstr "按鍵回饋"
@@ -133,18 +125,13 @@ msgid "Character popup"
 msgstr "字元彈出顯示"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
 msgstr "替代字元"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "按住按鍵時彈出顯示"
+msgstr "按住按鍵多久時彈出顯示："
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -232,12 +219,9 @@ msgid ""
 msgstr "長按物理鍵盤按鍵時，如有替代字元可用則彈出顯示所選字元的替代字元"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "長按延遲"
+msgstr "長按時間"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"
