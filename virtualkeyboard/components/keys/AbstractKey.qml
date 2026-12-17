@@ -124,6 +124,21 @@ Item {
     property bool uppercased: VirtualKeyboard.inputEngine && VirtualKeyboard.inputEngine.uppercase && !noModifier
 
     /**
+     * Text actually shown on the key face, with the current shift/caps state applied.
+     */
+    readonly property string effectiveDisplayText: casedLabel(text, displayText)
+
+    /**
+     * Returns @p label the same way the text composer will case @p commitText.
+     */
+    function casedLabel(commitText: string, label: string): string {
+        if (!uppercased || commitText.length !== 1) {
+            return label;
+        }
+        return label.toLocaleUpperCase(VirtualKeyboard.inputEngine.locale);
+    }
+
+    /**
      * Pixel size used for the main key label.
      */
     property real textPixelSize: ((displayText.length > 1) ? 40 : 60) * scaleHint
@@ -198,7 +213,7 @@ Item {
             QQC2.Label {
                 id: mainTextLabel
                 anchors.centerIn: parent
-                text: root.uppercased ? root.displayText.toUpperCase() : root.displayText
+                text: root.effectiveDisplayText
                 visible: text.length > 0 && root.iconName.length === 0
                 color: BreezeConstants.keyTextColor
 

@@ -16,7 +16,7 @@ Item {
         if (!ownerKey) {
             return "";
         }
-        return ownerKey.uppercased ? ownerKey.displayText.toUpperCase() : ownerKey.displayText;
+        return ownerKey.effectiveDisplayText;
     }
     readonly property real popupMargin: Math.round(10 * BreezeConstants.scaleHint)
 
