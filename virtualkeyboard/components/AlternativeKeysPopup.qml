@@ -39,9 +39,10 @@ Item {
 
         const entries = [];
         for (let i = 0; i < alternativeKeys.length; ++i) {
+            const alternative = String(alternativeKeys[i]);
             entries.push({
-                text: keyItem.uppercased ? String(displayAlternativeKeys[i]).toUpperCase() : String(displayAlternativeKeys[i]),
-                data: keyItem.uppercased ? String(alternativeKeys[i]).toUpperCase() : String(alternativeKeys[i])
+                text: keyItem.casedLabel(alternative, String(displayAlternativeKeys[i])),
+                data: keyItem.casedLabel(alternative, alternative)
             });
         }
 
