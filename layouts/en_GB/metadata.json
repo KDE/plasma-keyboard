@@ -1,0 +1,49 @@
+{
+    "KPlugin": {
+        "Id": "org.kde.plasma.keyboard.en_GB",
+        "Name": "English (United Kingdom)"
+    },
+    "X-Plasma-Keyboard": {
+        "KeyboardLayouts": [
+            {
+                "File": "MobileQwerty.qml",
+                "FormFactors": [
+                    "phone",
+                    "mediacenter",
+                    "desktop"
+                ],
+                "Id": "mobile-qwerty",
+                "Name": "QWERTY"
+            },
+            {
+                "File": "DesktopQwerty.qml",
+                "FormFactors": [
+                    "desktop"
+                ],
+                "Id": "desktop-qwerty",
+                "Name": "QWERTY (Desktop)"
+            },
+            {
+                "File": "FullQwerty.qml",
+                "FormFactors": [
+                    "desktop"
+                ],
+                "Id": "desktop-full-qwerty",
+                "Name": "QWERTY (Full Desktop)"
+            },
+            {
+                "File": "MobileDvorak.qml",
+                "FormFactors": [
+                    "phone",
+                    "mediacenter",
+                    "desktop"
+                ],
+                "Id": "mobile-dvorak",
+                "Name": "Dvorak"
+            }
+        ],
+        "Locales": [
+            "en_GB"
+        ]
+    }
+}

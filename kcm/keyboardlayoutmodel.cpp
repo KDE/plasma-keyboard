@@ -116,7 +116,7 @@ QString KeyboardLayoutModel::layoutForLocale(const QString &locale) const
         }
     }
 
-    return QStringLiteral("org.kde.plasma.keyboard.en/qwerty");
+    return QStringLiteral("org.kde.plasma.keyboard.en_US/mobile-qwerty");
 }
 
 void KeyboardLayoutModel::emitDataChanged()

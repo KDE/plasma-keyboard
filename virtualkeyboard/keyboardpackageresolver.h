@@ -35,7 +35,7 @@ public:
 
     /**
      * Returns the package ID containing @p layoutId.
-     * Package ID example: org.kde.plasma.keyboard.en
+     * Package ID example: org.kde.plasma.keyboard.en_US
      *
      * The argument may be a layout ID or a package ID.
      */
@@ -43,7 +43,7 @@ public:
 
     /**
      * Returns the layout ID for @p id.
-     * Layout ID example: org.kde.plasma.keyboard.en/mobile-qwerty
+     * Layout ID example: org.kde.plasma.keyboard.en_US/mobile-qwerty
      *
      * A package ID resolves to its first layout.
      */

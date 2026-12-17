@@ -12,6 +12,7 @@ KeyboardLayoutLoader {
 
     property bool secondPage
     property bool invertedPunctuation: false
+    property list<string> currencySymbols: ["$", "€", "£", "¢", "¥"]
     onVisibleChanged: if (!visible) secondPage = false
     sourceComponent: secondPage ? page2 : page1
 
@@ -92,11 +93,11 @@ KeyboardLayoutLoader {
                 Key { key: Qt.Key_BraceRight; text: "}" }
             }
             KeyboardRow {
-                Key { key: Qt.Key_Dollar; text: "$" }
-                Key { key: 0x20AC; text: "€" }
-                Key { key: 0xC2; text: "£" }
-                Key { key: 0xA2; text: "¢" }
-                Key { key: 0xA5; text: "¥" }
+                Key { key: root.currencySymbols[0].charCodeAt(0); text: root.currencySymbols[0] }
+                Key { key: root.currencySymbols[1].charCodeAt(0); text: root.currencySymbols[1] }
+                Key { key: root.currencySymbols[2].charCodeAt(0); text: root.currencySymbols[2] }
+                Key { key: root.currencySymbols[3].charCodeAt(0); text: root.currencySymbols[3] }
+                Key { key: root.currencySymbols[4].charCodeAt(0); text: root.currencySymbols[4] }
                 Key { key: Qt.Key_AsciiCircum; text: "^" }
                 Key { key: Qt.Key_Equal; text: "=" }
                 Key { key: Qt.Key_section; text: "§" }
@@ -109,7 +110,7 @@ KeyboardLayoutLoader {
                 Key { key: 0x00AE; text: "®" }
                 Key { key: Qt.Key_guillemotleft; text: "«" }
                 Key { key: Qt.Key_guillemotright; text: "»" }
-                Key { key: Qt.Key_semicolon; text: ";" }
+                Key { key: Qt.Key_Semicolon; text: ";" }
                 Key { key: 0x201C; text: "“" }
                 Key { key: 0x201D; text: "”" }
                 Key { key: Qt.Key_Backslash; text: "\\" }

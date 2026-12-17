@@ -188,10 +188,10 @@ QString KeyboardController::fallbackLayoutId() const
 {
     QStringList platforms = KRuntimePlatform::runtimePlatform();
     if (platforms.contains(QStringLiteral("phone")) || platforms.contains(QStringLiteral("handset")) || platforms.contains(QStringLiteral("mediacenter"))) {
-        return QStringLiteral("org.kde.plasma.keyboard.en/mobile-qwerty");
+        return QStringLiteral("org.kde.plasma.keyboard.en_US/mobile-qwerty");
     }
 
-    return QStringLiteral("org.kde.plasma.keyboard.en/desktop-qwerty");
+    return QStringLiteral("org.kde.plasma.keyboard.en_US/desktop-qwerty");
 }
 
 QString KeyboardController::layoutPrimaryLocale(const QString &layoutId) const
