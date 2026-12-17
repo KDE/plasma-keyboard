@@ -11,6 +11,7 @@ plasma_install_package(da_DK org.kde.plasma.keyboard.da_DK keyboard/keyboardpack
 plasma_install_package(de_DE org.kde.plasma.keyboard.de_DE keyboard/keyboardpackages)
 plasma_install_package(el_GR org.kde.plasma.keyboard.el_GR keyboard/keyboardpackages)
 plasma_install_package(en org.kde.plasma.keyboard.en keyboard/keyboardpackages)
+plasma_install_package(en_GB org.kde.plasma.keyboard.en_GB keyboard/keyboardpackages)
 plasma_install_package(eo org.kde.plasma.keyboard.eo keyboard/keyboardpackages)
 plasma_install_package(es_ES org.kde.plasma.keyboard.es_ES keyboard/keyboardpackages)
 plasma_install_package(es_MX org.kde.plasma.keyboard.es_MX keyboard/keyboardpackages)

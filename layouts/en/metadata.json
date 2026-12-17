@@ -1,7 +1,7 @@
 {
     "KPlugin": {
         "Id": "org.kde.plasma.keyboard.en",
-        "Name": "English",
+        "Name": "English (United States)",
         "Name[ar]": "English",
         "Name[bg]": "English",
         "Name[ca@valencia]": "English",
@@ -74,8 +74,7 @@
             }
         ],
         "Locales": [
-            "en_US",
-            "en_GB"
+            "en_US"
         ]
     }
 }
