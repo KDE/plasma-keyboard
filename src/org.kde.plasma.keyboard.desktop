@@ -49,3 +49,9 @@ Type=Application
 X-KDE-Wayland-VirtualKeyboard=true
 Icon=input-keyboard-virtual
 NoDisplay=true
+Actions=ConfigureVirtualKeyboard
+
+[Desktop Action ConfigureVirtualKeyboard]
+Name=Configure On-Screen Keyboard…
+Exec=kcmshell6 kcm_plasmakeyboard
+Icon=settings-configure

@@ -86,7 +86,6 @@
         "Description[zh_CN]": "Plasma 键盘配置",
         "Description[zh_TW]": "Plasma 鍵盤的設定",
         "FormFactors": [
-            "desktop",
             "handset",
             "tablet",
             "mediacenter"
