@@ -1,0 +1,23 @@
+{
+    "KPlugin": {
+        "Id": "org.kde.plasma.keyboard.ka_GE",
+        "Name": "ქართული"
+    },
+    "X-Plasma-Keyboard": {
+        "KeyboardLayouts": [
+            {
+                "File": "Georgian.qml",
+                "FormFactors": [
+                    "phone",
+                    "mediacenter",
+                    "desktop"
+                ],
+                "Id": "mobile-georgian",
+                "Name": "ქართული"
+            }
+        ],
+        "Locales": [
+            "ka_GE"
+        ]
+    }
+}

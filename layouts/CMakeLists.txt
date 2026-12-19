@@ -26,6 +26,7 @@ plasma_install_package(hu_HU org.kde.plasma.keyboard.hu_HU keyboard/keyboardpack
 plasma_install_package(hy_AM org.kde.plasma.keyboard.hy_AM keyboard/keyboardpackages)
 plasma_install_package(id_ID org.kde.plasma.keyboard.id_ID keyboard/keyboardpackages)
 plasma_install_package(it_IT org.kde.plasma.keyboard.it_IT keyboard/keyboardpackages)
+plasma_install_package(ka_GE org.kde.plasma.keyboard.ka_GE keyboard/keyboardpackages)
 plasma_install_package(lv_LV org.kde.plasma.keyboard.lv_LV keyboard/keyboardpackages)
 plasma_install_package(ms_MY org.kde.plasma.keyboard.ms_MY keyboard/keyboardpackages)
 plasma_install_package(nb_NO org.kde.plasma.keyboard.nb_NO keyboard/keyboardpackages)
