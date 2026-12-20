@@ -2,9 +2,11 @@
     "KPlugin": {
         "Id": "org.kde.plasma.keyboard.hy_AM",
         "Name": "Armenian",
+        "Name[ar]": "الأرمينية",
         "Name[ca]": "Armeni",
         "Name[cs]": "Arménský",
         "Name[es]": "Armenio",
+        "Name[ka]": "სომხური",
         "Name[nl]": "Armeens",
         "Name[pt_BR]": "Armênio",
         "Name[ru]": "Армянская",
