@@ -2,8 +2,17 @@
     "KPlugin": {
         "Id": "org.kde.plasma.keyboard.ka_GE",
         "Name": "ქართული",
+        "Name[ca]": "ქართული",
+        "Name[cs]": "Gruzínština",
+        "Name[es]": "ქართული",
         "Name[ka]": "ქართული",
-        "Name[ru]": "Грузинская"
+        "Name[nl]": "ქართული",
+        "Name[pt_BR]": "Georgiano",
+        "Name[ru]": "Грузинская",
+        "Name[sl]": "ქართული (ka_GE)",
+        "Name[tr]": "ქართული",
+        "Name[uk]": "ქართული",
+        "Name[uz]": "Gruzinça"
     },
     "X-Plasma-Keyboard": {
         "KeyboardLayouts": [

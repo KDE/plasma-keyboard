@@ -12,7 +12,8 @@
         "Name[ru]": "Армянская",
         "Name[sl]": "Armensko",
         "Name[tr]": "հայերեն",
-        "Name[uk]": "Armenian"
+        "Name[uk]": "Armenian",
+        "Name[uz]": "Armança"
     },
     "X-Plasma-Keyboard": {
         "KeyboardLayouts": [
