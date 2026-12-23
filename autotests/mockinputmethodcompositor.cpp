@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QElapsedTimer>
 #include <QGuiApplication>
+#include <QPointer>
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QScopeGuard>
@@ -213,6 +214,57 @@ Q_SIGNALS:
     void keysymReceived(uint32_t sym, uint32_t state);
     void keyReceived(uint32_t key, uint32_t state);
 
+public:
+    /*!
+     * Queue a surrounding-text update for the client.
+     *
+     * The caller must flush the compositor's clients for it to be delivered.
+     *
+     * @param text The text around the cursor.
+     * @param cursor The cursor position as a UTF-8 byte offset into text.
+     * @param anchor The selection anchor as a UTF-8 byte offset into text.
+     */
+    void sendSurroundingText(const QString &text, uint32_t cursor, uint32_t anchor)
+    {
+        // The context is created with add(), so there is no default resource to send to.
+        const auto resources = resourceMap();
+        for (auto *resource : resources) {
+            send_surrounding_text(resource->handle, text, cursor, anchor);
+        }
+    }
+
+    /*!
+     * Queue a content-type update for the client.
+     *
+     * The caller must flush the compositor's clients for it to be delivered.
+     *
+     * @param hint The text-input-v1 content hint flags.
+     * @param purpose The text-input-v1 content purpose.
+     */
+    void sendContentType(uint32_t hint, uint32_t purpose)
+    {
+        const auto resources = resourceMap();
+        for (auto *resource : resources) {
+            send_content_type(resource->handle, hint, purpose);
+        }
+    }
+
+    /*!
+     * Text-changing requests received from the client, in the order they arrived.
+     *
+     * Each entry is either "delete <index> <length>" or "commit <text>".
+     */
+    QStringList textRequests() const
+    {
+        return m_textRequests;
+    }
+
+    /*! Forget the recorded text-changing requests. */
+    void clearTextRequests()
+    {
+        m_textRequests.clear();
+    }
+
 protected:
     void zwp_input_method_context_v1_destroy(Resource *resource) override
     {
@@ -223,6 +275,7 @@ protected:
     {
         Q_UNUSED(resource);
         qInfo().noquote() << "commit_string" << serial << text;
+        m_textRequests.append(QStringLiteral("commit ") + text);
         Q_EMIT commitStringChanged(text);
     }
 
@@ -236,6 +289,7 @@ protected:
     {
         Q_UNUSED(resource);
         qInfo() << "delete_surrounding_text" << index << length;
+        m_textRequests.append(QStringLiteral("delete %1 %2").arg(index).arg(length));
     }
 
     void zwp_input_method_context_v1_keysym(Resource *resource, uint32_t serial, uint32_t time, uint32_t sym, uint32_t state, uint32_t modifiers) override
@@ -288,6 +342,7 @@ protected:
     }
 
 private:
+    QStringList m_textRequests;
     std::unique_ptr<InputMethodKeyboard> m_keyboard;
     wl_resource *m_focusSurface = nullptr;
     QXkbCommon::ScopedXKBContext m_xkbContext;
@@ -379,6 +434,12 @@ public:
         return m_surface;
     }
 
+    /*! The surface last given the overlay panel role, or nullptr once it is destroyed. */
+    QWaylandSurface *overlaySurface() const
+    {
+        return m_overlaySurface;
+    }
+
 Q_SIGNALS:
     void inputPanelSurfaceCreated();
     void overlayPanelRequested();
@@ -411,7 +472,8 @@ protected:
             ++m_toplevelPanelCount;
             Q_EMIT toplevelPanelRequested();
         });
-        connect(panelSurface, &InputPanelSurface::overlayRequested, this, [this] {
+        connect(panelSurface, &InputPanelSurface::overlayRequested, this, [this, overlay = QPointer<QWaylandSurface>(wlSurface)] {
+            m_overlaySurface = overlay;
             ++m_overlayPanelCount;
             Q_EMIT overlayPanelRequested();
         });
@@ -424,6 +486,7 @@ private:
     int m_toplevelPanelCount = 0;
     wl_resource *m_surfaceResource = nullptr;
     QWaylandSurface *m_surface = nullptr;
+    QPointer<QWaylandSurface> m_overlaySurface;
 };
 
 class InputMethodV1 : public QWaylandCompositorExtensionTemplate<InputMethodV1>, public QtWaylandServer::zwp_input_method_v1
@@ -543,6 +606,39 @@ private Q_SLOTS:
             grp.writeEntry(QStringLiteral("keyboardNavigationEnabled"), true);
             // Set the long press threshold to max to avoid potential flakiness in CI where timing can be unpredictable.
             grp.writeEntry(QStringLiteral("diacriticsHoldThresholdMs"), 1500);
+
+            // Text expansion Matches. Triggers start with ':' so the key tests, which never
+            // send surrounding text, are unaffected.
+            KConfigGroup sig(&cfg, QStringLiteral("Match-00000000-0000-4000-8000-000000000001"));
+            sig.writeEntry(QStringLiteral("Trigger"), QStringLiteral(":sig"));
+            sig.writeEntry(QStringLiteral("Replacement"), QStringLiteral("Kind regards"));
+
+            // Two Matches sharing a prefix, for the Suggestion list.
+            KConfigGroup hello(&cfg, QStringLiteral("Match-00000000-0000-4000-8000-000000000002"));
+            hello.writeEntry(QStringLiteral("Trigger"), QStringLiteral(":hello"));
+            hello.writeEntry(QStringLiteral("Replacement"), QStringLiteral("Hello there"));
+            KConfigGroup help(&cfg, QStringLiteral("Match-00000000-0000-4000-8000-000000000003"));
+            help.writeEntry(QStringLiteral("Trigger"), QStringLiteral(":help"));
+            help.writeEntry(QStringLiteral("Replacement"), QStringLiteral("Help me"));
+
+            // More Matches than the Suggestion list shows, stored out of order, and Matches with
+            // non-ASCII, multiword, multiline and Variable content.
+            const QList<std::pair<QString, QString>> others{
+                {u":ov4"_s, u"four"_s},
+                {u":ov2"_s, u"two"_s},
+                {u":ov5"_s, u"five"_s},
+                {u":ov1"_s, u"one"_s},
+                {u":ov3"_s, u"three"_s},
+                {u":né!"_s, u"née"_s},
+                {u"my addr"_s, u"1 Main Street"_s},
+                {u":date"_s, u"Today is\n{{date}}"_s},
+            };
+            int id = 4;
+            for (const auto &[trigger, replacement] : others) {
+                KConfigGroup group(&cfg, u"Match-00000000-0000-4000-8000-%1"_s.arg(id++, 12, 10, u'0'));
+                group.writeEntry(QStringLiteral("Trigger"), trigger);
+                group.writeEntry(QStringLiteral("Replacement"), replacement);
+            }
         }
 
         m_compositor = std::make_unique<QWaylandCompositor>();
@@ -1100,6 +1196,550 @@ private Q_SLOTS:
         QCOMPARE(keySpy.at(last).at(1).toUInt(), static_cast<uint32_t>(WL_KEYBOARD_KEY_STATE_RELEASED));
     }
 
+    /*!
+     * Record which surrounding-text updates make the controller expand a Trigger.
+     *
+     * Covers a baseline update, one-character typing, a split text/cursor update, a
+     * cursor-only move, and the echo that follows a replacement.
+     */
+    void testSurroundingTextUpdatesExpandOnlyOnTyping()
+    {
+        auto *context = m_inputMethod->context();
+        QVERIFY(context);
+
+        const int settleMs = RUNNING_IN_CI ? 300 : 150;
+        auto send = [&](const QString &text, uint32_t cursor) {
+            context->sendSurroundingText(text, cursor, cursor);
+            wl_display_flush_clients(m_compositor->display());
+            QTest::qWait(settleMs);
+        };
+
+        // Baseline, then typing one character at a time until the Trigger is complete.
+        context->clearTextRequests();
+        send(QStringLiteral("hi "), 3);
+        send(QStringLiteral("hi :"), 4);
+        send(QStringLiteral("hi :s"), 5);
+        send(QStringLiteral("hi :si"), 6);
+        QVERIFY2(context->textRequests().isEmpty(), "A partial Trigger must not replace anything");
+        send(QStringLiteral("hi :sig"), 7);
+        QCOMPARE(context->textRequests(), (QStringList{QStringLiteral("delete -4 4"), QStringLiteral("commit Kind regards")}));
+
+        // The echo of our own replacement must not expand again.
+        context->clearTextRequests();
+        send(QStringLiteral("hi Kind regards"), 15);
+        QVERIFY(context->textRequests().isEmpty());
+
+        // A client sending the text and the cursor as separate updates still counts as typing.
+        send(QStringLiteral("ok :si"), 6);
+        context->sendSurroundingText(QStringLiteral("ok :sig"), 6, 6);
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(20);
+        context->sendSurroundingText(QStringLiteral("ok :sig"), 7, 7);
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(settleMs);
+        QCOMPARE(context->textRequests(), (QStringList{QStringLiteral("delete -4 4"), QStringLiteral("commit Kind regards")}));
+
+        // Moving the cursor to the end of an existing Trigger is not typing.
+        context->clearTextRequests();
+        send(QStringLiteral("hi :sig"), 3);
+        send(QStringLiteral("hi :sig"), 7);
+        QVERIFY(context->textRequests().isEmpty());
+    }
+
+    /*!
+     * Tab and Enter pass through until a row is selected, then accept it.
+     *
+     * Down selects the first row and Up the last; both are consumed.
+     */
+    void testSuggestionKeysAcceptOnlyAfterSelecting()
+    {
+        openSuggestionList();
+        auto *context = m_inputMethod->context();
+
+        // Nothing is selected, so Tab and Enter are ordinary keys.
+        QCOMPARE(pressKey(KEY_TAB), passedThrough(KEY_TAB));
+        QCOMPARE(pressKey(KEY_ENTER), passedThrough(KEY_ENTER));
+        QVERIFY(context->textRequests().isEmpty());
+
+        // Down is consumed and selects the first row (:hello); Tab accepts it.
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{QStringLiteral("delete -3 3"), QStringLiteral("commit Hello there")}));
+
+        // The list is gone and nothing is selected, so Tab is an ordinary key again.
+        context->clearTextRequests();
+        QCOMPARE(pressKey(KEY_TAB), passedThrough(KEY_TAB));
+        QVERIFY(context->textRequests().isEmpty());
+    }
+
+    void testSuggestionSelectionMovesAndClamps()
+    {
+        auto *context = m_inputMethod->context();
+
+        // Up from nothing selects the last row (:help).
+        openSuggestionList();
+        QVERIFY(pressKey(KEY_UP).isEmpty());
+        QVERIFY(pressKey(KEY_ENTER).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{QStringLiteral("delete -3 3"), QStringLiteral("commit Help me")}));
+
+        // Down twice stops at the last row, and Up moves back one.
+        openSuggestionList();
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        QVERIFY(pressKey(KEY_UP).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{QStringLiteral("delete -3 3"), QStringLiteral("commit Hello there")}));
+    }
+
+    /*!
+     * Holding a key that closed the list sends the client nothing, not even repeats.
+     *
+     * The release is withheld too, so a forwarded repeat would leave the key stuck.
+     */
+    void testHoldingKeyThatClosedListSendsNothing()
+    {
+        auto *context = m_inputMethod->context();
+        QSignalSpy keySpy(context, &InputMethodContext::keyReceived);
+
+        for (const int key : {KEY_ENTER, KEY_TAB}) {
+            openSuggestionList();
+            QVERIFY(pressKey(KEY_DOWN).isEmpty());
+            keySpy.clear();
+            sendKeyWithRepeat(key);
+            QTest::qWait(RUNNING_IN_CI ? 200 : 80);
+            QCOMPARE(keySpy.count(), 0);
+            QCOMPARE(context->textRequests(), (QStringList{u"delete -3 3"_s, u"commit Hello there"_s}));
+            // Once released, the key works normally again.
+            QCOMPARE(pressKey(key), passedThrough(key));
+        }
+
+        openSuggestionList();
+        keySpy.clear();
+        sendKeyWithRepeat(KEY_ESC);
+        QTest::qWait(RUNNING_IN_CI ? 200 : 80);
+        QCOMPARE(keySpy.count(), 0);
+        QCOMPARE(overlayHeight(), 0);
+        QCOMPARE(pressKey(KEY_ESC), passedThrough(KEY_ESC));
+    }
+
+    /*! Terminals get neither Suggestions nor expansion, even if they report their text. */
+    void testTerminalsAreLeftAlone()
+    {
+        constexpr uint32_t purposeNormal = 0;
+        constexpr uint32_t purposeTerminal = 12;
+        auto *context = m_inputMethod->context();
+        const auto restorePurpose = qScopeGuard([&] {
+            context->sendContentType(0, purposeNormal);
+            wl_display_flush_clients(m_compositor->display());
+        });
+
+        context->sendContentType(0, purposeTerminal);
+        typeAfterText(u":si"_s);
+        QCOMPARE(overlayHeight(), 0);
+        sendSurrounding(u"ok :sig"_s, 7);
+        QVERIFY(context->textRequests().isEmpty());
+        // Backspace refreshes the list elsewhere, so it must not open one here either.
+        sendSurrounding(u"ok :si"_s, 6);
+        QCOMPARE(overlayHeight(), 0);
+
+        // The same text in an ordinary field does open the list.
+        context->sendContentType(0, purposeNormal);
+        typeAfterText(u":si"_s);
+        QTRY_VERIFY(overlayHeight() > 0);
+    }
+
+    /*!
+     * Typing on a physical keyboard expands Triggers and opens the Suggestion list.
+     *
+     * Keys that offer diacritics are forwarded by the controller itself, so the client's text
+     * update arrives as the echo of a request, unlike an update that comes on its own.
+     */
+    void testPhysicalTypingExpandsAndSuggests()
+    {
+        auto *context = m_inputMethod->context();
+        sendSurrounding(u"physical "_s, 9);
+        sendSurrounding(u"ok "_s, 3);
+        sendSurrounding(u"ok :"_s, 4);
+
+        // Both keys offer diacritics.
+        typeKey(KEY_S, u"ok :s"_s);
+        typeKey(KEY_I, u"ok :si"_s);
+        QTRY_VERIFY(overlayHeight() > 0);
+
+        context->clearTextRequests();
+        typeKey(KEY_G, u"ok :sig"_s);
+        QTRY_COMPARE(context->textRequests(), (QStringList{u"delete -4 4"_s, u"commit Kind regards"_s}));
+        QTRY_COMPARE(overlayHeight(), 0);
+    }
+
+    /*! Releasing a key while the list is open must not leave it pending. */
+    void testPhysicalTypingWithListOpen()
+    {
+        auto *context = m_inputMethod->context();
+        sendSurrounding(u"double "_s, 7);
+        sendSurrounding(u"ok "_s, 3);
+        sendSurrounding(u"ok :"_s, 4);
+        typeKey(KEY_H, u"ok :h"_s);
+        typeKey(KEY_E, u"ok :he"_s);
+        typeKey(KEY_L, u"ok :hel"_s);
+        QTRY_VERIFY(overlayHeight() > 0);
+        const int twoRows = overlayHeight();
+        typeKey(KEY_L, u"ok :hell"_s);
+        QTRY_VERIFY(overlayHeight() > 0 && overlayHeight() < twoRows);
+
+        // A repeated update changes nothing.
+        sendSurrounding(u"ok :hell"_s, 8);
+        QVERIFY(overlayHeight() > 0);
+
+        // The first Backspace already widens the list.
+        sendSurrounding(u"ok :hel"_s, 7);
+        QTRY_COMPARE(overlayHeight(), twoRows);
+
+        // The second "l" was released, so no diacritics overlay may replace the list.
+        typeKey(KEY_L, u"ok :hell"_s);
+        QTest::qWait(1700);
+        context->clearTextRequests();
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{u"delete -5 5"_s, u"commit Hello there"_s}));
+    }
+
+    /*! Escape lasts for the whole word, even past the point where nothing matches. */
+    void testEscapeSurvivesTypingAndBackspace()
+    {
+        openSuggestionList();
+        QVERIFY(pressKey(KEY_ESC).isEmpty());
+        sendSurrounding(u"ok :hex"_s, 7);
+        sendSurrounding(u"ok :hexy"_s, 8);
+        sendSurrounding(u"ok :hexy"_s, 8);
+        sendSurrounding(u"ok :hex"_s, 7);
+        sendSurrounding(u"ok :he"_s, 6);
+        QCOMPARE(overlayHeight(), 0);
+    }
+
+    /*! A compose sequence can type part of a Trigger while the list is open. */
+    void testComposeWithListOpen()
+    {
+        auto *context = m_inputMethod->context();
+        const auto composeAfterN = [&] {
+            sendSurrounding(u"compose "_s, 8);
+            sendSurrounding(u"ok "_s, 3);
+            sendSurrounding(u"ok :"_s, 4);
+            typeKey(KEY_N, u"ok :n"_s);
+            QTRY_VERIFY(overlayHeight() > 0);
+
+            context->clearTextRequests();
+            sendKey(KEY_COMPOSE, 10);
+            QTest::qWait(100);
+            QVERIFY2(overlayHeight() > 0, "Starting a compose sequence must not close the list");
+            sendKey(KEY_APOSTROPHE, 10);
+            sendKey(KEY_E, 10);
+            QTRY_COMPARE(context->textRequests(), QStringList{u"commit é"_s});
+            sendSurrounding(u"ok :né"_s, 7);
+            QVERIFY(overlayHeight() > 0);
+            context->clearTextRequests();
+        };
+
+        composeAfterN();
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{u"delete -4 4"_s, u"commit née"_s}));
+
+        // The first Backspace after a composed character is seen.
+        composeAfterN();
+        sendSurrounding(u"ok :n"_s, 5);
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{u"delete -2 2"_s, u"commit née"_s}));
+    }
+
+    /*! The compose key works while the previously typed key is still held, as in fast typing. */
+    void testComposeWhilePreviousKeyIsHeld()
+    {
+        auto *context = m_inputMethod->context();
+        auto *keyboard = context->keyboard();
+        context->clearTextRequests();
+
+        keyboard->sendKey(KEY_A, WL_KEYBOARD_KEY_STATE_PRESSED);
+        keyboard->sendKey(KEY_COMPOSE, WL_KEYBOARD_KEY_STATE_PRESSED);
+        keyboard->sendKey(KEY_A, WL_KEYBOARD_KEY_STATE_RELEASED);
+        keyboard->sendKey(KEY_COMPOSE, WL_KEYBOARD_KEY_STATE_RELEASED);
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(50);
+        sendKey(KEY_APOSTROPHE, 10);
+        sendKey(KEY_E, 10);
+        QTRY_COMPARE(context->textRequests(), QStringList{u"commit é"_s});
+    }
+
+    /*! Settings saved by another process apply without restarting the keyboard. */
+    void testChangedSettingAppliesWithoutRestart()
+    {
+        const auto setHoldThreshold = [](int ms) {
+            KConfig cfg(u"plasmakeyboardrc"_s, KConfig::SimpleConfig);
+            cfg.group(u"General"_s).writeEntry("diacriticsHoldThresholdMs", ms);
+            QVERIFY(cfg.sync());
+            QTest::qWait(1000);
+        };
+        const auto restore = qScopeGuard([&] {
+            setHoldThreshold(1500);
+        });
+
+        // Shorter than the configured threshold, so nothing opens.
+        QSignalSpy overlaySpy(m_inputPanel.get(), &InputPanelV1::overlayPanelRequested);
+        sendKey(KEY_A, 900);
+        QTest::qWait(100);
+        QVERIFY(overlaySpy.isEmpty());
+
+        setHoldThreshold(300);
+        sendKey(KEY_A, 900);
+        QTRY_VERIFY(!overlaySpy.isEmpty());
+        sendKey(KEY_ESC, 20);
+        QTRY_COMPARE(overlayHeight(), 0);
+    }
+
+    /*! Editing a Match while the keyboard runs closes an open list and applies to later typing. */
+    void testEditedMatchAppliesWithoutRestart()
+    {
+        auto *context = m_inputMethod->context();
+        const auto setHello = [](const QString &replacement) {
+            KConfig cfg(u"plasmakeyboardrc"_s, KConfig::SimpleConfig);
+            cfg.group(u"Match-00000000-0000-4000-8000-000000000002"_s).writeEntry("Replacement", replacement);
+            QVERIFY(cfg.sync());
+        };
+        const auto restore = qScopeGuard([&] {
+            setHello(u"Hello there"_s);
+            QTest::qWait(1000);
+        });
+
+        openSuggestionList();
+        QTRY_VERIFY(overlayHeight() > 0);
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        setHello(u"Changed"_s);
+        QTRY_COMPARE(overlayHeight(), 0);
+        QCOMPARE(pressKey(KEY_TAB), passedThrough(KEY_TAB));
+        QVERIFY(context->textRequests().isEmpty());
+
+        openSuggestionList();
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{u"delete -3 3"_s, u"commit Changed"_s}));
+    }
+
+    void testChangingListClearsSelection()
+    {
+        openSuggestionList();
+        auto *context = m_inputMethod->context();
+
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        sendSurrounding(QStringLiteral("ok :hel"), 7);
+        QCOMPARE(pressKey(KEY_TAB), passedThrough(KEY_TAB));
+        QVERIFY(context->textRequests().isEmpty());
+    }
+
+    void testSuggestionTypingNarrowsListAndBackspaceWidensIt()
+    {
+        openSuggestionList();
+        auto *context = m_inputMethod->context();
+
+        // ":hel" still matches both; ":hell" leaves only :hello, so Up selects it.
+        sendSurrounding(QStringLiteral("ok :hel"), 7);
+        sendSurrounding(QStringLiteral("ok :hell"), 8);
+        QVERIFY(pressKey(KEY_UP).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{QStringLiteral("delete -5 5"), QStringLiteral("commit Hello there")}));
+
+        // Backspacing from ":hell" to ":hel" widens the list again without expanding anything.
+        openSuggestionList();
+        sendSurrounding(QStringLiteral("ok :hel"), 7);
+        sendSurrounding(QStringLiteral("ok :hell"), 8);
+        sendSurrounding(QStringLiteral("ok :hel"), 7);
+        QVERIFY(context->textRequests().isEmpty());
+        QVERIFY(pressKey(KEY_UP).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{QStringLiteral("delete -4 4"), QStringLiteral("commit Help me")}));
+    }
+
+    void testBackspacingIntoCompleteTriggerDoesNotExpand()
+    {
+        openSuggestionList();
+        auto *context = m_inputMethod->context();
+
+        sendSurrounding(QStringLiteral("ok :helpx"), 9);
+        sendSurrounding(QStringLiteral("ok :help"), 8);
+        QVERIFY2(context->textRequests().isEmpty(), "Backspacing into a Trigger must not expand it");
+    }
+
+    void testEscapeHidesListUntilNextWord()
+    {
+        openSuggestionList();
+
+        auto *context = m_inputMethod->context();
+
+        // Escape is consumed, and the list stays hidden while the same word is typed. (Down
+        // is also used by the on-screen keyboard's navigation, so Tab shows whether a row
+        // was selected.)
+        QVERIFY(pressKey(KEY_ESC).isEmpty());
+        sendSurrounding(QStringLiteral("ok :hel"), 7);
+        pressKey(KEY_DOWN);
+        QCOMPARE(pressKey(KEY_TAB), passedThrough(KEY_TAB));
+        QVERIFY(context->textRequests().isEmpty());
+
+        // A new word brings the list back.
+        sendSurrounding(QStringLiteral("ok :hel "), 8);
+        sendSurrounding(QStringLiteral("ok :hel :"), 9);
+        sendSurrounding(QStringLiteral("ok :hel :h"), 10);
+        sendSurrounding(QStringLiteral("ok :hel :he"), 11);
+        pressKey(KEY_DOWN);
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{QStringLiteral("delete -3 3"), QStringLiteral("commit Hello there")}));
+    }
+
+    void testStaleSuggestionIsNeverAccepted()
+    {
+        auto *context = m_inputMethod->context();
+
+        // The cursor moved away after the row was selected.
+        openSuggestionList();
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        sendSurrounding(QStringLiteral("ok :he"), 1);
+        QCOMPARE(pressKey(KEY_TAB), passedThrough(KEY_TAB));
+        QVERIFY(context->textRequests().isEmpty());
+
+        // Part of the text is selected.
+        openSuggestionList();
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        context->sendSurroundingText(QStringLiteral("ok :he"), 6, 3);
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(RUNNING_IN_CI ? 300 : 150);
+        QCOMPARE(pressKey(KEY_TAB), passedThrough(KEY_TAB));
+        QVERIFY(context->textRequests().isEmpty());
+    }
+
+    void testSuggestionReplacementEchoDoesNotExpandAgain()
+    {
+        auto *context = m_inputMethod->context();
+        openSuggestionList();
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests().size(), 2);
+        context->clearTextRequests();
+
+        // The text field now holds the Replacement; its echo must not do anything.
+        sendSurrounding(QStringLiteral("ok Hello there"), 14);
+        QVERIFY(context->textRequests().isEmpty());
+    }
+
+    /*! The list is only shown from two characters, and its height follows the number of rows. */
+    void testSuggestionListSizeFollowsRows()
+    {
+        typeAfterText(u":"_s);
+        QTRY_COMPARE(overlayHeight(), 0);
+
+        openSuggestionList();
+        QTRY_VERIFY(overlayHeight() > 0);
+        const int twoRows = overlayHeight();
+
+        sendSurrounding(u"ok :hel"_s, 7);
+        sendSurrounding(u"ok :hell"_s, 8);
+        QTRY_VERIFY(overlayHeight() > 0 && overlayHeight() < twoRows);
+
+        sendSurrounding(u"ok :hellx"_s, 9);
+        QTRY_COMPARE(overlayHeight(), 0);
+
+        // Three rows and the "+2 more" line.
+        typeAfterText(u":ov"_s);
+        QTRY_VERIFY(overlayHeight() > twoRows);
+    }
+
+    /*! Only the first three Matches in Trigger order are offered. */
+    void testSuggestionListOffersFirstThreeInTriggerOrder()
+    {
+        auto *context = m_inputMethod->context();
+        typeAfterText(u":ov"_s);
+        QVERIFY(pressKey(KEY_UP).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{u"delete -3 3"_s, u"commit three"_s}));
+    }
+
+    void testTappingRowAcceptsIt()
+    {
+        auto *context = m_inputMethod->context();
+        const QList<std::pair<double, QString>> rows{{0.25, u"commit Hello there"_s}, {0.75, u"commit Help me"_s}};
+        for (const auto &[heightFraction, commit] : rows) {
+            openSuggestionList();
+            QTRY_VERIFY(overlayHeight() > 0);
+            tapOverlay(heightFraction);
+            QTRY_COMPARE(context->textRequests(), (QStringList{u"delete -3 3"_s, commit}));
+            QTRY_COMPARE(overlayHeight(), 0);
+        }
+    }
+
+    void testDigitsKeepTheirNormalBehavior()
+    {
+        auto *context = m_inputMethod->context();
+        openSuggestionList();
+        QCOMPARE(pressKey(KEY_2), passedThrough(KEY_2));
+        QVERIFY(context->textRequests().isEmpty());
+        QVERIFY(overlayHeight() > 0);
+    }
+
+    void testUnicodeMultiwordAndVariableSuggestions()
+    {
+        auto *context = m_inputMethod->context();
+
+        // Delete lengths are UTF-8 bytes; "é" is two of them.
+        typeAfterText(u":né"_s);
+        QVERIFY(pressKey(KEY_UP).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{u"delete -4 4"_s, u"commit née"_s}));
+
+        typeAfterText(u"my ad"_s);
+        QVERIFY(pressKey(KEY_UP).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests(), (QStringList{u"delete -5 5"_s, u"commit 1 Main Street"_s}));
+
+        typeAfterText(u":da"_s);
+        QVERIFY(pressKey(KEY_UP).isEmpty());
+        QVERIFY(pressKey(KEY_TAB).isEmpty());
+        QCOMPARE(context->textRequests().size(), 2);
+        const QString commit = context->textRequests().at(1);
+        QVERIFY2(commit.startsWith(u"commit Today is\n"_s) && !commit.contains(u"{{"_s), qPrintable(commit));
+    }
+
+    /*! A long press while the list is open replaces it with the diacritics overlay. */
+    void testLongPressReplacesSuggestionList()
+    {
+        auto *context = m_inputMethod->context();
+        openSuggestionList();
+        sendKey(KEY_A, 2000);
+        sendKey(KEY_1, 20);
+        QTRY_COMPARE(context->textRequests(), (QStringList{u"delete -1 1"_s, u"commit á"_s}));
+        QTRY_COMPARE(overlayHeight(), 0);
+    }
+
+    /*! A list built for one text field must never be applied to the next. */
+    void testContextChangeDropsSuggestions()
+    {
+        openSuggestionList();
+        QVERIFY(pressKey(KEY_DOWN).isEmpty());
+
+        m_inputMethod->sendDeactivate();
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(100);
+        m_inputMethod->sendActivate();
+        wl_display_flush_clients(m_compositor->display());
+        QVERIFY(m_inputMethod->context());
+        if (!m_inputMethod->context()->keyboard()) {
+            QSignalSpy grabSpy(m_inputMethod->context(), &InputMethodContext::keyboardGrabbed);
+            QVERIFY(grabSpy.wait());
+        }
+
+        QTRY_COMPARE(overlayHeight(), 0);
+        QCOMPARE(pressKey(KEY_TAB), passedThrough(KEY_TAB));
+        QVERIFY(m_inputMethod->context()->textRequests().isEmpty());
+    }
+
     void cleanupTestCase()
     {
         if (m_child) {
@@ -1151,6 +1791,101 @@ private:
 
         keyboard->sendKey(key, WL_KEYBOARD_KEY_STATE_RELEASED);
         wl_display_flush_clients(m_compositor->display());
+    }
+
+    /*! Send a surrounding-text update with a collapsed cursor and let the client process it. */
+    void sendSurrounding(const QString &text, uint32_t cursor)
+    {
+        m_inputMethod->context()->sendSurroundingText(text, cursor, cursor);
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(RUNNING_IN_CI ? 300 : 150);
+    }
+
+    /*! Press a key and answer at once with the text it produces, as a real client does. */
+    void typeKey(int key, const QString &textAfterwards)
+    {
+        QSignalSpy keySpy(m_inputMethod->context(), &InputMethodContext::keyReceived);
+        auto *keyboard = m_inputMethod->context()->keyboard();
+        keyboard->sendKey(key, WL_KEYBOARD_KEY_STATE_PRESSED);
+        wl_display_flush_clients(m_compositor->display());
+        QTRY_VERIFY(!keySpy.isEmpty());
+
+        const uint32_t cursor = textAfterwards.toUtf8().size();
+        m_inputMethod->context()->sendSurroundingText(textAfterwards, cursor, cursor);
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(30);
+
+        keyboard->sendKey(key, WL_KEYBOARD_KEY_STATE_RELEASED);
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(RUNNING_IN_CI ? 200 : 100);
+    }
+
+    /*! Type the given characters one at a time after "ok ". */
+    void typeAfterText(const QString &typed)
+    {
+        // Moving to unrelated text closes any list left over and ends any Escape.
+        static int generation = 0;
+        const QString unrelated = QStringLiteral("reset %1 ").arg(++generation);
+        sendSurrounding(unrelated, unrelated.toUtf8().size());
+
+        for (int i = 0; i <= typed.size(); ++i) {
+            const QString text = QStringLiteral("ok ") + typed.left(i);
+            sendSurrounding(text, text.toUtf8().size());
+        }
+        m_inputMethod->context()->clearTextRequests();
+    }
+
+    /*! Open the Suggestion list for ":hello" and ":help". */
+    void openSuggestionList()
+    {
+        typeAfterText(QStringLiteral(":he"));
+    }
+
+    /*! Height of the overlay panel's content, or 0 while no overlay is shown. */
+    int overlayHeight() const
+    {
+        auto *surface = m_inputPanel->overlaySurface();
+        if (!surface || !surface->hasContent()) {
+            return 0;
+        }
+        const QSize destinationSize = surface->destinationSize();
+        return (destinationSize.isEmpty() ? surface->bufferSize() : destinationSize).height();
+    }
+
+    /*! Tap the overlay panel, horizontally centered, at the given fraction of its height. */
+    void tapOverlay(double heightFraction)
+    {
+        auto *surface = m_inputPanel->overlaySurface();
+        QVERIFY(surface);
+        const QSize size = surface->destinationSize().isEmpty() ? surface->bufferSize() : surface->destinationSize();
+        const QPointF position(size.width() / 2.0, size.height() * heightFraction);
+
+        constexpr int touchId = 0;
+        m_seat->sendTouchPointPressed(surface, touchId, position);
+        m_seat->sendTouchFrameEvent(surface->client());
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(50);
+        m_seat->sendTouchPointReleased(surface, touchId, position);
+        m_seat->sendTouchFrameEvent(surface->client());
+        wl_display_flush_clients(m_compositor->display());
+    }
+
+    /*! Press and release a key, and return the keys the client was sent, in order, as "key:state". */
+    QStringList pressKey(int key)
+    {
+        QSignalSpy keySpy(m_inputMethod->context(), &InputMethodContext::keyReceived);
+        sendKey(key, 20);
+        QTest::qWait(RUNNING_IN_CI ? 200 : 80);
+        QStringList forwarded;
+        for (const auto &args : keySpy) {
+            forwarded.append(QStringLiteral("%1:%2").arg(args.at(0).toUInt()).arg(args.at(1).toUInt()));
+        }
+        return forwarded;
+    }
+
+    QStringList passedThrough(int key)
+    {
+        return {QStringLiteral("%1:%2").arg(key).arg(WL_KEYBOARD_KEY_STATE_PRESSED), QStringLiteral("%1:%2").arg(key).arg(WL_KEYBOARD_KEY_STATE_RELEASED)};
     }
 
     QTemporaryDir m_runtimeDir;

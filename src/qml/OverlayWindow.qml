@@ -167,18 +167,15 @@ InputPanelWindow {
         }
     }
 
-    // Text expansion view component (stub)
+    // Text expansion Suggestion list
     Component {
         id: textExpansionViewComponent
-        Item {
-            implicitWidth: 200
-            implicitHeight: 100
-            // Text expansion typically doesn't show a popup
-            // This is a placeholder, for potential preview UI or candidate list maybe? Maybe not.
-            Text {
-                anchors.centerIn: parent
-                text: "Text expansion preview"
-            }
+        TextExpansionOverlay {
+            suggestions: root.controller.candidateModel
+            overflowCount: root.controller.candidateModel.overflowCount
+            selectedIndex: root.controller.selectedSuggestion
+
+            onSuggestionChosen: index => root.candidateSelected(index)
         }
     }
 }

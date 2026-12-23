@@ -12,8 +12,8 @@
 #include <plasma_keyboard_version.h>
 
 #include <KAboutData>
-#include <KConfigWatcher>
 #include <KCrash>
+#include <KDirWatch>
 #include <KLocalizedQmlContext>
 #include <KLocalizedString>
 
@@ -21,6 +21,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
+#include <QStandardPaths>
 #include <QWindow>
 #include <qpa/qwindowsysteminterface.h>
 
@@ -69,17 +70,22 @@ int main(int argc, char **argv)
         PlasmaKeyboardSettings::self()->setVibrationEnabled(false);
     }
 
-    // Listen to config updates from kcm, and reparse
-    auto watcher = KConfigWatcher::create(PlasmaKeyboardSettings::self()->sharedConfig());
-    // clang-format off
-    QObject::connect(watcher.get(),
-        &KConfigWatcher::configChanged,
-        &application,
-        [](const KConfigGroup &, const QByteArrayList &) {
-            PlasmaKeyboardSettings::self()->sharedConfig()->reparseConfiguration();
-            PlasmaKeyboardSettings::self()->load();
-        });
-    // clang-format on
+    // Listen to config updates from kcm, and reparse.
+    //
+    // This watches the file because KConfigWatcher relies on a D-Bus broadcast, which Flatpak
+    // filters out: it only lets one in from a sender owning a bus name the app may talk to, and
+    // KConfig's senders own none.
+    KDirWatch configFileWatch;
+    const auto reloadSettings = [] {
+        PlasmaKeyboardSettings::self()->sharedConfig()->reparseConfiguration();
+        PlasmaKeyboardSettings::self()->load();
+    };
+    // The file may not exist yet, and saving replaces it rather than writing in place.
+    QObject::connect(&configFileWatch, &KDirWatch::dirty, &application, reloadSettings);
+    QObject::connect(&configFileWatch, &KDirWatch::created, &application, reloadSettings);
+    QObject::connect(&configFileWatch, &KDirWatch::deleted, &application, reloadSettings);
+    configFileWatch.addFile(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QLatin1Char('/')
+                            + PlasmaKeyboardSettings::self()->sharedConfig()->name());
 
     QQmlApplicationEngine view;
     KLocalization::setupLocalizedContext(&view);

@@ -25,8 +25,8 @@ enum class OverlayInputEvent {
     KeyRelease,
     /** Preedit (composing) text changed. */
     PreeditChanged,
-    /** Text was committed to the input field. */
-    TextCommitted,
+    /*! Text before the cursor grew by one typed character; the event text is the full text before the cursor. */
+    TextBeforeCursorChanged,
     /** Timer expired (e.g., long-press hold). */
     TimerExpired,
 };
@@ -65,7 +65,7 @@ struct OverlayTriggerResult {
     /** Text to commit or insert. */
     QString commitText;
 
-    /** For ReplaceText: number of characters before cursor to delete. */
+    /*! For ReplaceText: number of UTF-8 bytes before the cursor to delete, as the Wayland protocol counts. */
     int deleteBeforeCursor = 0;
 
     /** For StartTimer: duration in milliseconds before overlay opens. */
@@ -78,14 +78,15 @@ struct OverlayTriggerResult {
     QString pendingText;
 };
 
-/**
+/*!
  * Abstract interface for overlay trigger strategies.
  *
  * Each trigger implementation detects a specific input pattern (long-press, prefix query,
  * phrase expansion) and returns an action for the controller to execute.
  *
- * Triggers are stateless event processors; the controller manages shared state like
- * pending text and popup visibility.
+ * The controller manages shared state like pending text and popup visibility. A trigger may
+ * keep state of its own between events, such as whether it asked for an overlay, and must
+ * discard it in reset().
  */
 class OverlayTrigger : public QObject
 {

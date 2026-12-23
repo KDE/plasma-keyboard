@@ -9,16 +9,19 @@
 #include "candidatemodel.h"
 #include "overlaytrigger.h"
 
+#include <QElapsedTimer>
 #include <QKeyEvent>
 #include <QObject>
+#include <QSet>
 #include <QTimer>
 #include <qqmlintegration.h>
 
 #include <xkbcommon/xkbcommon-compose.h>
 
 class InputPlugin;
+class TextExpansionTrigger;
 
-/**
+/*!
  * Central controller for overlay popups (diacritics, emoji, text expansion).
  *
  * Manages trigger registration, event dispatch, overlay lifecycle, and candidate population.
@@ -26,7 +29,7 @@ class InputPlugin;
  *
  * Usage:
  * 1. Register triggers with registerTrigger()
- * 2. Feed input events via processKeyPress/Release/PreeditChanged/TextCommitted
+ * 2. Feed input events via processKeyPress/Release/PreeditChanged/TextBeforeCursorChanged
  * 3. Connect to overlayVisibleChanged signal in QML
  * 4. Call commitCandidate() when user selects an option
  */
@@ -55,6 +58,14 @@ class OverlayController : public QObject
      * Model of candidates for the current overlay.
      */
     Q_PROPERTY(CandidateModel *candidateModel READ candidateModel CONSTANT)
+
+    /*!
+     * Row of the Suggestion list the user has selected with the arrow keys, or -1 if none.
+     *
+     * Nothing is selected when the list opens or changes. Tab and Enter accept a Suggestion
+     * only once a row is selected.
+     */
+    Q_PROPERTY(int selectedSuggestion READ selectedSuggestion NOTIFY selectedSuggestionChanged)
 
 public:
     explicit OverlayController(InputPlugin *inputPlugin, QObject *parent = nullptr);
@@ -94,13 +105,13 @@ public:
      */
     bool processPreeditChanged(const QString &preedit);
 
-    /**
-     * Process committed text.
+    /*!
+     * Process a forward-typing edit.
      *
-     * @param text The committed text.
+     * @param text The full text before the cursor after the edit.
      * @return True if an overlay action was triggered.
      */
-    bool processTextCommitted(const QString &text);
+    bool processTextBeforeCursorChanged(const QString &text);
 
     bool overlayVisible() const;
     QString activeTriggerId() const;
@@ -111,6 +122,13 @@ public:
      * Pending native scan code for release matching.
      */
     quint32 pendingNativeScanCode() const;
+
+    /*!
+     * The row of the Suggestion list selected with the arrow keys.
+     *
+     * @return The row in the candidate model, or -1 if none is selected.
+     */
+    int selectedSuggestion() const;
 
     /**
      * Get the associated InputPlugin for commits.
@@ -153,6 +171,9 @@ public Q_SLOTS:
      */
     void handleSurroundingTextChanged();
 
+    /*! Forget the last-seen text, e.g. when focus moves to a different text field. */
+    void resetTextTracking();
+
     /**
      * Open the overlay with the given trigger and candidates.
      *
@@ -174,6 +195,8 @@ Q_SIGNALS:
     void overlayVisibleChanged();
     void activeTriggerIdChanged();
     void pendingTextChanged();
+    /*! Emitted when another row of the Suggestion list is selected, or none is any more. */
+    void selectedSuggestionChanged();
 
     /**
      * Emitted when a navigation key (arrow or Enter) is pressed while the overlay is visible.
@@ -189,11 +212,110 @@ private Q_SLOTS:
 private:
     void executeAction(const OverlayTriggerResult &result, OverlayTrigger *trigger);
     void resetState();
+
+    /*!
+     * Whether the current text field may have overlays and text expansion.
+     *
+     * @return False in terminals, where neither key presses nor text updates are acted on.
+     */
+    bool overlaysAllowed() const;
+
+    /*!
+     * Whether the Suggestion list is the overlay currently shown.
+     *
+     * @return True if the list is visible; false if nothing, or another trigger's overlay, is shown.
+     */
+    bool suggestionListActive() const;
+
+    /*!
+     * Show or update the Suggestion list for a partly typed Trigger.
+     *
+     * Leaves the held-key state used by long press untouched, and does not replace a
+     * diacritics overlay that is already open. Closes the list if nothing matches.
+     *
+     * @param trigger The text expansion trigger that supplies the Suggestions.
+     * @param prefix The part of a Trigger the user has typed so far.
+     */
+    void openSuggestionList(TextExpansionTrigger *trigger, const QString &prefix);
+
+    /*!
+     * Hide the Suggestion list and forget its state, if it is the overlay shown.
+     *
+     * Unlike cancelOverlay(), this keeps the held-key state used by long press, so a
+     * key that is still held can go on to open the diacritics overlay.
+     */
+    void closeSuggestionList();
+
+    /*!
+     * Handle a key press while the Suggestion list is shown.
+     *
+     * Up and Down move the selection, Tab and Enter accept the selected Suggestion, and
+     * Escape hides the list until the next word. Anything else, including Tab and Enter
+     * with nothing selected, is left to normal typing and keeps the list open.
+     *
+     * @param event The key press.
+     * @return True if the key was consumed and must not reach the client.
+     */
+    bool handleSuggestionKeyPress(const QKeyEvent *event);
+
+    /*!
+     * Accept the Suggestion in the given row, replacing the typed prefix with its Replacement.
+     *
+     * Does nothing but hide the list if anything it was built from has changed since: the
+     * context, cursor, selection, text before the cursor, or the Matches.
+     *
+     * @param index Row of the Suggestion in the candidate model.
+     */
+    void acceptSuggestion(int index);
+
+    /*!
+     * Change the selected row of the Suggestion list.
+     *
+     * @param index The new row, or -1 for none.
+     */
+    void setSelectedSuggestion(int index);
+
+    /*!
+     * The text before the cursor in the current context.
+     *
+     * @return The text up to the cursor, or an empty string without a context.
+     */
+    QString textBeforeCursor() const;
     void setOverlayVisible(bool visible);
 
     InputPlugin *m_inputPlugin = nullptr;
     QList<OverlayTrigger *> m_triggers;
     CandidateModel *m_candidateModel = nullptr;
+
+    /*! The most Suggestions the Suggestion list shows; further matches are only counted. */
+    static constexpr int MaxSuggestions = 3;
+
+    /*! The text expansion trigger, which supplies the Suggestions; null until registered. */
+    TextExpansionTrigger *m_textExpansion = nullptr;
+
+    /*! The selected row of the Suggestion list, or -1 for none. */
+    int m_selectedSuggestion = -1;
+
+    /*! Set by Escape: no Suggestion list until the next whitespace, cursor move or context change. */
+    bool m_suggestionsSuppressed = false;
+
+    /*!
+     * Native scan codes of consumed key presses whose release is still to come.
+     *
+     * A consumed press never reached the client, so its release must not either, nor any
+     * repeats while the key is held.
+     */
+    QSet<quint32> m_consumedKeyReleases;
+
+    /*! The typed part of a Trigger the Suggestion list was built for; empty when it is not shown. */
+    QString m_suggestionPrefix;
+
+    /*!
+     * The text before the cursor when the Suggestion list was built.
+     *
+     * Accepting a Suggestion must check the text is still this, so a stale list never edits text.
+     */
+    QString m_suggestionBeforeCursor;
 
     QTimer m_holdTimer;
     QTimer m_overlayGraceTimer;
@@ -257,6 +379,25 @@ private:
      *     the long-press threshold)
      */
     QTimer m_surroundingTextSettleTimer;
+
+    /*!
+     * Runs briefly after we commit a Replacement, while its echo must not count as typing.
+     *
+     * Separate from the settle timer, which also runs after forwarding a key the user typed.
+     */
+    QTimer m_replacementEchoTimer;
+
+    /*! The last surrounding text received, used to tell typing from cursor moves. */
+    QString m_lastSurroundingText;
+
+    /*! The part of the last surrounding text that was before the cursor. */
+    QString m_lastBeforeCursor;
+
+    /*! Whether the last-seen text belongs to the current text field, so it can be compared with. */
+    bool m_haveTextBaseline = false;
+
+    /*! Time since the surrounding text itself, rather than only the cursor, last changed. */
+    QElapsedTimer m_lastTextChange;
 
     /**
      * XKB compose state machine for handling client-side compose sequences (e.g.

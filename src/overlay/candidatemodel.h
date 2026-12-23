@@ -30,7 +30,31 @@ class CandidateModel : public QAbstractListModel
      */
     Q_PROPERTY(QString triggerId READ triggerId WRITE setTriggerId NOTIFY triggerIdChanged)
 
+    /*!
+     * How many matching candidates did not fit in the model.
+     *
+     * Views that show only the first few candidates use this to hint that typing
+     * further would narrow the list.
+     */
+    Q_PROPERTY(int overflowCount READ overflowCount NOTIFY overflowCountChanged)
+
 public:
+    /*!
+     * One selectable entry of the model.
+     */
+    struct Candidate {
+        /*! Text shown for the entry. */
+        QString display;
+        /*! Text inserted when the entry is chosen; the display text if empty. */
+        QString insertText;
+        /*! Optional secondary description. */
+        QString description;
+        /*! Optional grouping category. */
+        QString category;
+        /*! Search keywords. */
+        QStringList keywords;
+    };
+
     /**
      * Roles for accessing candidate data from QML.
      */
@@ -68,6 +92,21 @@ public:
      */
     void setCandidates(const QStringList &candidates);
 
+    /*!
+     * Set the candidate list from fully specified entries.
+     *
+     * @param candidates The entries, in display order.
+     * @param overflowCount How many further matches were left out of the list.
+     */
+    void setCandidates(const QList<Candidate> &candidates, int overflowCount = 0);
+
+    /*!
+     * How many matching candidates were left out of the model.
+     *
+     * @return The number of further matches, or 0 if all of them are in the model.
+     */
+    int overflowCount() const;
+
     /**
      * Clear all candidates.
      */
@@ -84,17 +123,20 @@ public:
 Q_SIGNALS:
     void queryChanged();
     void triggerIdChanged();
+    /*! Emitted when the number of left-out matches changes. */
+    void overflowCountChanged();
 
 private:
-    struct Candidate {
-        QString display;
-        QString insertText;
-        QString description;
-        QString category;
-        QStringList keywords;
-    };
+    /*!
+     * Change the number of left-out matches.
+     *
+     * @param overflowCount How many further matches are not in the model.
+     */
+    void setOverflowCount(int overflowCount);
 
     QList<Candidate> m_candidates;
+    /*! How many further matches are not in the model. */
+    int m_overflowCount = 0;
     QString m_query;
     QString m_triggerId;
 };

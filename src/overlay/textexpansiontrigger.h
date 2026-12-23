@@ -8,22 +8,37 @@
 
 #include "overlaytrigger.h"
 
+#include <KDirWatch>
+#include <KSharedConfig>
+
 #include <QHash>
 
-/**
- * Trigger that expands typed abbreviations into full text.
+/*!
+ * Overlay trigger that replaces typed Triggers with their Replacements.
  *
- * Detects configured trigger phrases in committed text and replaces them
- * with expansion text. Optionally requires a trigger character (e.g., Tab)
- * to confirm expansion.
- *
- * This is a stub implementation; snippet storage will be added later.
+ * Detects configured Triggers before the cursor and immediately substitutes
+ * the Replacement of the matching Match. While a Trigger is only partly typed
+ * it asks for the Suggestion list to be shown instead. The Matches are reloaded
+ * whenever the configuration file changes.
  */
 class TextExpansionTrigger : public OverlayTrigger
 {
     Q_OBJECT
 
 public:
+    /*!
+     * A Match offered while its Trigger is only partly typed.
+     */
+    struct Suggestion {
+        /*! The full Trigger of the Match. */
+        QString trigger;
+        /*! The Replacement as configured, with Variables not yet expanded. */
+        QString replacement;
+    };
+
+    /*! The fewest characters of a Trigger the user must have typed before Suggestions appear. */
+    static constexpr int MinimumPrefixLength = 2;
+
     explicit TextExpansionTrigger(QObject *parent = nullptr);
     ~TextExpansionTrigger() override = default;
 
@@ -41,39 +56,79 @@ public:
     bool isEnabled() const override;
     QStringList candidates(const QString &baseText) const override;
 
-    /**
-     * Add an expansion rule.
+    /*!
+     * Read the Matches from the configuration, replacing the previously loaded ones.
      *
-     * @param abbreviation The trigger phrase (e.g., "brb").
-     * @param expansion The text to insert (e.g., "be right back").
+     * Called again by the trigger itself whenever the configuration changes.
      */
-    void addExpansion(const QString &abbreviation, const QString &expansion);
+    void loadMatches();
 
-    /**
-     * Remove an expansion rule.
+    /*!
+     * Find the part of the text before the cursor that is the start of a Trigger.
+     *
+     * The prefix must begin at the start of the text or after whitespace, hold at
+     * least MinimumPrefixLength characters, and be shorter than some Trigger.
+     * The longest such prefix wins.
+     *
+     * @param text The text before the cursor.
+     * @return The typed prefix, or an empty string if no Trigger could be completed.
      */
-    void removeExpansion(const QString &abbreviation);
+    QString typedPrefix(const QString &text) const;
 
-    /**
-     * Set whether a trigger key is required to confirm expansion.
+    /*!
+     * Find the Matches whose Trigger the typed prefix is the start of.
+     *
+     * A Trigger equal to the prefix is not included, since that one expands
+     * immediately instead of being suggested.
+     *
+     * @param prefix The part of a Trigger the user has typed so far.
+     * @return The Suggestions, ordered by Trigger so the order is stable.
      */
-    void setRequiresTriggerKey(bool value);
-    bool requiresTriggerKey() const;
+    QList<Suggestion> suggestions(const QString &prefix) const;
 
-    /**
-     * Set the trigger key (default: Tab).
+    /*!
+     * Replace supported Variables in a Replacement with their current values.
+     *
+     * Supported variables are {{date}}, {{time}} and {{datetime}}, formatted using
+     * the current locale's short format. Anything else, including single-brace
+     * forms, unknown names and the reserved `$|$` marker, is left as literal text.
+     *
+     * @param replacement The Replacement text as configured by the user.
+     * @return The Replacement with all supported Variables substituted.
      */
-    void setTriggerKey(Qt::Key key);
-    Qt::Key triggerKey() const;
+    static QString expandVariables(const QString &replacement);
+
+Q_SIGNALS:
+    /*! Emitted after the Matches were reloaded, so anything derived from the old ones is stale. */
+    void matchesChanged();
 
 private:
-    /**
-     * Check if the text ends with any known abbreviation.
+    /*!
+     * Check if the text ends with any known Trigger and return the matching Trigger.
+     *
+     * @param text The text before the cursor.
+     * @return The matching Trigger if found, otherwise an empty string.
      */
-    QString findMatchingAbbreviation(const QString &text) const;
+    QString findMatchingTrigger(const QString &text) const;
 
-    QHash<QString, QString> m_expansions;
-    bool m_requiresTriggerKey = true;
-    Qt::Key m_triggerKey = Qt::Key_Tab;
-    QString m_pendingAbbreviation;
+    /*! Re-read the configuration file and reload the Matches from it. */
+    void reloadConfig();
+
+    /*! The configuration the Matches are read from. */
+    KSharedConfig::Ptr m_config;
+
+    /*!
+     * Watches the configuration file itself. KConfigWatcher relies on a D-Bus signal, which does
+     * not arrive when the keyboard and its settings run inside a Flatpak sandbox.
+     */
+    KDirWatch m_configFileWatch;
+
+    /*! The Replacement of each Trigger, with Variables not yet expanded. */
+    QHash<QString, QString> m_replacements;
+
+    /*! Length of the longest Trigger in UTF-16 units, which bounds the search for a typed prefix. */
+    qsizetype m_longestTrigger = 0;
+
+    /*! Whether the last event asked the controller to show the Suggestion list, so it knows to close it. */
+    bool m_listRequested = false;
 };

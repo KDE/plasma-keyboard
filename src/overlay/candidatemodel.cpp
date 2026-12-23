@@ -92,6 +92,29 @@ void CandidateModel::setCandidates(const QStringList &candidates)
         m_candidates.append({text, text, {}, {}, {}});
     }
     endResetModel();
+    setOverflowCount(0);
+}
+
+void CandidateModel::setCandidates(const QList<Candidate> &candidates, int overflowCount)
+{
+    beginResetModel();
+    m_candidates = candidates;
+    endResetModel();
+    setOverflowCount(overflowCount);
+}
+
+int CandidateModel::overflowCount() const
+{
+    return m_overflowCount;
+}
+
+void CandidateModel::setOverflowCount(int overflowCount)
+{
+    if (m_overflowCount == overflowCount) {
+        return;
+    }
+    m_overflowCount = overflowCount;
+    Q_EMIT overflowCountChanged();
 }
 
 void CandidateModel::clear()
@@ -99,6 +122,7 @@ void CandidateModel::clear()
     beginResetModel();
     m_candidates.clear();
     endResetModel();
+    setOverflowCount(0);
 }
 
 QString CandidateModel::insertTextAt(int index) const

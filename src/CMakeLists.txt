@@ -6,6 +6,8 @@
 
 configure_file(config-plasma-keyboard.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-plasma-keyboard.h)
 
+add_subdirectory(matchstore)
+
 add_executable(plasma-keyboard)
 
 if (Qt6_VERSION VERSION_GREATER_EQUAL "6.8.0")
@@ -97,6 +99,7 @@ ecm_target_qml_sources(plasma-keyboard SOURCES
     qml/KeyboardPanel.qml
     qml/DiacriticsOverlay.qml
     qml/OverlayWindow.qml
+    qml/TextExpansionOverlay.qml
 )
 ecm_finalize_qml_module(plasma-keyboard)
 
@@ -126,6 +129,7 @@ target_link_libraries(plasma-keyboard
     Qt::WaylandClient
     Qt::WaylandClientPrivate
     Wayland::Client
+    plasma-keyboard-matchstore
     plasma-keyboard-virtualkeyboard
     plasma-keyboard-virtualkeyboardplugin
 )
