@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the plasma-keyboard package.
 #
 # SPDX-FileCopyrightText: 2025-2026 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-08-16 22:05+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:41+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -19,10 +20,8 @@ msgstr ""
 "X-Generator: Lokalize 26.04.3\n"
 
 #: ui/AddKeyboardLayoutPage.qml:10
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "Add Layout"
-msgstr "Tastatūras valodas"
+msgstr "Pievienot izkārtojumu"
 
 #: ui/KeyboardLayoutSelectorListView.qml:37
 msgid "Filter languages…"
@@ -35,78 +34,65 @@ msgstr "Filtrēt valodas"
 #: ui/KeyboardLayoutSelectorListView.qml:51
 msgctxt "@option:check"
 msgid "Show all layouts"
-msgstr ""
+msgstr "Rādīt visus izkārtojumus"
 
 #: ui/KeyboardLayoutSelectorListView.qml:110
 msgid "%1 layout"
 msgid_plural "%1 layouts"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%1 izkārtojums"
+msgstr[1] "%1 izkārtojumi"
+msgstr[2] "%1 izkārtojumu"
 
 #: ui/KeyboardLayoutSelectorListView.qml:111
 msgid "%1 of %2 selected"
-msgstr ""
+msgstr "Atlasīti %1 no %2"
 
 #: ui/KeyboardLayoutSelectorSidebar.qml:18 ui/main_handset.qml:64
 #: ui/main_mediacenter.qml:60
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "Keyboard Layouts"
-msgstr "Tastatūras valodas"
+msgstr "Tastatūras izkārtojumi"
 
 #: ui/KeyboardLayoutsPage.qml:16
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "On-Screen Keyboard Layouts"
-msgstr "Tastatūras valodas"
+msgstr "Ekrāna tastatūras izkārtojumi"
 
 #: ui/KeyboardLayoutsPage.qml:21
 msgid "Add Layout…"
-msgstr ""
+msgstr "Pievienot izkārtojumu…"
 
 #: ui/KeyboardLayoutsPage.qml:37
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgid "No keyboard layouts selected"
-msgstr "Tastatūras valodas"
+msgstr "Nav atlasīts neviens tastatūras izkārtojums"
 
 #: ui/KeyboardLayoutsPage.qml:38
-#, fuzzy
-#| msgid ""
-#| "No languages selected. The default keyboard layout for the system will be "
-#| "used."
 msgid "The default keyboard layout for the system will be used."
-msgstr ""
-"Nav atlasīta neviena valoda. Tiks izmantots sistēmas noklusējuma izkārtojums."
+msgstr "Tiks izmantots sistēmas noklusējuma tastatūras izkārtojums."
 
 #: ui/KeyboardLayoutsPage.qml:65
 msgctxt "Move the layout up a row"
 msgid "Move Up"
-msgstr ""
+msgstr "Pārvietot augšup"
 
 #: ui/KeyboardLayoutsPage.qml:78
 msgctxt "Move the layout down a row"
 msgid "Move Down"
-msgstr ""
+msgstr "Pārvietot lejup"
 
 #: ui/KeyboardLayoutsPage.qml:91
 msgctxt "Remove the layout"
 msgid "Remove"
-msgstr ""
+msgstr "Noņemt"
 
 #: ui/main.qml:19 ui/main_handset.qml:34
 msgctxt "@title:group"
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: ui/main.qml:26 ui/main_handset.qml:51 ui/main_mediacenter.qml:49
 msgid "Auto-capitalization"
 msgstr "Automātiski lielie burti"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "Automātiski sākt teikumus ar lielo burtu"
@@ -116,22 +102,16 @@ msgid "Keyboard navigation"
 msgstr "Tastatūras navigācija"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr "Vai pārvietoties pa tastatūru ar bultiņu taustiņiem"
+msgstr "Pārvietoties pa tastatūru ar bultiņu taustiņiem"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "Keyboard Languages"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "Tastatūras valodas"
+msgstr "Konfigurēt tastatūras izkārtojumus…"
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
 msgstr "Taustiņa nospiešanas reakcija"
@@ -146,20 +126,16 @@ msgstr "Vibrācija"
 
 #: ui/main.qml:84 ui/main_handset.qml:99
 msgid "Character popup"
-msgstr ""
+msgstr "Rakstzīmju uznirstošais lodziņš"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgid "Alternate characters:"
 msgctxt "@title:group"
 msgid "Alternate Characters"
-msgstr "Alternatīvās rakstzīmes:"
+msgstr "Alternatīvās rakstzīmes"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "Turot nospiestu taustiņu, rādīt uznirstošo lodziņu"
+msgstr "Rādīt uznirstošo lodziņu, ja taustiņš tiek turēts:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -191,95 +167,82 @@ msgid "Whether to vibrate on key press"
 msgstr "Vai, nospiežot taustiņu, vibrēt"
 
 #: ui/main_handset.qml:100
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show a character popup when pressing text keys"
-msgstr "Turot nospiestu taustiņu, rādīt uznirstošo lodziņu"
+msgstr "Nospiežot teksta taustiņus, rādīt rakstzīmju uznirstošo lodziņu"
 
 #: ui/main_mediacenter.qml:19
 msgid "On-Screen Keyboard"
-msgstr ""
+msgstr "Ekrāna tastatūra"
 
 #: ui/main_mediacenter.qml:40
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: ui/main_mediacenter.qml:64
-#, fuzzy
-#| msgid ""
-#| "No languages selected. The default keyboard layout for the system will be "
-#| "used."
 msgid ""
 "No keyboard layouts selected, the default keyboard layout for the system "
 "will be used"
 msgstr ""
-"Nav atlasīta neviena valoda. Tiks izmantots sistēmas noklusējuma izkārtojums."
+"Nav atlasīts neviens tastatūras izkārtojums; tiks izmantots sistēmas "
+"noklusējuma tastatūras izkārtojums"
 
 #: ui/main_mediacenter.qml:66
 msgctxt "%1 is the number of enabled keyboard layouts"
 msgid "%1 keyboard layout selected"
 msgid_plural "%1 keyboard layouts selected"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Atlasīts %1 tastatūras izkārtojums"
+msgstr[1] "Atlasīti %1 tastatūras izkārtojumi"
+msgstr[2] "Atlasīts %1 tastatūras izkārtojumu"
 
 #: ui/main_mediacenter.qml:75
 msgid "Key press feedback"
 msgstr "Taustiņa nospiešanas reakcija"
 
 #: ui/main_mediacenter.qml:84
-#, fuzzy
-#| msgid "Sound"
 msgctxt "This is a noun"
 msgid "Sound"
 msgstr "Skaņa"
 
 #: ui/main_mediacenter.qml:85
 msgid "A sound will play when a key is pressed"
-msgstr ""
+msgstr "Nospiežot taustiņu, atskanēs skaņa"
 
 #: ui/main_mediacenter.qml:96
 msgid "If supported, the device will vibrate when a key is pressed"
-msgstr ""
+msgstr "Ja ierīce to atbalsta, nospiežot taustiņu, tā vibrēs"
 
 #: ui/main_mediacenter.qml:106
-#, fuzzy
-#| msgid "Alternate characters:"
 msgctxt "'Alternate' is an adjective here"
 msgid "Alternate characters"
-msgstr "Alternatīvās rakstzīmes:"
+msgstr "Alternatīvās rakstzīmes"
 
 #: ui/main_mediacenter.qml:115
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show overlay when holding a key"
-msgstr "Turot nospiestu taustiņu, rādīt uznirstošo lodziņu"
+msgstr "Turot nospiestu taustiņu, rādīt pārklājumu"
 
 #: ui/main_mediacenter.qml:116
 msgid ""
 "Long-pressing a key on a physical keyboard will show an overlay with "
 "alternate versions of the selected character, if available"
 msgstr ""
+"Ilgi turot nospiestu fiziskās tastatūras taustiņu, tiks parādīts pārklājums "
+"ar atlasītās rakstzīmes alternatīvajām versijām, ja tādas ir"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgid "Hold delay:"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "Turēšanas aizture:"
+msgstr "Turēšanas ilgums"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"
-msgstr ""
+msgstr "Cik ilgi taustiņš jātur nospiests, līdz parādās pārklājums"
 
 #: ui/main_mediacenter.qml:131 ui/main_mediacenter.qml:171
-#, fuzzy
-#| msgid "milliseconds"
 msgid "%1 millisecond"
 msgid_plural "%1 milliseconds"
-msgstr[0] "milisekundes"
-msgstr[1] "milisekundes"
-msgstr[2] "milisekundes"
+msgstr[0] "%1 milisekunde"
+msgstr[1] "%1 milisekundes"
+msgstr[2] "%1 milisekunžu"
 
 #, fuzzy
 #~| msgid "Keyboard Languages"

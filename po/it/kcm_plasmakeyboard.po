@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 15:42+0000\n"
-"PO-Revision-Date: 2026-11-04 18:14+0100\n"
+"PO-Revision-Date: 2026-12-15 09:10+0100\n"
 "Last-Translator: Paolo Zamponi <feus73@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: ui/AddKeyboardLayoutPage.qml:10
 msgid "Add Layout"
@@ -90,8 +90,6 @@ msgid "Auto-capitalization"
 msgstr "Maiuscole automatiche"
 
 #: ui/main.qml:27
-#, fuzzy
-#| msgid "Automatically capitalize the first letter of sentences"
 msgctxt "@info:usagetip"
 msgid "Automatically capitalize the first letter of sentences"
 msgstr "Scrivi automaticamente in maiuscolo la prima lettera delle frasi"
@@ -101,25 +99,19 @@ msgid "Keyboard navigation"
 msgstr "Navigazione da tastiera"
 
 #: ui/main.qml:40
-#, fuzzy
-#| msgid "Whether to use the arrow keys to navigate the keyboard"
 msgctxt "@info:usagetip"
 msgid "Use the arrow keys to navigate the keyboard"
-msgstr "Se utilizzare i tasti freccia per navigare sulla tastiera"
+msgstr "Utilizza i tasti freccia per spostarti nella tastiera"
 
 #: ui/main.qml:51
-#, fuzzy
-#| msgid "On-Screen Keyboard Layouts"
 msgctxt "@action:button"
 msgid "Configure Keyboard Layouts…"
-msgstr "Mappature della tastiera su schermo"
+msgstr "Configura mappature di tastiera..."
 
 #: ui/main.qml:59
-#, fuzzy
-#| msgid "Key press feedback"
 msgctxt "@title:group"
 msgid "Key Press Feedback"
-msgstr "Riscontro alla pressione dei tasti:"
+msgstr "Riscontro alla pressione dei tasti"
 
 #: ui/main.qml:64 ui/main_handset.qml:77
 msgid "Sound"
@@ -134,18 +126,14 @@ msgid "Character popup"
 msgstr "Finestra a comparsa col carattere"
 
 #: ui/main.qml:93
-#, fuzzy
-#| msgctxt "'Alternate' is an adjective here"
-#| msgid "Alternate characters"
 msgctxt "@title:group"
 msgid "Alternate Characters"
 msgstr "Alterna i caratteri"
 
 #: ui/main.qml:98
-#, fuzzy
-#| msgid "Show popup when holding a key"
 msgid "Show popup when holding a key for:"
-msgstr "Mostra una finestra a comparsa quando viene tenuto premuto un tasto"
+msgstr ""
+"Mostra una finestra a comparsa quando viene tenuto premuto un tasto per:"
 
 #: ui/main.qml:116
 msgid "milliseconds"
@@ -240,12 +228,9 @@ msgstr ""
 "sovrimpressione con le varianti del carattere selezionato, se disponibili"
 
 #: ui/main_mediacenter.qml:126 ui/main_mediacenter.qml:140
-#, fuzzy
-#| msgctxt "How long a key must be held before triggering an action"
-#| msgid "Hold delay"
 msgctxt "How long a key must be held before triggering an action"
 msgid "Hold duration"
-msgstr "Ritardo al mantenimento"
+msgstr "Durata del mantenimento"
 
 #: ui/main_mediacenter.qml:127
 msgid "How long a key must be held before the overlay shows"
