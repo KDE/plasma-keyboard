@@ -76,7 +76,6 @@ ecm_set_disabled_deprecation_versions(QT 6.11.0
 
 ecm_setup_version(${PROJECT_VERSION} VARIABLE_PREFIX PLASMA_KEYBOARD VERSION_HEADER plasma_keyboard_version.h)
 
-find_package(PkgConfig REQUIRED)
 pkg_check_modules(XKBCommon REQUIRED IMPORTED_TARGET xkbcommon)
 pkg_check_modules(XKBRegistry REQUIRED IMPORTED_TARGET xkbregistry)
 
