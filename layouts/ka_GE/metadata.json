@@ -2,6 +2,8 @@
     "KPlugin": {
         "Id": "org.kde.plasma.keyboard.ka_GE",
         "Name": "ქართული",
+        "Name[ar]": "ქართული",
+        "Name[bg]": "ქართული",
         "Name[ca]": "ქართული",
         "Name[cs]": "Gruzínština",
         "Name[es]": "ქართული",
