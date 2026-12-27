@@ -21,7 +21,8 @@
         "Name[sr]": "грузијски",
         "Name[tr]": "ქართული",
         "Name[uk]": "ქართული",
-        "Name[uz]": "Gruzinça"
+        "Name[uz]": "Gruzinça",
+        "Name[zh_CN]": "ქართული (格鲁吉亚语)"
     },
     "X-Plasma-Keyboard": {
         "KeyboardLayouts": [
