@@ -19,10 +19,6 @@ import org.kde.plasma.keyboard.virtualkeyboard.components
 KeyboardLayoutLoader {
     id: root
 
-    // Keyboard.qml reads this from the loaded item to limit its width. A KeyboardLayoutLoader has no
-    // such property, and without it the keyboard opens narrower than the screen.
-    readonly property real maxWidthToHeightRatio: -1
-
     // Shifted letters are shown for the next letter, or until shift is tapped again when locked.
     property bool shifted: false
     property bool shiftLocked: false

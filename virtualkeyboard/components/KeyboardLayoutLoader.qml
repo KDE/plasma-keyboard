@@ -17,6 +17,16 @@ Loader {
     readonly property var inputEngine: virtualKeyboardContext ? virtualKeyboardContext.inputEngine : VirtualKeyboard.inputEngine
     readonly property var textComposer: item && item.textComposer !== undefined ? item.textComposer : null
 
+    /*!
+     * Maximum width of the keyboard in relation to its height, forwarded from the current KeyboardLayout.
+     */
+    readonly property real maxWidthToHeightRatio: item?.maxWidthToHeightRatio ?? -1
+
+    /*!
+     * Multiplier for the keyboard panel height, forwarded from the current KeyboardLayout.
+     */
+    readonly property real panelHeightFactor: item?.panelHeightFactor ?? 1
+
     function applyLayoutProperties() {
         if (!item) {
             return;
