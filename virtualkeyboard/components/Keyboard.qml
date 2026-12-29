@@ -7,6 +7,7 @@
 import QtQuick
 import QtQuick.Layouts
 
+import org.kde.kirigami as Kirigami
 import org.kde.plasma.keyboard
 import org.kde.plasma.keyboard.virtualkeyboard
 import org.kde.plasma.keyboard.virtualkeyboard.components
@@ -28,6 +29,17 @@ Item {
     readonly property var keyboardPackageResolver: virtualKeyboardContext ? virtualKeyboardContext.keyboardPackageResolver : VirtualKeyboard.keyboardPackageResolver
     readonly property bool navigationAvailable: (!emojiController || !emojiController.active || emojiController.searchActive) && keyboardNavigation.navigationAvailable
     property alias navigationModeActive: keyboardNavigation.navigationModeActive
+
+    /*!
+     * Whether the actions grid is shown instead of the keys.
+     */
+    readonly property bool actionsGridActive: __actionsGridActive
+    property bool __actionsGridActive: false
+
+    /*!
+     * Actions offered in the actions grid.
+     */
+    property list<Kirigami.Action> gridActions
 
     readonly property string layoutId: keyboardController ? keyboardController.layoutId : ""
     readonly property string packageId: keyboardPackageResolver ? keyboardPackageResolver.packageId(layoutId) : ""
@@ -77,6 +89,42 @@ Item {
     }
     readonly property real panelScaleHint: Math.max(0.3, __keyboardInputAreaHeight / __keyboardDesignHeight)
 
+    function openActionsGrid() {
+        if (__actionsGridActive) {
+            return;
+        }
+
+        // Finish the current composition, since the keys and candidates are going away
+        if (inputEngine) {
+            inputEngine.commit();
+        }
+        if (textComposer) {
+            textComposer.reset();
+        }
+
+        const navigating = navigationModeActive;
+        keyboardNavigation.resetNavigation();
+        actionsGrid.resetView();
+        __actionsGridActive = true;
+        if (navigating) {
+            keyboardNavigation.focusFirstKey();
+        }
+    }
+
+    function closeActionsGrid() {
+        if (!__actionsGridActive) {
+            return;
+        }
+
+        const navigating = navigationModeActive;
+        keyboardNavigation.resetNavigation();
+        __actionsGridActive = false;
+        if (navigating) {
+            // Return to the button that opened the view
+            keyboardNavigation.focusStripAction(candidateStrip.actionsGridAction);
+        }
+    }
+
     function resetNavigation() {
         keyboardNavigation.resetNavigation();
     }
@@ -86,6 +134,10 @@ Item {
     }
 
     function handleNavigationReleased(key) {
+        if (key === Qt.Key_Escape && __actionsGridActive) {
+            closeActionsGrid();
+            return;
+        }
         keyboardNavigation.handleNavigationReleased(key);
     }
 
@@ -122,6 +174,7 @@ Item {
         layoutLoader: layoutLoader
         keyboardStrip: candidateStrip
         languagePopup: root.languagePopup
+        overlayView: root.actionsGridActive ? actionsGrid : null
     }
 
     ColumnLayout {
@@ -139,6 +192,9 @@ Item {
             Layout.fillWidth: true
             inputEngine: root.inputEngine
             suppressed: root.emojiController && root.emojiController.active && !root.emojiController.searchActive
+            actionsGridActive: root.actionsGridActive
+            actionsGridAvailable: !root.emojiController || !root.emojiController.active
+            onActionsGridToggled: root.actionsGridActive ? root.closeActionsGrid() : root.openActionsGrid()
 
             // Align margins to keyboard layout
             horizontalInset: Math.max(0, Math.round((width - layoutLoader.width) / 2))
@@ -165,7 +221,7 @@ Item {
                 id: layoutLoader
 
                 anchors.fill: parent
-                enabled: !root.emojiController || !root.emojiController.active || root.emojiController.searchActive
+                enabled: !root.actionsGridActive && (!root.emojiController || !root.emojiController.active || root.emojiController.searchActive)
                 opacity: enabled ? 1 : 0
                 sourceComponent: root.layoutDefinition ? (root.layoutDefinition[root.layoutType] ?? root.layoutDefinition.main) : null
 
@@ -194,6 +250,15 @@ Item {
                 visible: root.emojiController && root.emojiController.active && !root.emojiController.searchActive
                 emojiController: root.emojiController
                 inputEngine: root.inputEngine
+            }
+
+            ActionsGrid {
+                id: actionsGrid
+
+                anchors.fill: parent
+                visible: root.actionsGridActive
+
+                actions: root.gridActions
             }
         }
     }

@@ -814,17 +814,7 @@ private Q_SLOTS:
         sendKey(KEY_RIGHT, 20);
         sendKey(KEY_RIGHT, 20);
 
-        m_inputMethod->sendDeactivate();
-        wl_display_flush_clients(m_compositor->display());
-        QTest::qWait(100);
-
-        m_inputMethod->sendActivate();
-        wl_display_flush_clients(m_compositor->display());
-        QVERIFY(m_inputMethod->context());
-        if (!m_inputMethod->context()->keyboard()) {
-            QSignalSpy grabSpy(m_inputMethod->context(), &InputMethodContext::keyboardGrabbed);
-            QVERIFY(grabSpy.wait());
-        }
+        reopenKeyboard();
 
         QSignalSpy commitStringSpy(m_inputMethod->context(), &InputMethodContext::commitStringChanged);
         sendKey(KEY_RIGHT, 20);
@@ -835,6 +825,36 @@ private Q_SLOTS:
         QCOMPARE(commitStringSpy.first().first().toString(), QStringLiteral("q"));
 
         sendKey(KEY_ESC, 100);
+    }
+
+    // Verify the actions grid can be left with Escape, and its close action hides the keyboard
+    void testKeyboardNavigationActionsGrid()
+    {
+        QSignalSpy commitStringSpy(m_inputMethod->context(), &InputMethodContext::commitStringChanged);
+        QSignalSpy keySpy(m_inputMethod->context(), &InputMethodContext::keyReceived);
+
+        // Open the view from the strip, then go back to the first key
+        sendKey(KEY_UP, 50);
+        sendKey(KEY_UP, 50);
+        sendKey(KEY_ENTER, 50);
+        sendKey(KEY_ESC, 50);
+        sendKey(KEY_DOWN, 50);
+        sendKey(KEY_ENTER, 50);
+        QTRY_COMPARE(commitStringSpy.count(), 1);
+        QCOMPARE(commitStringSpy.first().first().toString(), QStringLiteral("q"));
+
+        // Open the view again and trigger the close action
+        sendKey(KEY_UP, 50);
+        sendKey(KEY_ENTER, 50);
+        sendKey(KEY_ENTER, 50);
+        QTest::qWait(100);
+        QVERIFY(keySpy.isEmpty());
+
+        // Navigation keys are only forwarded while the keyboard is hidden
+        sendKey(KEY_RIGHT, 50);
+        QTRY_VERIFY(!keySpy.isEmpty());
+
+        reopenKeyboard();
     }
 
     // Verify long press keeps alternate selection open
@@ -1112,6 +1132,24 @@ private Q_SLOTS:
     }
 
 private:
+    /**
+     * Helper that deactivates and reactivates the input method, which hides and shows the keyboard.
+     */
+    void reopenKeyboard()
+    {
+        m_inputMethod->sendDeactivate();
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(100);
+
+        m_inputMethod->sendActivate();
+        wl_display_flush_clients(m_compositor->display());
+        QVERIFY(m_inputMethod->context());
+        if (!m_inputMethod->context()->keyboard()) {
+            QSignalSpy grabSpy(m_inputMethod->context(), &InputMethodContext::keyboardGrabbed);
+            QVERIFY(grabSpy.wait());
+        }
+    }
+
     /**
      * Helper that simulates compositor-side auto-repeat when a key is held.
      *

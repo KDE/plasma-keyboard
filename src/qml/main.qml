@@ -32,6 +32,7 @@ InputPanelWindow {
     property alias languagePopupItem: keyboardPanel.languagePopup
 
     onVisibleChanged: {
+        keyboardPanel.inputPanel.closeActionsGrid();
         keyboardPanel.inputPanel.resetNavigation();
         if (keyboardPanel.emojiController) {
             keyboardPanel.emojiController.close();

@@ -103,6 +103,29 @@ Kirigami.ShadowedRectangle {
             left: parent.left
         }
 
+        gridActions: [
+            Kirigami.Action {
+                icon.name: "input-keyboard-virtual-hide-symbolic"
+                text: i18nc("@action:button Close the virtual keyboard", "Close")
+                onTriggered: root.hostWindow.inputMethodConnection.hide()
+            },
+            Kirigami.Action {
+                icon.name: "configure-symbolic"
+                text: i18nc("@action:button", "Settings")
+                onTriggered: {
+                    inputPanel.closeActionsGrid();
+                    inputPanel.resetNavigation();
+                    root.showSettingsRequested();
+                }
+            },
+            Kirigami.Action {
+                icon.name: "edit-paste-symbolic"
+                text: i18nc("@action:button", "Paste")
+                enabled: inputPanel.inputEngine && inputPanel.inputEngine.canPaste
+                onTriggered: inputPanel.inputEngine.paste()
+            }
+        ]
+
         function updateKeyboardLayouts() {
             if (!root.keyboardController) {
                 return;

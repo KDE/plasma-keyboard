@@ -25,6 +25,18 @@ Rectangle {
     property bool suppressed: false
     property bool navigationModeActive: false
 
+    /*!
+     * Whether the actions grid is open.
+     */
+    property bool actionsGridActive: false
+
+    /*!
+     * Whether the button that toggles the actions grid is shown.
+     */
+    property bool actionsGridAvailable: true
+
+    signal actionsGridToggled()
+
     // Horizontal margins
     property real horizontalInset: 0
 
@@ -35,7 +47,21 @@ Rectangle {
 
     visible: !suppressed
 
+    readonly property alias actionsGridAction: toggleActionsGridAction
+
     property list<Kirigami.Action> leadingActions: [
+        Kirigami.Action {
+            id: toggleActionsGridAction
+            icon.name: {
+                if (!root.actionsGridActive) {
+                    return "view-grid-symbolic";
+                }
+                return root.LayoutMirroring.enabled ? "go-next-symbolic" : "go-previous-symbolic";
+            }
+            text: root.actionsGridActive ? i18nc("@action:button", "Back") : i18nc("@action:button", "More actions")
+            visible: root.actionsGridAvailable
+            onTriggered: root.actionsGridToggled()
+        },
         Kirigami.Action {
             icon.name: "edit-paste-symbolic"
             text: i18nc("@action:button", "Paste")

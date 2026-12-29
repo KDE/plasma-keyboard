@@ -22,6 +22,11 @@ QtObject {
 
     required property Loader layoutLoader
     required property var keyboardStrip
+
+    /*!
+     * View shown in place of the layout's keys, or null if the layout is shown.
+     */
+    property Item overlayView: null
     property var languagePopup: null
 
     readonly property bool navigationAvailable: layoutLoader.status === Loader.Ready && layoutLoader.item !== null && navigableKeys().length > 0
@@ -81,8 +86,9 @@ QtObject {
 
     function navigableKeys() {
         const keys = [];
-        if (layoutLoader.item) {
-            collectNavigableKeys(layoutLoader.item, keys);
+        const view = overlayView ?? layoutLoader.item;
+        if (view) {
+            collectNavigableKeys(view, keys);
         }
         return keys;
     }
@@ -242,6 +248,16 @@ QtObject {
         }
         __activationState = KeyboardNavigation.ActivationState.Idle;
         __activationKeyItem = null;
+    }
+
+    function focusFirstKey() {
+        clearNavigationKey();
+        return moveKeyNavigation(0, 0);
+    }
+
+    function focusStripAction(action) {
+        keyboardStrip.selectNavigationItem(action);
+        return focusCandidates();
     }
 
     function focusCandidates() {

@@ -129,6 +129,7 @@ set_source_files_properties(
 ecm_target_qml_sources(keyboardvirtualkeyboardcomponents SOURCES
     components/BreezeConstants.qml
     components/PopupBackground.qml
+    components/ActionsGrid.qml
     components/AlternativeKeysPopup.qml
     components/CharacterPopup.qml
     components/FlickPreviewPopup.qml
