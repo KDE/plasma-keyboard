@@ -1,7 +1,16 @@
 {
     "KPlugin": {
         "Id": "org.kde.plasma.keyboard.th_TH",
-        "Name": "ไทย"
+        "Name": "ไทย",
+        "Name[ca]": "ไทย",
+        "Name[cs]": "Thajština",
+        "Name[es]": "ไทย",
+        "Name[ka]": "ტაილანდური",
+        "Name[nl]": "ไทย",
+        "Name[pt_BR]": "Tailandês",
+        "Name[tr]": "ไทย",
+        "Name[uk]": "ไทย",
+        "Name[uz]": "Tayça"
     },
     "X-Plasma-Keyboard": {
         "KeyboardLayouts": [
