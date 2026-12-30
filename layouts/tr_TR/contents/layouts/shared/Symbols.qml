@@ -3,4 +3,6 @@
 
 import org.kde.plasma.keyboard.layouts.defaultplugin as SharedLayouts
 
-SharedLayouts.Symbols {}
+SharedLayouts.Symbols {
+    currencySymbols: ["₺", "$", "€", "₼", "₸", "£", "¥", "¢"]
+}
