@@ -77,7 +77,7 @@ KeyboardLayoutLoader {
                 Key { key: Qt.Key_AsciiTilde; text: "~" }
                 Key { key: Qt.Key_QuoteLeft; text: "`" }
                 Key { key: Qt.Key_Bar; text: "|" }
-                Key { key: 0xB7; text: "·" }
+                Key { key: Qt.Key_periodcentered; text: "·" }
                 Key { key: 0x221A; text: "√" }
                 Key { key: Qt.Key_division; text: "÷" }
                 Key { key: Qt.Key_multiply; text: "×" }
@@ -89,9 +89,9 @@ KeyboardLayoutLoader {
             KeyboardRow {
                 Key { key: Qt.Key_Dollar; text: "$"; alternativeKeys: "$¢" }
                 Key { key: 0x20AC; text: "€" }
-                Key { key: 0xA3; text: "£" }
+                Key { key: Qt.Key_sterling; text: "£" }
                 Key { text: "₪" }
-                Key { key: 0xA5; text: "¥" }
+                Key { key: Qt.Key_yen; text: "¥" }
                 Key { key: Qt.Key_AsciiCircum; text: "^" }
                 Key { key: Qt.Key_Equal; text: "=" }
                 Key { key: Qt.Key_section; text: "§" }

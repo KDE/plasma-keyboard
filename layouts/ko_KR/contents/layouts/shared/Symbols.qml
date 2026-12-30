@@ -39,22 +39,22 @@ KeyboardLayoutLoader {
                 Key { key: Qt.Key_Ampersand; text: "&" }
                 Key { key: Qt.Key_Asterisk; text: "*" }
                 Key { key: Qt.Key_Underscore; text: "_" }
-                Key { key: Qt.Key_Minus; text: "-" }
+                Key { key: Qt.Key_Minus; text: "-"; alternativeKeys: "–-—" }
                 Key { key: Qt.Key_Plus; text: "+" }
-                Key { key: Qt.Key_ParenLeft; text: "(" }
-                Key { key: Qt.Key_ParenRight; text: ")" }
+                Key { key: Qt.Key_ParenLeft; text: "("; alternativeKeys: "<({[" }
+                Key { key: Qt.Key_ParenRight; text: ")"; alternativeKeys: ">)}]" }
             }
 
             KeyboardRow {
                 Key { displayText: "1/2"; functionKey: true; noKeyEvent: true; onClicked: secondPage = true; secondaryStyle: true }
-                Key { key: Qt.Key_QuoteDbl; text: "\"" }
+                Key { key: Qt.Key_QuoteDbl; text: "\""; alternativeKeys: "“\"„”" }
                 Key { key: Qt.Key_Less; text: "<" }
                 Key { key: Qt.Key_Greater; text: ">" }
-                Key { key: Qt.Key_Apostrophe; text: "'" }
-                Key { key: Qt.Key_Colon; text: ":" }
+                Key { key: Qt.Key_Apostrophe; text: "'"; alternativeKeys: "‘'‚’" }
+                Key { key: Qt.Key_Colon; text: ":"; alternativeKeys: ";:" }
                 Key { key: Qt.Key_Slash; text: "/" }
-                Key { key: Qt.Key_Exclam; text: "!" }
-                Key { key: Qt.Key_Question; text: "?" }
+                Key { key: Qt.Key_Exclam; text: "!"; alternativeKeys: "¡!" }
+                Key { key: Qt.Key_Question; text: "?"; alternativeKeys: "¿?" }
                 BackspaceKey {}
             }
 
@@ -78,9 +78,9 @@ KeyboardLayoutLoader {
 
             KeyboardRow {
                 Key { key: Qt.Key_AsciiTilde; text: "~" }
-                Key { key: Qt.Key_Agrave; text: "`" }
+                Key { key: Qt.Key_QuoteLeft; text: "`" }
                 Key { key: Qt.Key_Bar; text: "|" }
-                Key { key: 0x00B7; text: "·" }
+                Key { key: Qt.Key_periodcentered; text: "·" }
                 Key { key: 0x221A; text: "√" }
                 Key { key: Qt.Key_division; text: "÷" }
                 Key { key: Qt.Key_multiply; text: "×" }
@@ -92,9 +92,9 @@ KeyboardLayoutLoader {
             KeyboardRow {
                 Key { key: Qt.Key_Dollar; text: "$" }
                 Key { key: 0x20AC; text: "€" }
-                Key { key: 0x00A3; text: "£" }
+                Key { key: Qt.Key_sterling; text: "£" }
                 Key { key: 0x20A9; text: "\u20A9" }
-                Key { key: 0x00A5; text: "¥" }
+                Key { key: Qt.Key_yen; text: "¥" }
                 Key { key: Qt.Key_AsciiCircum; text: "^" }
                 Key { key: Qt.Key_Equal; text: "=" }
                 Key { key: Qt.Key_section; text: "§" }
@@ -106,8 +106,8 @@ KeyboardLayoutLoader {
                 Key { displayText: "2/2"; functionKey: true; noKeyEvent: true; onClicked: secondPage = false; secondaryStyle: true }
                 Key { key: 0x2122; text: "™" }
                 Key { key: 0x00AE; text: "®" }
-                Key { key: Qt.Key_guillemotleft; text: "«" }
-                Key { key: Qt.Key_guillemotright; text: "»" }
+                Key { key: Qt.Key_guillemotleft; text: "«"; alternativeKeys: "‹«" }
+                Key { key: Qt.Key_guillemotright; text: "»"; alternativeKeys: "›»" }
                 Key { key: Qt.Key_Semicolon; text: ";" }
                 Key { key: 0x201C; text: "“" }
                 Key { key: 0x201D; text: "”" }

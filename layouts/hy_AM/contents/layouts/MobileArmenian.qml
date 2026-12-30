@@ -73,7 +73,7 @@ KeyboardLayoutDefinition {
             ChangeLanguageKey {}
             Key { key: Qt.Key_Comma; text: ","; secondaryStyle: true }
             SpaceKey { weight: root.defaultKeyWeight * 3 }
-            Key { key: Qt.Key_Period; text: "։"; alternativeKeys: "«»՝՛․՜։՞"; secondaryStyle: true }
+            Key { key: 0x0589; text: "։"; alternativeKeys: "«»՝՛․՜։՞"; secondaryStyle: true }
             HideKeyboardKey {}
             EnterKey { weight: root.defaultKeyWeight * 1.5 }
         }
