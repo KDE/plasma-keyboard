@@ -38,14 +38,60 @@
     "X-Plasma-Keyboard": {
         "KeyboardLayouts": [
             {
-                "File": "Qwerty.qml",
+                "File": "MobileTurkishQ.qml",
                 "FormFactors": [
                     "phone",
                     "mediacenter",
                     "desktop"
                 ],
                 "Id": "mobile-qwerty",
-                "Name": "QWERTY"
+                "Name": "Türkçe Q (Mobil)"
+            },
+            {
+                "File": "DesktopTurkishQ.qml",
+                "FormFactors": [
+                    "mediacenter",
+                    "desktop"
+                ],
+                "Id": "desktop-qwerty",
+                "Name": "Türkçe Q (Masaüstü)"
+            },
+            {
+                "File": "FullTurkishQ.qml",
+                "FormFactors": [
+                    "mediacenter",
+                    "desktop"
+                ],
+                "Id": "full-qwerty",
+                "Name": "Türkçe Q (Tam)"
+            },
+            {
+                "File": "MobileTurkishF.qml",
+                "FormFactors": [
+                    "phone",
+                    "mediacenter",
+                    "desktop"
+                ],
+                "Id": "mobile-fggiod",
+                "Name": "Türkçe F (Mobil)"
+            },
+            {
+                "File": "DesktopTurkishF.qml",
+                "FormFactors": [
+                    "mediacenter",
+                    "desktop"
+                ],
+                "Id": "desktop-fggiod",
+                "Name": "Türkçe F (Masaüstü)"
+            },
+            {
+                "File": "FullTurkishF.qml",
+                "FormFactors": [
+                    "mediacenter",
+                    "desktop"
+                ],
+                "Id": "full-fggiod",
+                "Name": "Türkçe F (Tam)"
             }
         ],
         "Locales": [

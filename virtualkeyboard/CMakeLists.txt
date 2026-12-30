@@ -150,6 +150,8 @@ ecm_target_qml_sources(keyboardvirtualkeyboardcomponents SOURCES
     components/keys/AbstractKey.qml
     components/keys/BackspaceKey.qml
     components/keys/ChangeLanguageKey.qml
+    components/keys/DesktopSymbolKey.qml
+    components/keys/DesktopTextKey.qml
     components/keys/EnterKey.qml
     components/keys/FillerKey.qml
     components/keys/FlickKey.qml
