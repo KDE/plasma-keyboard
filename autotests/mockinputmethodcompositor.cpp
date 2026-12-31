@@ -1,4 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Aleix Pol <aleixpol@kde.org>
+// SPDX-FileCopyrightText: 2026 Kristen McWilliam <kristen@kde.org>
+// SPDX-FileCopyrightText: 2026 Devin Lin <devin@kde.org>
+//
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <KConfig>
