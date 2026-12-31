@@ -1,7 +1,16 @@
 {
     "KPlugin": {
         "Id": "org.kde.plasma.keyboard.en_US",
-        "Name": "English (United States)"
+        "Name": "English (United States)",
+        "Name[bg]": "English (United States)",
+        "Name[ca]": "English (United States)",
+        "Name[es]": "Inglés (Estados Unidos)",
+        "Name[ka]": "ინგლისური (აშშ)",
+        "Name[nl]": "Engels (VS)",
+        "Name[pt_BR]": "Inglês (Estados Unidos da América)",
+        "Name[sl]": "Angleško (Združene države)",
+        "Name[tr]": "İngilizce (Amerika Birleşik Devletleri)",
+        "Name[uk]": "English (United States)"
     },
     "X-Plasma-Keyboard": {
         "KeyboardLayouts": [

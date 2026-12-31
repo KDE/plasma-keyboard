@@ -2,10 +2,12 @@
     "KPlugin": {
         "Id": "org.kde.plasma.keyboard.th_TH",
         "Name": "ไทย",
+        "Name[bg]": "ไทย",
         "Name[ca]": "ไทย",
         "Name[cs]": "Thajština",
         "Name[es]": "ไทย",
         "Name[ka]": "ტაილანდური",
+        "Name[lv]": "Taju",
         "Name[nl]": "ไทย",
         "Name[pt_BR]": "Tailandês",
         "Name[tr]": "ไทย",
