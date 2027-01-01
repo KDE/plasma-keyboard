@@ -2,9 +2,11 @@
     "KPlugin": {
         "Id": "org.kde.plasma.keyboard.en_US",
         "Name": "English (United States)",
+        "Name[ar]": "English (United States)",
         "Name[bg]": "English (United States)",
         "Name[ca]": "English (United States)",
         "Name[es]": "Inglés (Estados Unidos)",
+        "Name[he]": "אנגלית (ארצות הברית) - US English",
         "Name[ka]": "ინგლისური (აშშ)",
         "Name[nl]": "Engels (VS)",
         "Name[pt_BR]": "Inglês (Estados Unidos da América)",
